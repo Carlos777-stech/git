@@ -1,0 +1,199 @@
+html{color-scheme:dark;min-height:100%;background:#0a1320}
+body{margin:0;min-height:100vh;padding:16px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 0%,#284756 0%,#111d2c 42%,#0a1320 90%);}
+.game-shell{width:100%;max-width:1000px;margin:0 auto}
+@media(max-width:560px){body{padding:8px}}
+
+#orbital-aviary{--ink:#edf9ff;--soft:#a9bfd1;--bg:#101d2e;--panel:#18293e;--line:#324659;--lime:#c8f36e;--teal:#70e9ce;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;width:100%;box-sizing:border-box;font-size:13px;line-height:1.4}#orbital-aviary *{box-sizing:border-box}#orbital-aviary button,#orbital-aviary select{font:inherit;cursor:pointer;border:1px solid var(--line);background:#24384f;color:var(--ink);border-radius:10px;padding:9px 12px;font-weight:650;min-height:38px}#orbital-aviary button:hover{background:#344e65}#orbital-aviary button:focus-visible,#orbital-aviary select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}#orbital-aviary button:disabled{opacity:.46;cursor:not-allowed}#orbital-aviary button.primary{background:var(--lime);color:#192b23;border:none;font-weight:850;box-shadow:0 3px 0 #729c36}#orbital-aviary button.primary:hover{background:#e0ff9f}#orbital-aviary .oa-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}#orbital-aviary .oa-logo{font-size:19px;font-weight:900;letter-spacing:-.65px;line-height:1.1}#orbital-aviary .oa-kicker{color:var(--teal);font-size:10px;letter-spacing:2.4px;font-weight:800;margin-bottom:4px}#orbital-aviary .oa-hdr-actions{display:flex;gap:7px;align-items:center}#orbital-aviary .oa-hdr-actions button{min-width:38px;padding:8px 10px;font-size:12px}#orbital-aviary .oa-status{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:10px 18px;gap:8px}#orbital-aviary .oa-stat{min-width:0}#orbital-aviary .oa-stat span{display:block;color:var(--soft);font-size:10px;line-height:1.2;letter-spacing:.8px;text-transform:uppercase}#orbital-aviary .oa-stat b{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.3}#orbital-aviary .oa-stat:last-child b{font-size:12px;display:block;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#orbital-aviary .oa-stage{position:relative;isolation:isolate;overflow:hidden;background:#0c1423;touch-action:none}#orbital-aviary canvas{width:100%;display:block;height:auto;aspect-ratio:16/9;touch-action:none}#orbital-aviary .oa-zone{position:absolute;top:10px;left:12px;border-radius:12px;padding:6px 9px;background:#0e182cba;border:1px solid #ffffff38;font-size:11px;pointer-events:none;font-weight:650;box-shadow:0 2px 12px #0004}#orbital-aviary .oa-zone span{color:#c8f36e}#orbital-aviary .oa-toast{position:absolute;top:10px;right:10px;padding:9px 12px;max-width:60%;background:#182d25ed;color:#e9ffbb;border:1px solid #91cd5a;border-radius:10px;font-weight:700;pointer-events:none;opacity:0;transform:translateY(-6px);transition:.25s}#orbital-aviary .oa-toast.show{opacity:1;transform:translateY(0)}#orbital-aviary .oa-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:linear-gradient(90deg,#101e31db,#101e3162);z-index:2;overflow:auto}#orbital-aviary .oa-overlay[hidden]{display:none}#orbital-aviary .oa-menu{display:flex;align-items:center;gap:18px;background:#0b172ad9;padding:17px 22px;border:1px solid #7b9cb14e;border-radius:18px;max-width:96%;width:max-content;box-shadow:0 16px 36px #0005;backdrop-filter:blur(6px)}#orbital-aviary .oa-avatar{width:110px;height:110px;flex:none;border-radius:22px;background:radial-gradient(circle,#8fd7ad68,#2a576e30 70%,transparent 72%);display:grid;place-items:center;filter:drop-shadow(0 5px 7px #0008)}#orbital-aviary .oa-avatar canvas{width:100%;height:100%;aspect-ratio:auto}#orbital-aviary .oa-menu h2{font-size:clamp(20px,4vw,35px);line-height:1.05;margin:0 0 8px;letter-spacing:-.9px;font-weight:900}#orbital-aviary .oa-menu p{margin:0 0 14px;color:#c5d6e7;max-width:270px;font-size:12px}#orbital-aviary .oa-menu-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#orbital-aviary .oa-menu-actions button{min-width:112px}#orbital-aviary .oa-minirow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 17px;background:#142235;border-top:1px solid var(--line);color:#b6cbd9;font-size:12px;flex-wrap:wrap}#orbital-aviary .oa-minirow button{font-size:12px;min-height:32px;padding:6px 11px}#orbital-aviary .oa-minirow kbd{background:#293e52;padding:2px 5px;border-radius:5px;color:#eefbff;border:1px solid #3a5267;font-family:inherit;font-weight:700}#orbital-aviary .oa-nav{display:flex;gap:5px;border-top:1px solid var(--line);padding:10px 14px 0}#orbital-aviary .oa-tab{min-height:36px!important;border:0!important;background:transparent!important;color:var(--soft)!important;border-radius:9px 9px 0 0!important}#orbital-aviary .oa-tab.active{background:#23384a!important;color:var(--lime)!important}#orbital-aviary .oa-panel{padding:14px 16px 17px;border-top:1px solid var(--line);background:#17283a}#orbital-aviary .oa-panel[hidden]{display:none}#orbital-aviary .oa-panelheading{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap}#orbital-aviary .oa-panelheading b{font-size:14px}#orbital-aviary .oa-panelheading small{color:var(--soft);font-size:11px}#orbital-aviary .oa-skins{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}#orbital-aviary .oa-skin{padding:6px 3px!important;min-height:91px!important;background:#1e3045!important;border:1px solid #344a61!important;position:relative;text-align:center;line-height:1.15}#orbital-aviary .oa-skin.current{border:2px solid var(--lime)!important;background:#334b39!important}#orbital-aviary .oa-skin.locked canvas{filter:grayscale(.8);opacity:.52}#orbital-aviary .oa-skin canvas{width:100%;height:64px;max-width:76px;aspect-ratio:auto;margin:0 auto 3px;object-fit:contain}#orbital-aviary .oa-skin strong{display:block;font-size:10px;overflow-wrap:anywhere}#orbital-aviary .oa-skin small{display:block;font-size:9px;color:#b9cede;margin-top:4px}#orbital-aviary .oa-skin.current small{color:#d4f995}#orbital-aviary .oa-achievements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#orbital-aviary .oa-ach{display:flex;align-items:center;gap:9px;border:1px solid #354b5d;background:#1a2c3f;border-radius:10px;padding:9px;min-height:58px}#orbital-aviary .oa-ach i{font-style:normal;font-size:22px;flex:none}#orbital-aviary .oa-ach b{display:block;font-size:12px;line-height:1.2}#orbital-aviary .oa-ach small{color:var(--soft);font-size:10px;display:block;margin-top:2px}#orbital-aviary .oa-ach.complete{border-color:#83bd6b;background:#213e31}#orbital-aviary .oa-ach:not(.complete) i{filter:grayscale(1);opacity:.46}#orbital-aviary .oa-maps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#orbital-aviary .oa-map{min-height:77px!important;font-size:11px!important;overflow-wrap:anywhere;padding:8px 3px!important;text-align:center}#orbital-aviary .oa-map em{display:block;font-size:25px;font-style:normal;margin:0 auto 5px}#orbital-aviary .oa-map.selected{border-color:var(--lime)!important;box-shadow:inset 0 0 0 1px var(--lime)}#orbital-aviary .oa-mapnote{color:var(--soft);font-size:11px;margin:9px 0 0;line-height:1.35}#orbital-aviary .oa-flash{animation:oaFlash .44s ease}@keyframes oaFlash{0%{filter:brightness(1.9)}100%{filter:brightness(1)}}@media(max-width:560px){#orbital-aviary .oa-header{padding:10px 12px}#orbital-aviary .oa-status{padding:7px 12px}#orbital-aviary .oa-stat b{font-size:20px}#orbital-aviary .oa-menu{padding:10px;gap:10px}#orbital-aviary .oa-menu p{font-size:11px;margin-bottom:9px}#orbital-aviary .oa-avatar{width:66px;height:66px}#orbital-aviary .oa-skins{grid-template-columns:repeat(4,minmax(0,1fr))}#orbital-aviary .oa-menu-actions button{min-width:84px;padding:7px 10px;min-height:32px}#orbital-aviary .oa-maps{grid-template-columns:repeat(3,minmax(0,1fr))}#orbital-aviary .oa-tab{padding:7px 9px}#orbital-aviary .oa-menu h2{margin-bottom:5px}#orbital-aviary .oa-zone{font-size:10px;top:4px;left:4px;padding:3px 6px}#orbital-aviary .oa-toast{top:4px;right:4px;font-size:10px;padding:6px}#orbital-aviary .oa-minirow{padding:7px 10px;font-size:11px}}@media(max-width:380px){#orbital-aviary .oa-avatar{display:none}#orbital-aviary .oa-menu{width:90%}#orbital-aviary .oa-menu p{max-width:none}#orbital-aviary .oa-achievements{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#orbital-aviary .oa-toast{transition:none}#orbital-aviary .oa-flash{animation:none}}
+
+/* Orbital Animals — arcade identity and lobby */
+@font-face{font-family:Nunito;src:url("assets/fonts/Nunito-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Caveat;src:url("assets/fonts/Caveat-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+html{background:#150f28}
+body{background:radial-gradient(ellipse at 8% 2%,#44305b 0%,#221b3a 34%,#100d20 76%);min-height:100vh;padding:24px 18px}
+.game-shell{max-width:1080px}
+#orbital-aviary{--ink:#fff5d7;--soft:#bcc0d8;--bg:#1a1630;--panel:#251f3c;--line:#494463;--lime:#e8f78d;--teal:#84e7d2;font-family:Nunito,system-ui,sans-serif;border-radius:25px;border:2px solid #5c5379;box-shadow:0 20px 60px #08041288;line-height:1.4}
+#orbital-aviary [hidden]{display:none!important}
+#orbital-aviary button,#orbital-aviary select{font-family:inherit;background:#352c50;color:var(--ink);border:1px solid #5c527a;min-height:42px;border-radius:12px;transition:background .18s,transform .18s}
+#orbital-aviary button:hover{background:#473960}
+#orbital-aviary button.primary{background:var(--lime);color:#272039;border:1px solid #e8f78d;box-shadow:0 4px 0 #9aab54}
+#orbital-aviary button.primary:hover{background:#f4ffc4}
+#orbital-aviary :focus-visible{outline:3px solid #f6ffaf;outline-offset:3px}
+#orbital-aviary .oa-main-menu{position:relative;isolation:isolate;padding:30px 42px 20px;min-height:600px;background:radial-gradient(ellipse at 72% 44%,#644a955e 0%,#3829515c 34%,transparent 68%),linear-gradient(125deg,#1c1833,#29213f 70%,#322452);overflow:hidden}
+#orbital-aviary .oa-menu-starry{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(circle,#ffe7af 0 1.1px,transparent 1.6px),radial-gradient(circle,#b4dcef 0 1px,transparent 1.6px);background-size:83px 109px,133px 151px;background-position:15px 9px,37px 42px;opacity:.36}
+#orbital-aviary .oa-main-layout{display:grid;grid-template-columns:minmax(265px,.83fr) minmax(330px,1.17fr);align-items:center;gap:16px;min-height:510px}
+#orbital-aviary .oa-main-copy{position:relative;z-index:2;padding:12px 0 22px}
+#orbital-aviary .oa-titleblock{margin-bottom:30px}
+#orbital-aviary .oa-titleblock h1{font-family:Nunito,system-ui,sans-serif;font-size:clamp(50px,8.1vw,96px);letter-spacing:-.09em;line-height:.82;font-weight:900;color:#fff3cd;margin:4px 0 24px;text-shadow:0 5px 0 #a666a2,0 8px 0 #382043;transform:rotate(-3deg);width:max-content;max-width:100%}
+#orbital-aviary .oa-logo-dot{font-size:.58em;vertical-align:top;letter-spacing:0;color:#e5f68b;margin-left:.12em;text-shadow:none}
+#orbital-aviary .oa-animals{font-family:Caveat,cursive;font-weight:700;font-size:1.08em;display:block;letter-spacing:-.04em;line-height:.77;color:#e8f78d;transform:rotate(-5deg) translateX(12px);text-shadow:0 5px 0 #5c6a3e,0 9px 0 #271d39;margin-top:12px}
+#orbital-aviary .oa-tagline{font-size:14px;color:#ddd3e8;max-width:320px;line-height:1.42;margin:26px 0 0}
+#orbital-aviary .oa-main-actions{display:grid;gap:11px;max-width:340px}
+#orbital-aviary .oa-main-button{display:grid;grid-template-columns:30px 1fr 24px;align-items:center;gap:10px;text-align:left;text-decoration:none;padding:11px 17px;min-height:50px;border:1px solid #756489;background:#3c3057;color:#fff4d5;font-size:17px;border-radius:13px;box-shadow:0 4px 0 #171225a6;transition:background .15s,transform .15s,box-shadow .15s;font-weight:700}
+#orbital-aviary .oa-main-button:hover{transform:translateY(-2px);background:#514169;box-shadow:0 6px 0 #171225a6}
+#orbital-aviary .oa-main-button:active{transform:translateY(2px);box-shadow:0 1px 0 #171225a6}
+#orbital-aviary .oa-main-button>span:first-child{font-size:18px;text-align:center;color:#eec4fc}
+#orbital-aviary .oa-action-arrow{text-align:right;color:#d2c5e2;font-size:21px}
+#orbital-aviary .oa-main-play{background:#e8f78d;border-color:#f5ffd0;color:#332a3d;box-shadow:0 5px 0 #97a655;font-size:21px;min-height:62px}
+#orbital-aviary .oa-main-play:hover{background:#f3ffc0;box-shadow:0 7px 0 #97a655}
+#orbital-aviary .oa-main-play>span:first-child,#orbital-aviary .oa-main-play .oa-action-arrow{color:#4b5632}
+#orbital-aviary .oa-discord{background:#4c4c8b;border-color:#787ac3}
+#orbital-aviary .oa-discord:hover{background:#6463a0}
+#orbital-aviary .oa-mascot-area{position:relative;min-height:490px;display:grid;place-items:center;z-index:1;isolation:isolate}
+#orbital-aviary .oa-orbit{position:absolute;width:96%;height:58%;border:2px solid #c3a2ed54;border-radius:50%;transform:rotate(-25deg);z-index:-1;box-shadow:0 0 27px #bc9ee426,inset 0 0 18px #bc9ee418}
+#orbital-aviary .oa-orbit-second{width:78%;height:45%;transform:rotate(28deg);border-style:dashed;border-color:#f6d0b34a}
+#orbital-aviary .oa-planet{position:absolute;right:4%;top:6%;width:83px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 25%,#f4dbb6,#c49bd0 59%,#744f98 90%);box-shadow:0 0 40px #eab4ec48;z-index:-1}
+#orbital-aviary .oa-mascot-shadow{position:absolute;bottom:9%;width:57%;height:6%;background:#0c0920;opacity:.47;filter:blur(7px);border-radius:50%;transform:rotate(-3deg)}
+#orbital-aviary .oa-mascot-track{position:relative;width:min(97%,475px);margin:0 auto;will-change:transform;transition:transform .19s cubic-bezier(.15,.7,.25,1);transform:translate3d(0,0,0);z-index:1}
+#orbital-aviary #oa-mascot{display:block;width:100%;height:430px;object-fit:contain;user-select:none;pointer-events:none;filter:drop-shadow(0 12px 15px #100c24b0) drop-shadow(0 0 2px #ffe9bbc9)}
+#orbital-aviary .oa-floating-star{position:absolute;color:#f2edac;font-size:34px;text-shadow:0 0 18px #e8db96a8;z-index:2}
+#orbital-aviary .oa-fs-one{top:24%;left:4%;font-size:30px}
+#orbital-aviary .oa-fs-two{bottom:24%;right:5%;font-size:40px}
+#orbital-aviary .oa-mascot-note{position:absolute;bottom:5%;right:1%;transform:rotate(-5deg);color:#fff2c4;background:#25203c;border:1px solid #7e6d9b;padding:8px 15px;border-radius:14px;font-family:Caveat,cursive;font-size:24px;z-index:3}
+#orbital-aviary .oa-lobby-stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(140px,1.3fr);gap:12px;border-top:1px solid #6d5e825e;padding:17px 0 4px;align-items:center}
+#orbital-aviary .oa-lobby-stats>div{padding-left:8px;min-width:0}
+#orbital-aviary .oa-lobby-stats span{display:block;font-size:12px;color:#d6c8e4;letter-spacing:.035em}
+#orbital-aviary .oa-lobby-stats strong{font-size:26px;line-height:1.1;color:#fff2cb;font-variant-numeric:tabular-nums}
+#orbital-aviary .oa-level-track{margin:7px 0 3px;height:9px;background:#120f244f;border-radius:99px;overflow:hidden}
+#orbital-aviary #oa-level-fill{height:100%;width:0;background:#e8f78d;border-radius:99px;transition:width .3s}
+#orbital-aviary #oa-level-detail{font-size:11px;color:#d6c8e4}
+#orbital-aviary .oa-logo{font-size:25px;font-weight:900;color:#fff4d4;letter-spacing:-1px}
+#orbital-aviary .oa-logo span{font-family:Caveat,cursive;font-size:1.25em;color:#e8f78d}
+#orbital-aviary .oa-header{background:#211b36;border-color:var(--line);padding:12px 17px}
+#orbital-aviary .oa-kicker{color:#dac5ed;letter-spacing:.065em;font-size:10px;margin:2px 0 0}
+#orbital-aviary .oa-hdr-actions{flex-wrap:wrap}
+#orbital-aviary .oa-status{background:#2c2442;padding:10px 17px}
+#orbital-aviary .oa-stat b{color:#fff6da}
+#orbital-aviary .oa-stat span{color:#dfcfea}
+#orbital-aviary .oa-minirow{background:#211b36}
+#orbital-aviary .oa-menu{background:#211830e8;border:1px solid #aa92ba;box-shadow:0 10px 30px #08041177;backdrop-filter:none}
+#orbital-aviary .oa-menu h2{font-family:Caveat,cursive;font-size:clamp(26px,5vw,48px);line-height:.95;color:#effaaf}
+#orbital-aviary .oa-menu p{color:#e3d5ed;max-width:300px}
+#orbital-aviary .oa-nav{background:#211b36}
+#orbital-aviary .oa-tab{font-size:14px;color:#cfbedf!important}
+#orbital-aviary .oa-tab.active{background:#3e3358!important;color:#ebfa9f!important}
+#orbital-aviary .oa-panel{background:#2a2240;border-color:var(--line);padding:16px}
+#orbital-aviary .oa-panelheading b{color:#fff2d5;font-size:16px}
+#orbital-aviary .oa-skin{background:#382d50!important;border:1px solid #62527b!important;min-height:105px!important}
+#orbital-aviary .oa-skin.current{background:#444a3f!important;border:2px solid #e6f88d!important}
+#orbital-aviary .oa-skin strong{font-size:12px}
+#orbital-aviary .oa-skin small{font-size:10px}
+#orbital-aviary .oa-ach{background:#372b4b;border-color:#594b72}
+#orbital-aviary .oa-ach.complete{background:#3a4839;border-color:#9abd6b}
+#orbital-aviary .oa-ach b{color:#fff3d6}
+#orbital-aviary .oa-maps{grid-template-columns:repeat(4,minmax(0,1fr))}
+#orbital-aviary .oa-map{min-height:92px!important;color:#fff;font-size:12px!important;text-shadow:0 1px 4px #15112a}
+#orbital-aviary[data-screen="collection"] .oa-stage,#orbital-aviary[data-screen="collection"] .oa-status,#orbital-aviary[data-screen="collection"] .oa-minirow,#orbital-aviary[data-screen="collection"] #oa-pause{display:none}
+#orbital-aviary[data-screen="game"] #oa-collection-play{display:none}
+#orbital-aviary[data-screen="collection"] .oa-panel{min-height:260px;padding:23px}
+#orbital-aviary[data-screen="collection"] .oa-skins{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#orbital-aviary[data-screen="collection"] .oa-skin{min-height:158px!important;padding:12px!important}
+#orbital-aviary[data-screen="collection"] .oa-skin canvas{height:108px;max-width:116px}
+#orbital-aviary[data-screen="collection"] .oa-skin strong{font-size:14px}
+#orbital-aviary[data-screen="collection"] .oa-achievements{grid-template-columns:repeat(3,minmax(0,1fr))}
+#orbital-aviary .oa-settings{color:var(--ink);background:#2a2340;border:1px solid #8b78ac;border-radius:20px;padding:20px 24px;max-width:min(540px,calc(100% - 24px));width:100%;max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 18px 70px #0009}
+#orbital-aviary .oa-settings::backdrop{background:#100b20b9}
+#orbital-aviary .oa-settings-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+#orbital-aviary .oa-settings-header h2{font-family:Caveat,cursive;font-size:40px;line-height:1;margin:0 0 3px;color:#e8f78d}
+#orbital-aviary .oa-settings-header p{color:#d5c7e4;margin:0;font-size:13px}
+#orbital-aviary #oa-settings-close{min-width:40px}
+#orbital-aviary .oa-settings-grid{display:grid;gap:8px}
+#orbital-aviary .oa-option{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#342b4c;border:1px solid #544665;padding:10px 12px;border-radius:11px}
+#orbital-aviary .oa-option b{font-size:14px;display:block;color:#fff2d3}
+#orbital-aviary .oa-option small{display:block;font-size:11px;color:#c8b9db;line-height:1.3;margin-top:3px}
+#orbital-aviary .oa-option select{max-width:194px;min-height:38px;padding:7px;font-size:12px}
+#orbital-aviary .oa-option input[type="range"]{width:120px;max-width:35%;accent-color:#e8f78d}
+#orbital-aviary .oa-option input[type="checkbox"]{width:22px;height:22px;flex:none;accent-color:#e8f78d}
+#orbital-aviary .oa-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+#orbital-aviary .oa-settings-footer .primary{min-width:100px}
+#orbital-aviary[data-motion="off"] .oa-mascot-track,#orbital-aviary[data-motion="off"] .oa-main-button,#orbital-aviary[data-motion="off"] .oa-level-track>div{transition:none}
+#orbital-aviary[data-quality="low"] #oa-mascot{filter:none}
+@media(max-width:800px){body{padding:12px}#orbital-aviary .oa-main-menu{padding:22px 24px 14px;min-height:0}#orbital-aviary .oa-main-layout{grid-template-columns:minmax(230px,.9fr) minmax(220px,1.1fr);gap:9px;min-height:470px}#orbital-aviary .oa-mascot-area{min-height:370px}#orbital-aviary #oa-mascot{height:330px}#orbital-aviary .oa-titleblock h1{font-size:clamp(53px,10vw,78px)}#orbital-aviary .oa-main-copy{padding:10px 0}#orbital-aviary .oa-main-actions{gap:9px}#orbital-aviary .oa-main-button{min-height:46px;font-size:15px}#orbital-aviary .oa-main-play{min-height:56px;font-size:19px}#orbital-aviary .oa-mascot-note{font-size:20px}}
+@media(max-width:560px){body{padding:7px}#orbital-aviary{border-radius:17px}#orbital-aviary .oa-main-menu{padding:14px 17px 15px}#orbital-aviary .oa-main-layout{display:flex;flex-direction:column;gap:0;min-height:0}#orbital-aviary .oa-main-copy{display:contents}#orbital-aviary .oa-titleblock{order:0;position:relative;margin:8px auto 0;text-align:center;width:100%;z-index:2}#orbital-aviary .oa-titleblock h1{font-size:clamp(53px,16vw,74px);margin:0 auto 11px;letter-spacing:-.075em}#orbital-aviary .oa-animals{margin-top:8px;transform:rotate(-5deg) translateX(6px)}#orbital-aviary .oa-tagline{margin:15px auto 0;font-size:12px;max-width:300px}#orbital-aviary .oa-mascot-area{order:1;min-height:220px;width:100%;max-width:330px;margin-top:4px;margin-bottom:6px}#orbital-aviary #oa-mascot{height:216px}#orbital-aviary .oa-mascot-track{width:90%;max-width:250px}#orbital-aviary .oa-planet{width:46px;right:7%}#orbital-aviary .oa-floating-star{font-size:22px}#orbital-aviary .oa-mascot-note{font-size:16px;bottom:1%;padding:4px 9px}#orbital-aviary .oa-main-actions{order:2;max-width:360px;width:100%;gap:8px;margin:5px 0 14px}#orbital-aviary .oa-main-button{min-height:43px;padding:8px 12px;grid-template-columns:25px 1fr 20px;font-size:14px}#orbital-aviary .oa-main-play{min-height:51px;font-size:19px}#orbital-aviary .oa-lobby-stats{grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;text-align:center}#orbital-aviary .oa-lobby-stats>div{padding:0}#orbital-aviary .oa-lobby-stats strong{font-size:21px}#orbital-aviary .oa-level{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px}#orbital-aviary .oa-level-track{margin:0}#orbital-aviary .oa-lobby-stats span{font-size:11px}#orbital-aviary .oa-hdr-actions button{font-size:11px;padding:8px;min-height:36px;min-width:32px}#orbital-aviary .oa-header{padding:8px;gap:6px}#orbital-aviary .oa-logo{font-size:20px}#orbital-aviary .oa-status{padding:8px}#orbital-aviary .oa-stat b{font-size:20px}#orbital-aviary .oa-stat:last-child b{font-size:11px}#orbital-aviary .oa-maps{grid-template-columns:repeat(3,minmax(0,1fr))}#orbital-aviary[data-screen="collection"] .oa-panel{padding:12px}#orbital-aviary[data-screen="collection"] .oa-skins{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#orbital-aviary[data-screen="collection"] .oa-skin{min-height:122px!important;padding:6px!important}#orbital-aviary[data-screen="collection"] .oa-skin canvas{height:77px}#orbital-aviary[data-screen="collection"] .oa-skin strong{font-size:11px}#orbital-aviary[data-screen="collection"] .oa-achievements{grid-template-columns:repeat(2,minmax(0,1fr))}#orbital-aviary .oa-settings{padding:14px}#orbital-aviary .oa-option{padding:8px;gap:6px}#orbital-aviary .oa-option select{max-width:46%;font-size:11px}#orbital-aviary .oa-option small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#orbital-aviary *{transition:none!important;animation:none!important}}
+
+/* V3: loja, controles e personalização */
+.game-shell{max-width:1440px}
+#orbital-aviary{max-width:var(--window-width,1100px);margin-inline:auto;container-type:inline-size}
+#orbital-aviary .oa-main-menu{background:radial-gradient(ellipse at 75% 40%,#8057aa55,transparent 62%),linear-gradient(145deg,#18142e,#38274c 72%,#211935)}
+#orbital-aviary .oa-main-actions{gap:9px}
+#orbital-aviary .oa-main-shop{background:#5b4070;border-color:#aa83c9}
+#orbital-aviary .oa-main-shop>span:first-child{color:#ffe39f}
+#orbital-aviary .oa-discord-icon{display:block;width:27px;height:27px;object-fit:contain;filter:drop-shadow(0 1px 2px #110e35)}
+#orbital-aviary .oa-lobby-stats{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(136px,1.4fr);gap:10px}
+#orbital-aviary .oa-lobby-stats>div:nth-child(4) strong{color:#ffdf8a}
+#orbital-aviary .oa-mascot-area{overflow:hidden;min-height:510px}
+#orbital-aviary .oa-mascot-track{width:min(72%,350px);cursor:grab;touch-action:none;transition:transform .22s cubic-bezier(.17,.8,.27,1.15)}
+#orbital-aviary #oa-mascot{height:350px}
+#orbital-aviary .oa-mascot-track.dragging{cursor:grabbing;transition:none!important}
+#orbital-aviary .oa-mascot-note,#orbital-aviary .oa-floating-star{pointer-events:none}
+#orbital-aviary .oa-mascot-track.dizzy img{animation:oaBonk .38s ease}
+#orbital-aviary .oa-dizzy{position:absolute;top:2%;left:14%;width:72%;height:29%;pointer-events:none;z-index:4;animation:oaSpin 1s linear infinite}
+#orbital-aviary .oa-dizzy span{position:absolute;font-size:clamp(16px,3vw,28px);filter:drop-shadow(0 2px 4px #0009);animation:oaCounter 1s linear infinite}
+#orbital-aviary .oa-dizzy span:nth-child(1){top:0;left:45%}
+#orbital-aviary .oa-dizzy span:nth-child(2){bottom:9%;left:8%}
+#orbital-aviary .oa-dizzy span:nth-child(3){bottom:9%;right:8%}
+@keyframes oaSpin{to{transform:rotate(360deg)}}@keyframes oaCounter{to{transform:rotate(-360deg)}}@keyframes oaBonk{0%,100%{transform:scale(1)}25%{transform:scale(1.07,.88) rotate(-7deg)}65%{transform:scale(.93,1.07) rotate(5deg)}}
+#orbital-aviary[data-animation="0"] .oa-dizzy,#orbital-aviary[data-animation="0"] .oa-dizzy span,#orbital-aviary[data-animation="0"] .oa-mascot-track.dizzy img{animation:none}
+#orbital-aviary[data-animation="1"] .oa-dizzy,#orbital-aviary[data-animation="1"] .oa-dizzy span{animation-duration:2s}
+#orbital-aviary[data-animation="3"] .oa-dizzy,#orbital-aviary[data-animation="3"] .oa-dizzy span{animation-duration:.65s}
+#orbital-aviary .oa-shop-info{color:#d7c9e8;font-size:13px;margin:4px 0 14px}
+#orbital-aviary .oa-token{color:#ffdf86;background:#523e3f;border:1px solid #bc9055;border-radius:999px;padding:5px 12px;font-size:17px}
+#orbital-aviary .oa-shop-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#orbital-aviary .oa-shop-card{min-width:0;padding:16px;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(150deg,#47304f,#2d243e);border:1px solid #765281;border-radius:16px;gap:8px}
+#orbital-aviary .oa-shop-card.rage{border-color:#ac606e;background:linear-gradient(150deg,#66343f,#35263c)}
+#orbital-aviary .oa-shop-card.speed{border-color:#b89b5a;background:linear-gradient(150deg,#5c4937,#352d3c)}
+#orbital-aviary .oa-shop-card.mini{border-color:#78a99e;background:linear-gradient(150deg,#345854,#292b44)}
+#orbital-aviary .oa-shop-icon{font-size:37px;line-height:1.1;text-shadow:0 3px 14px #0004}
+#orbital-aviary .oa-shop-card h3{font-family:Caveat,cursive;font-size:32px;line-height:1;margin:0}
+#orbital-aviary .oa-shop-card p{font-size:13px;color:#e3d6ee;margin:0 0 3px;flex:1}
+#orbital-aviary .oa-shop-card small{color:#e2d7f3;font-size:12px}
+#orbital-aviary .oa-shop-card button{width:100%;font-size:13px}
+#orbital-aviary .oa-shop-message{min-height:1.3em;color:#e8f78d;font-size:13px;margin:10px 0}
+#orbital-aviary .oa-assisted{padding-top:10px;border-top:1px solid #635478;color:#dfcde9}
+#orbital-aviary .oa-assisted b{color:#ffdf86}
+#orbital-aviary .oa-fps,#orbital-aviary .oa-power-status{position:absolute;z-index:1;pointer-events:none;font-size:12px;font-weight:800;background:#151529d6;padding:5px 9px;border-radius:9px;color:#f0ffd4;border:1px solid #ffffff45}
+#orbital-aviary .oa-fps{bottom:8px;left:8px;font-variant-numeric:tabular-nums}
+#orbital-aviary .oa-power-status{bottom:8px;left:50%;transform:translateX(-50%);color:#ffe39b;white-space:nowrap}
+#orbital-aviary .oa-powerbar,#orbital-aviary .oa-pad{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:#211b36;border-top:1px solid #473b5e}
+#orbital-aviary .oa-powerbar button{flex:1;min-width:90px;font-size:12px;background:#473653}
+#orbital-aviary .oa-powerbar button:first-child{border-color:#d66d78}
+#orbital-aviary .oa-pad button{min-width:62px;touch-action:none}
+#orbital-aviary[data-screen="collection"] .oa-powerbar,#orbital-aviary[data-screen="collection"] .oa-pad{display:none}
+#orbital-aviary .oa-option input[type="number"]{max-width:105px;color:var(--ink);background:#231c36;border:1px solid #76658e;border-radius:10px;padding:9px;font:inherit}
+#orbital-aviary .oa-nav{flex-wrap:wrap;padding:8px 10px 0;gap:3px}
+#orbital-aviary .oa-tab{font-size:clamp(12px,2vw,14px);padding-inline:10px}
+#orbital-aviary .oa-skins{grid-template-columns:repeat(6,minmax(0,1fr))}
+#orbital-aviary[data-screen="collection"] .oa-skins{grid-template-columns:repeat(5,minmax(0,1fr))}
+#orbital-aviary .oa-skin canvas{height:85px;max-width:105px}
+#orbital-aviary .oa-skin.locked canvas{filter:grayscale(.55);opacity:.73}
+@container (max-width:760px){
+ #orbital-aviary .oa-main-menu{padding:20px 22px 14px;min-height:0}
+ #orbital-aviary .oa-main-layout{grid-template-columns:minmax(200px,.9fr) minmax(190px,1.1fr);min-height:460px}
+ #orbital-aviary .oa-titleblock h1{font-size:clamp(48px,10cqw,74px)}
+ #orbital-aviary .oa-mascot-area{min-height:390px}
+ #orbital-aviary #oa-mascot{height:255px}
+ #orbital-aviary[data-screen="collection"] .oa-skins{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #orbital-aviary .oa-skins{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container (max-width:550px){
+ #orbital-aviary .oa-main-layout{display:flex;flex-direction:column;min-height:0;gap:2px}
+ #orbital-aviary .oa-main-copy{display:contents}
+ #orbital-aviary .oa-titleblock{order:0;margin:8px auto;text-align:center;width:100%}
+ #orbital-aviary .oa-titleblock h1{font-size:clamp(48px,15cqw,68px);margin:0 auto}
+ #orbital-aviary .oa-tagline{margin:22px auto 0}
+ #orbital-aviary .oa-mascot-area{order:1;width:100%;min-height:250px;max-width:355px}
+ #orbital-aviary #oa-mascot{height:180px}
+ #orbital-aviary .oa-main-actions{order:2;width:100%;max-width:360px;margin:5px 0 14px}
+ #orbital-aviary .oa-lobby-stats{grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+ #orbital-aviary .oa-level{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+ #orbital-aviary .oa-lobby-stats>div{padding:0}
+ #orbital-aviary .oa-lobby-stats strong{font-size:20px}
+ #orbital-aviary .oa-shop-items{grid-template-columns:1fr}
+ #orbital-aviary .oa-shop-card{padding:13px;gap:5px}
+ #orbital-aviary .oa-shop-card h3{font-size:27px}
+ #orbital-aviary .oa-shop-icon{font-size:28px}
+ #orbital-aviary[data-screen="collection"] .oa-skins,#orbital-aviary .oa-skins{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+}
+#orbital-aviary .oa-status{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(75px,1.35fr)}
+#orbital-aviary #oa-hud-tokens{color:#ffdf86}
+@container (max-width:440px){#orbital-aviary .oa-status{gap:4px;padding:8px 7px}#orbital-aviary .oa-stat span{font-size:9px;letter-spacing:0}#orbital-aviary .oa-stat b{font-size:18px}#orbital-aviary .oa-stat:last-child b{font-size:10px}}
