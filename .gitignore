@@ -1,0 +1,9 @@
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.zip
+node_modules/
+.vscode/
+__pycache__/

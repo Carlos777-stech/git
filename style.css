@@ -197,3 +197,7 @@ body{background:radial-gradient(ellipse at 8% 2%,#44305b 0%,#221b3a 34%,#100d20 
 #orbital-aviary .oa-status{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(75px,1.35fr)}
 #orbital-aviary #oa-hud-tokens{color:#ffdf86}
 @container (max-width:440px){#orbital-aviary .oa-status{gap:4px;padding:8px 7px}#orbital-aviary .oa-stat span{font-size:9px;letter-spacing:0}#orbital-aviary .oa-stat b{font-size:18px}#orbital-aviary .oa-stat:last-child b{font-size:10px}}
+
+#orbital-aviary .oa-save-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;background:#4a3447;border-bottom:1px solid #b48e73;color:#ffe2ac;padding:10px 16px;font-size:13px}#orbital-aviary .oa-save-banner span{flex:1;min-width:160px}#orbital-aviary .oa-muted{opacity:.55}#orbital-aviary #oa-zone-value{color:#fff5d7}
+
+#orbital-aviary .oa-privacy-note{color:#cfc7e6;font-size:11px;line-height:1.5;margin:10px 0 0}

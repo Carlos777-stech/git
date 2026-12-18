@@ -14,3 +14,17 @@ Testes automatizados com Node.js, DOM simulado e contexto de Canvas real (@napi-
 - Persistência dos dados ao recarregar.
 
 Limitação: os testes simulam DOM e registram imagens de Canvas, não constituem uma sessão real em Chromium/Firefox. Recomenda-se uma rodada manual no navegador do usuário (desktop e celular), principalmente arraste, toque e layout, antes de publicar. Não foi executado teste de FPS no notebook do usuário.
+
+## Regressão adicional V3.1
+Aprovado no Node.js com DOM simulado e Canvas real:
+- Migração do save V1 e de um save V3 com saldo compatível; persistência de níveis, compras, skins, configurações, recordes, poderes e mapas.
+- Save editado com saldo impossível: rejeitado. Inventário impossível, mesmo com checksum ajustado: rejeitado.
+- Conquistas adulteradas: recalculadas.
+- Uma cópia danificada: recupera outra válida; duas cópias danificadas: modo treino, não sobrescreve dados, reset apenas por confirmação.
+- Duas instâncias com save compartilhado: escrita antiga rejeitada; Web Locks (concessão/recusa simuladas) e compras antes da reserva testadas.
+- Estrela coletada antes de completar o portal, seguida de saída: não rende moeda. Iniciar/abandonar mapa: não registra visita.
+- Configurações fora dos limites: normalizadas.
+- Todos os testes de regressão V3 repetidos (incluindo Rage 5 portais em 3 segundos e voo simulado por 24 portais).
+- Arquivos e WebP inspecionados; sintaxe JavaScript OK.
+
+Limitação adicional: tentou-se iniciar Playwright/Chromium real, mas o executável do navegador não estava instalado (wrapper sem binário). Portanto CSP e Web Locks reais, layout e toque em navegador devem ser confirmados localmente. Teste mínimo: abra o site com Python http.server no localhost, verifique menu e imagens, jogue, compre um poder se houver saldo, recarregue, abra outra aba e verifique aviso de progresso bloqueado. Não apague saves reais para testar; use novo perfil de navegador para ensaios de corrupção.
