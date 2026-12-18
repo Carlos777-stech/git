@@ -1,5 +1,5 @@
-# Orbital · Animals — V3.2
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 19 skins, 7 mapas, 22 conquistas e loja de poderes. Aplicação estática, sem servidor de dados, dependências externas, login ou pagamentos.
+# Orbital · Animals — V3.3
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 19 skins, 12 mapas, 24 conquistas e loja de poderes. Aplicação estática, sem servidor de dados, dependências externas, login ou pagamentos.
 
 ## Rodar localmente
 No terminal do VS Code, dentro da pasta que contém index.html:
@@ -10,13 +10,13 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v3.2 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
+2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v3.3 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
 git add -- index.html style.css game.js assets/music README.md TESTES.md MUSIC_LICENSES.md
 git diff --cached --stat
-git commit -m "Orbital Animals V3.2 - Musical Update"
+git commit -m "Orbital Animals V3.3 - Voo do Ninho"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5.
@@ -24,23 +24,31 @@ O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache
 ## Música local e tela cheia
 - Clique em Ouvir trilha ou interaja com o menu. Em Configurações selecione a trilha fixa, por mapa, aleatória ou desativada. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
 - F ou ⛶ abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário mantém 16:9, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
-- As cinco músicas originais já vêm prontas. Para usar as cinco faixas de Kevin MacLeod, rode opcionalmente `python3 instalar_trilhas.py` na raiz do projeto antes de executar git add. Requer internet. Verifique se a conclusão foi confirmada, teste no navegador e mantenha MUSIC_LICENSES.md. O instalador não precisa ser publicado. Para voltar ao pacote padrão troque data-pack="km" por data-pack="oa" em index.html.
+- As oito músicas originais já vêm prontas. Para usar as cinco faixas de Kevin MacLeod, rode opcionalmente `python3 instalar_trilhas.py` na raiz do projeto antes de executar git add. Requer internet. Verifique se a conclusão foi confirmada, teste no navegador e mantenha MUSIC_LICENSES.md. O instalador não precisa ser publicado. Para voltar ao pacote padrão troque data-pack="km" por data-pack="oa" em index.html.
 - AUDITORIA.md descreve a versão 3.1. A 3.2 permite mídia da própria origem e adiciona links de créditos externos, abertos por escolha do jogador. A instalação opcional usa a rede apenas no computador que prepara o jogo.
 
+## Voo do Ninho
+O jogo comum não envia dados para o bot. Para ganhar Ovinhos promocionais, use /ovo orbital no Nosso Ninho após a instalação do patch privado. Abra o link pessoal e selecione Desafio do Ninho. Controle com botões ou setas. Passe pelos seis portais e cole o código no mesmo comando. Cada estrela vale um Ovinho (um resgate por dia, máximo seis). O bot recalcula o voo. O código não inclui dados pessoais. Não compartilhe o link. O desafio não consome poderes nem altera recordes locais.
+
 ## Controles
+- Configurações → Personalizar teclas. Escolha uma ação, depois A–Z, número ou espaço. Conflitos trocam as teclas. V toca o som da skin, também disponível ao clicar nela na coleção com FX ligado.
+- Três vidas, imunidade de 1,55 s após dano. A/D ou setas para alcançar estrelas. No celular, arraste na partida comum. Baú a cada seis portais dá uma vida ou 5 s de desaceleração com vida cheia. Banana empurra para baixo. O desafio diário usa seu próprio percurso sem itens.
+- As faixas 6 a 8 são relaxantes. Selecione Só relaxantes ou uma faixa fixa.
+
 - Espaço / seta para cima / toque: voo.
 - WASD (opcional): W sobe, S desce, A e D movem lateralmente dentro do corredor. O movimento lateral ajuda a posicionar; não permite contornar portais.
 - P ou Escape: pausa / retoma. R: reiniciar após derrota.
-- 1, 2, 3: Rage, Velocidade e Hitbox; também há botões na tela com estoque.
+- 1, 2, 3, 4: Rage, Velocidade, Hitbox e Lento; também há botões na tela com estoque.
 - Menu: arraste o mascote; ao alcançar as bordas, ele reage. Ao bater nas bordas, passarinhos giram. Coloque o cursor sobre ele e pressione P para fazer carinho (PatPat!): aparecem corações e uma reação de carinho. O mascote volta à posição inicial após soltar.
 - Graus de animação 0–3, qualidade, resolução automática/predefinida/personalizada (16:9, 480–1920 px), largura da área de jogo, limite e contador FPS, WASD e controles visíveis, áudio, partículas e guia de altura. A opção de resolução não altera a resolução física do monitor ou tamanho da janela do navegador.
 
 ## Progresso e loja
-Tokens: +2 por portal, +3 por estrela, +5 por nível alcançado. Níveis: 1 + piso((portais totais + 2 × estrelas)/15). Os tokens são exclusivamente moeda do jogo, sem pagamento real.
+Tokens: +1 por portal, +4 por estrela, +5 por nível alcançado. Níveis: 1 + piso((portais totais + 2 × estrelas)/15). Os tokens são exclusivamente moeda do jogo, sem pagamento real.
+- Lento: 26 tokens, -32% por 5 segundos.
 - Rage: 30 tokens, 3 segundos, vermelho, imunidade a colisões, aceleração para destruir e passar até cinco portais.
 - Velocidade: 18 tokens, 4 segundos, +35% de velocidade.
 - Hitbox: 45 tokens, 5 segundos, raio de colisão reduzido de 0,32 para 0,15 unidades.
-Compra aumenta o estoque; ativação consome uma unidade. Um poder de cada vez. Pausar congela o tempo do poder. Treino não dá progresso e não consome poderes.
+O saldo anterior conserva o valor já ganho. A pontuação econômica nova vale só para portais e estrelas novos. Compra aumenta o estoque; ativação consome uma unidade. Um poder de cada vez. Pausar congela o tempo do poder. Treino não dá progresso e não consome poderes.
 Recordes com poderes são separados dos recordes clássicos/turbo sem poderes. O modo assistido ainda rende XP, estrelas e tokens. Skins são desbloqueadas por recordes, nível, estrelas e conquistas; não alteram a hitbox.
 
 ## Salvamento

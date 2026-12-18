@@ -310,3 +310,32 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
  #orbital-aviary[data-screen=game] .oa-kicker{max-width:53px;font-size:9px;letter-spacing:0}
  #orbital-aviary[data-screen=game] #oa-biome{font-size:10px}
 }
+/* V3.3 */
+#orbital-aviary .oa-keyboard{padding:12px}
+#orbital-aviary .oa-keyboard summary{font-size:15px;font-weight:800}
+#orbital-aviary .oa-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:6px 16px;margin-bottom:12px}
+#orbital-aviary .oa-keys label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#ebe7ff}
+#orbital-aviary .oa-keys button{min-width:56px;padding:5px 9px;color:#a1f6db}
+#orbital-aviary #key-msg{display:block;color:#ffde91;margin:6px auto}
+#orbital-aviary #oa-lives{font-size:19px;color:#ff7696;letter-spacing:2px}
+#orbital-aviary #oa-ninho{background:#a0f1dd;color:#281941}
+#orbital-aviary #oa-claim{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}
+#orbital-aviary #oa-code{width:118px;color:#f1ffb8;border:1px solid #8775aa;background:#18132b;border-radius:9px;padding:7px}
+#orbital-aviary[data-mission=yes] .oa-dock .oa-powerbar{display:none}
+#orbital-aviary[data-mission=yes] .oa-dock{justify-content:center}
+#orbital-aviary .oa-shop-items{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+#orbital-aviary .oa-dock .oa-powerbar #oa-use-speed{flex:1.3}
+@container(max-width:1140px){#orbital-aviary .oa-dock .oa-minirow span{display:none}}
+@container(max-width:550px){
+ #orbital-aviary #oa-lives{font-size:14px;letter-spacing:0}
+ #orbital-aviary .oa-dock .oa-powerbar{display:grid;grid-template-columns:1fr 1fr}
+ #orbital-aviary .oa-dock .oa-powerbar button{min-height:33px;padding:3px}
+ #orbital-aviary .oa-strip{gap:4px;font-size:9px}
+ #orbital-aviary .oa-strip:has(.oa-toast.show) .oa-zone{display:none}
+}
+@media(max-height:540px) and (max-width:760px){
+ #orbital-aviary .oa-dock .oa-pad button{font-size:9px;padding:0}
+ #orbital-aviary .oa-dock .oa-powerbar button{font-size:9px;padding:0}
+ #orbital-aviary .oa-dock .oa-powerbar{flex:3.6}
+ #orbital-aviary .oa-dock .oa-minirow{display:none}
+}

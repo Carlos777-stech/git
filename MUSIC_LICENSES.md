@@ -1,5 +1,5 @@
 # Orbital · Animals — música e efeitos
-A edição padrão usa cinco composições instrumentais sintetizadas para este projeto com auxílio de IA, sem samples externos. PatPat em Órbita, Salto Solar, Turbo de Queijo, Maré de Saturno e Luar de Neon. Os efeitos são gerados por Web Audio. Nenhum registro de exclusividade ou garantia contra reivindicações automáticas é oferecido.
+A edição padrão usa oito composições instrumentais sintetizadas para este projeto com auxílio de IA, sem samples externos. PatPat em Órbita, Salto Solar, Turbo de Queijo, Maré de Saturno, Luar de Neon, Chuva de Algodão, Lago Lunar e Jardim em Órbita. Os efeitos são gerados por Web Audio. Nenhum registro de exclusividade ou garantia contra reivindicações automáticas é oferecido.
 
 ## Pacote opcional de Kevin MacLeod
 Somente quando instalado. Cada gravação abaixo é de Kevin MacLeod (incompetech.com), sob [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Arquivos preservados, apenas renomeados. Repetição, volume e fades aplicados pelo player. Sem endosso do compositor. Mantenha estes créditos e os links na distribuição.

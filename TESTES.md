@@ -1,3 +1,6 @@
+# Verificações V3.3
+Regressão local em Node com DOM simulado e Canvas real. Vidas, escudo, baú, banana, estrelas laterais, preços e progresso, teclas e poderes. Chromium sem interface em oito tamanhos, seleção dos cinco mapas, persistência de tecla, trilha calma e abertura do desafio. Replays do jogo conferidos com a regra Python em contas fictícias. Sem testes em aparelho físico ou no Discord de produção.
+
 # Verificações V3.2
 - Regressão com a suíte da V3.1.1 (DOM simulado e Canvas real), incluindo saves, loja, poderes, mapas, PatPat e conquistas.
 - Chromium headless local, tela cheia via botão, FPS e WASD ligados. Medições da área 16:9, cabeçalho e rodapé em 1366×768, 1920×1080, 1024×600, 800×360, 640×360, 568×320, 390×844 e 320×568. Reprodução local e mudança por seletor. Não equivale a teste em celular físico.
