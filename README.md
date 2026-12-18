@@ -1,4 +1,4 @@
-# Orbital · Animals — V3.1
+# Orbital · Animals — V3.1.1
 Jogo arcade de voo em perspectiva 3D, com animais de memes, 19 skins, 7 mapas, 22 conquistas e loja de poderes. Aplicação estática, sem servidor de dados, dependências externas, login ou pagamentos.
 
 ## Rodar localmente
@@ -26,7 +26,7 @@ O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache
 - WASD (opcional): W sobe, S desce, A e D movem lateralmente dentro do corredor. O movimento lateral ajuda a posicionar; não permite contornar portais.
 - P ou Escape: pausa / retoma. R: reiniciar após derrota.
 - 1, 2, 3: Rage, Velocidade e Hitbox; também há botões na tela com estoque.
-- Menu: arraste o mascote; ao alcançar as bordas, ele reage. Coloque o cursor sobre ele e pressione P para ver passarinhos girarem. O mascote volta à posição inicial após soltar.
+- Menu: arraste o mascote; ao alcançar as bordas, ele reage. Ao bater nas bordas, passarinhos giram. Coloque o cursor sobre ele e pressione P para fazer carinho (PatPat!): aparecem corações e uma reação de carinho. O mascote volta à posição inicial após soltar.
 - Graus de animação 0–3, qualidade, resolução automática/predefinida/personalizada (16:9, 480–1920 px), largura da área de jogo, limite e contador FPS, WASD e controles visíveis, áudio, partículas e guia de altura. A opção de resolução não altera a resolução física do monitor ou tamanho da janela do navegador.
 
 ## Progresso e loja

@@ -28,3 +28,9 @@ Aprovado no Node.js com DOM simulado e Canvas real:
 - Arquivos e WebP inspecionados; sintaxe JavaScript OK.
 
 Limitação adicional: tentou-se iniciar Playwright/Chromium real, mas o executável do navegador não estava instalado (wrapper sem binário). Portanto CSP e Web Locks reais, layout e toque em navegador devem ser confirmados localmente. Teste mínimo: abra o site com Python http.server no localhost, verifique menu e imagens, jogue, compre um poder se houver saldo, recarregue, abra outra aba e verifique aviso de progresso bloqueado. Não apague saves reais para testar; use novo perfil de navegador para ensaios de corrupção.
+
+## V3.1.1 — PatPat
+- P com o cursor sobre o mascote: agora exibe corações e PatPat; não exibe passarinhos girando.
+- Arraste até a borda: reage com passarinhos girando, encerra o efeito de carinho e mantém o retorno à posição original.
+- O temporizador encerra a reação e restaura a dica de controle. P durante a partida continua reservado à pausa.
+- Todos os testes automatizados de regressão de V3.1 passaram novamente. A animação CSS em navegador real ainda não foi validada.

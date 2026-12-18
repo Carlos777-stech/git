@@ -201,3 +201,17 @@ body{background:radial-gradient(ellipse at 8% 2%,#44305b 0%,#221b3a 34%,#100d20 
 #orbital-aviary .oa-save-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;background:#4a3447;border-bottom:1px solid #b48e73;color:#ffe2ac;padding:10px 16px;font-size:13px}#orbital-aviary .oa-save-banner span{flex:1;min-width:160px}#orbital-aviary .oa-muted{opacity:.55}#orbital-aviary #oa-zone-value{color:#fff5d7}
 
 #orbital-aviary .oa-privacy-note{color:#cfc7e6;font-size:11px;line-height:1.5;margin:10px 0 0}
+
+/* PatPat: resposta de carinho separada da reação às bordas. */
+#orbital-aviary .oa-pat-hearts{position:absolute;inset:5% 10% auto;height:45%;pointer-events:none;z-index:4}
+#orbital-aviary .oa-pat-hearts span{position:absolute;color:#ffdf86;font-size:clamp(25px,4vw,42px);font-weight:900;text-shadow:0 3px 12px #f5c55875;animation:oaPatFloat 1.25s ease-out both}
+#orbital-aviary .oa-pat-hearts span:nth-child(1){left:12%;top:30%;--pat-x:-15px}
+#orbital-aviary .oa-pat-hearts span:nth-child(2){left:43%;top:1%;--pat-x:0px;animation-delay:.08s}
+#orbital-aviary .oa-pat-hearts span:nth-child(3){right:10%;top:25%;--pat-x:15px;animation-delay:.15s}
+#orbital-aviary .oa-mascot-track.patted img{animation:oaPatBounce .55s ease both}
+@keyframes oaPatFloat{0%{transform:translate(0,10px) scale(.75);opacity:0}20%{opacity:1;transform:translate(0,0) scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translate(var(--pat-x),-38px) scale(.96)}}
+@keyframes oaPatBounce{0%,100%{transform:scale(1)}25%{transform:translateY(4px) scale(1.065,.94)}65%{transform:translateY(-8px) scale(.97,1.035)}}
+#orbital-aviary[data-animation="0"] .oa-pat-hearts span,#orbital-aviary[data-animation="0"] .oa-mascot-track.patted img{animation:none}
+#orbital-aviary[data-animation="1"] .oa-mascot-track.patted img{animation: none}
+#orbital-aviary[data-animation="3"] .oa-mascot-track.patted img{animation-duration:.65s}
+@media(prefers-reduced-motion:reduce){#orbital-aviary .oa-pat-hearts span,#orbital-aviary .oa-mascot-track.patted img{animation:none!important}}
