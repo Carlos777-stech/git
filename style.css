@@ -215,3 +215,98 @@ body{background:radial-gradient(ellipse at 8% 2%,#44305b 0%,#221b3a 34%,#100d20 
 #orbital-aviary[data-animation="1"] .oa-mascot-track.patted img{animation: none}
 #orbital-aviary[data-animation="3"] .oa-mascot-track.patted img{animation-duration:.65s}
 @media(prefers-reduced-motion:reduce){#orbital-aviary .oa-pat-hearts span,#orbital-aviary .oa-mascot-track.patted img{animation:none!important}}
+
+/* V3.2 — painel de voo */
+#orbital-aviary #oa-radio{display:block;margin:0 auto 14px;color:#9bfae8;background:#211b36;border:1px solid #66588a;border-radius:30px;font-size:13px;padding:8px 17px}
+#orbital-aviary .oa-mixer{background:#19152e;border:1px solid #655687;border-radius:16px;padding:6px 12px;grid-column:1/-1}
+#orbital-aviary .oa-mixer select{max-width:50%}
+#orbital-aviary .oa-mixer details{padding:9px 0;color:#d8d1ee}
+#orbital-aviary .oa-mixer summary,#orbital-aviary .oa-mixer a{cursor:pointer;color:#88ecd8}
+#orbital-aviary[data-screen=collection] :is(.oa-dock,.oa-strip,#oa-full){display:none}
+body:has(#orbital-aviary[data-screen=game]){padding:0;overflow:hidden;background:radial-gradient(ellipse at top,#33264f,#100e21)}
+body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
+#orbital-aviary[data-screen=game]{height:100vh;height:100dvh;display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none;background:transparent;max-width:var(--window-width)}
+#orbital-aviary[data-screen=game]:fullscreen{max-width:none;background:#110f22}
+#orbital-aviary[data-screen=game] .oa-game-view{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;align-content:center}
+#orbital-aviary[data-screen=game] :is(.oa-nav,.oa-panel){display:none!important}
+#orbital-aviary[data-screen=game] .oa-header{padding:6px 14px;gap:6px;flex-wrap:nowrap;background:#201b36}
+#orbital-aviary[data-screen=game] .oa-header>div:first-child{display:flex;align-items:center;gap:14px}
+#orbital-aviary[data-screen=game] .oa-logo{font-size:22px;white-space:nowrap}
+#orbital-aviary[data-screen=game] .oa-kicker{font-size:10px;margin:0;color:#a09abf}
+#orbital-aviary[data-screen=game] .oa-hdr-actions{flex-wrap:nowrap;gap:5px}
+#orbital-aviary[data-screen=game] .oa-hdr-actions button{min-height:32px;padding:5px 11px;border-radius:10px}
+#orbital-aviary[data-screen=game] #oa-pause{background:#91eada;color:#171328;border-color:#93ffdd}
+#orbital-aviary[data-screen=game] .oa-status{background:linear-gradient(105deg,#332853,#24203e);padding:9px 15px;gap:6px;grid-template-columns:1fr 1fr 1fr 1fr 1.5fr}
+#orbital-aviary[data-screen=game] .oa-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;border-right:1px solid #ffffff18}
+#orbital-aviary[data-screen=game] .oa-stat:last-child{border:0}
+#orbital-aviary[data-screen=game] .oa-stat b{font-size:20px}
+#orbital-aviary[data-screen=game] #oa-score{color:#baffcf}
+#orbital-aviary[data-screen=game] #oa-stars{color:#ffda76}
+#orbital-aviary[data-screen=game] #oa-biome{font-size:15px;color:#b6e9ff}
+#orbital-aviary .oa-strip{display:flex;align-items:center;gap:14px;background:#19162d;padding:0 14px;height:31px;font-size:12px;white-space:nowrap}
+#orbital-aviary .oa-strip>div{position:static;transform:none;box-shadow:none;padding:0;border:0;background:none;font-size:inherit}
+#orbital-aviary .oa-strip .oa-zone{display:flex;align-items:center;gap:9px}
+#orbital-aviary .oa-strip progress{accent-color:#78edce;width:80px;height:8px}
+#orbital-aviary .oa-strip .oa-toast{flex:1;text-align:right;max-width:none;overflow:hidden;text-overflow:ellipsis}
+#orbital-aviary .oa-strip .oa-fps{order:5;color:#92ecde}
+#orbital-aviary[data-screen=game] .oa-stage{container-type:size;display:grid;place-items:center;min-height:0;background:radial-gradient(#2b2545,#100e1e);grid-template:100% / 100%}
+#orbital-aviary[data-screen=game] #oa-canvas{width:min(100cqw,177.77777cqh);height:auto;max-height:100%;object-fit:contain;box-shadow:0 0 40px #06041666}
+#orbital-aviary .oa-dock{display:flex;align-items:center;gap:8px;background:#211c37;padding:9px 12px;border-top:1px solid #514568}
+#orbital-aviary .oa-dock>div{padding:0;gap:5px;border:none;background:none;flex-wrap:nowrap}
+#orbital-aviary .oa-dock button{min-width:0;font-size:12px;min-height:36px;white-space:nowrap;border-radius:10px;padding:6px 9px}
+#orbital-aviary .oa-dock .oa-powerbar{flex:1}
+#orbital-aviary .oa-dock .oa-powerbar button:disabled{opacity:.76;color:#dad4e8;background:#302941}
+#orbital-aviary .oa-dock .oa-minirow{order:3}
+#orbital-aviary .oa-dock .oa-minirow span{font-size:11px}
+#orbital-aviary .oa-dock #oa-flap{min-width:78px}
+@container (max-width:1030px){
+ #orbital-aviary .oa-dock .oa-minirow span,#orbital-aviary[data-screen=game] .oa-logo{display:none}
+}
+@container (max-width:740px){
+ #orbital-aviary .oa-dock{flex-wrap:wrap;gap:6px;padding:6px}
+ #orbital-aviary .oa-dock .oa-powerbar{flex:1 0 100%}
+ #orbital-aviary .oa-dock .oa-pad{flex:1}
+ #orbital-aviary .oa-dock .oa-pad button{flex:1}
+ #orbital-aviary .oa-dock button{font-size:11px;padding:5px 3px}
+ #orbital-aviary .oa-dock .oa-minirow{flex:1}
+ #orbital-aviary .oa-dock #oa-flap{width:100%}
+ #orbital-aviary[data-screen=game] .oa-header{padding:5px}
+ #orbital-aviary[data-screen=game] .oa-hdr-actions button{font-size:11px;padding:4px 6px;min-width:31px}
+ #orbital-aviary[data-screen=game] .oa-status{padding:6px 2px;gap:1px}
+ #orbital-aviary[data-screen=game] .oa-stat span{font-size:9px;letter-spacing:0}
+ #orbital-aviary[data-screen=game] .oa-stat b{font-size:16px}
+ #orbital-aviary[data-screen=game] #oa-biome{font-size:11px}
+ #orbital-aviary .oa-strip{padding:0 6px;gap:6px;font-size:10px}
+ #orbital-aviary .oa-strip progress{display:none}
+}
+@media(max-height:540px){
+ #orbital-aviary[data-screen=game] .oa-header{padding:2px 5px}
+ #orbital-aviary[data-screen=game] .oa-status{padding:2px}
+ #orbital-aviary[data-screen=game] .oa-stat{flex-direction:row;gap:4px}
+ #orbital-aviary[data-screen=game] .oa-stat b{font-size:15px}
+ #orbital-aviary[data-screen=game] .oa-stat:last-child span{display:none}
+ #orbital-aviary .oa-strip{height:22px}
+ #orbital-aviary .oa-dock{padding:3px;flex-wrap:nowrap;gap:4px}
+ #orbital-aviary .oa-dock .oa-powerbar{flex:3}
+ #orbital-aviary .oa-dock button{min-height:31px;font-size:10px;padding:3px}
+ #orbital-aviary .oa-dock .oa-minirow{flex:0}
+ #orbital-aviary .oa-dock .oa-pad{flex:1.2}
+ #orbital-aviary .oa-dock #oa-flap{min-width:46px}
+}
+@media(orientation:portrait){
+ #orbital-aviary[data-screen=game] .oa-game-view{grid-template-rows:auto auto auto minmax(0,min(56.25cqw,58dvh)) auto;align-content:center}
+ #orbital-aviary .oa-dock button{min-height:43px}
+}
+#orbital-aviary .oa-strip progress{appearance:none;height:6px;border:0;background:#49405f;border-radius:6px;overflow:hidden}
+#orbital-aviary .oa-strip progress::-webkit-progress-bar{background:#49405f}
+#orbital-aviary .oa-strip progress::-webkit-progress-value{background:#83f4c3}
+#orbital-aviary .oa-strip progress::-moz-progress-bar{background:#83f4c3}
+#orbital-aviary .oa-dock .oa-powerbar button:enabled{color:#fff;border:1px solid #bb94ff;background:#543988}
+#orbital-aviary .oa-dock #oa-use-rage:enabled{background:#853043;border-color:#ffad99}
+#orbital-aviary .oa-dock #oa-use-speed:enabled{background:#135956;border-color:#83f4c3}
+@container (max-width:420px){
+ #orbital-aviary .oa-dock .oa-powerbar button{font-size:10px}
+ #orbital-aviary .oa-dock .oa-powerbar #oa-use-speed{flex:1.4}
+ #orbital-aviary[data-screen=game] .oa-kicker{max-width:53px;font-size:9px;letter-spacing:0}
+ #orbital-aviary[data-screen=game] #oa-biome{font-size:10px}
+}

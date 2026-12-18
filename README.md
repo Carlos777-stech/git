@@ -1,4 +1,4 @@
-# Orbital · Animals — V3.1.1
+# Orbital · Animals — V3.2
 Jogo arcade de voo em perspectiva 3D, com animais de memes, 19 skins, 7 mapas, 22 conquistas e loja de poderes. Aplicação estática, sem servidor de dados, dependências externas, login ou pagamentos.
 
 ## Rodar localmente
@@ -10,16 +10,22 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v3.1 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
+2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v3.2 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
-git add -- .gitignore .nojekyll index.html style.css game.js assets README.md TESTES.md AUDITORIA.md
+git add -- index.html style.css game.js assets/music README.md TESTES.md MUSIC_LICENSES.md
 git diff --cached --stat
-git commit -m "Orbital Animals v3.1: integridade do progresso e seguranca"
+git commit -m "Orbital Animals V3.2 - Musical Update"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5.
+
+## Música local e tela cheia
+- Clique em Ouvir trilha ou interaja com o menu. Em Configurações selecione a trilha fixa, por mapa, aleatória ou desativada. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
+- F ou ⛶ abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário mantém 16:9, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
+- As cinco músicas originais já vêm prontas. Para usar as cinco faixas de Kevin MacLeod, rode opcionalmente `python3 instalar_trilhas.py` na raiz do projeto antes de executar git add. Requer internet. Verifique se a conclusão foi confirmada, teste no navegador e mantenha MUSIC_LICENSES.md. O instalador não precisa ser publicado. Para voltar ao pacote padrão troque data-pack="km" por data-pack="oa" em index.html.
+- AUDITORIA.md descreve a versão 3.1. A 3.2 permite mídia da própria origem e adiciona links de créditos externos, abertos por escolha do jogador. A instalação opcional usa a rede apenas no computador que prepara o jogo.
 
 ## Controles
 - Espaço / seta para cima / toque: voo.

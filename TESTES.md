@@ -1,3 +1,8 @@
+# Verificações V3.2
+- Regressão com a suíte da V3.1.1 (DOM simulado e Canvas real), incluindo saves, loja, poderes, mapas, PatPat e conquistas.
+- Chromium headless local, tela cheia via botão, FPS e WASD ligados. Medições da área 16:9, cabeçalho e rodapé em 1366×768, 1920×1080, 1024×600, 800×360, 640×360, 568×320, 390×844 e 320×568. Reprodução local e mudança por seletor. Não equivale a teste em celular físico.
+- Verificação dos cinco MP3 originais com ffprobe. Instalador opcional testado com respostas simuladas. O download real dos MP3 de Kevin MacLeod retornou 503 neste ambiente. Não foi feita publicação no repositório.
+
 # Verificação V3
 Testes automatizados com Node.js, DOM simulado e contexto de Canvas real (@napi-rs/canvas):
 - Sintaxe JavaScript, carregamento do jogo e dos arquivos de imagem.
