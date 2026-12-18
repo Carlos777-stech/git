@@ -1,3 +1,12 @@
+# Validação V4.0
+
+- Abra Coleção e pets, confira 19 skins, 12 mapas, 32 conquistas e três pets. Filtre troféus. Confira as metas com um save anterior. Equipe e guarde um pet, recarregue e confira a escolha.
+- Abra a loja sem saldo, ganhe tokens, compre um poder e confira o inventário. Confira o resumo da partida. No treino não há ganho persistente.
+- Teste estrelas laterais, baú, banana, vida extra, mini e Rage em janela e tela cheia. Selecione as oito faixas nas configurações.
+- Verifique o modo visitante sem servidor. Para o modo conectado siga o guia privado e teste em duas sessões antes de liberar. Um save antigo não deve sobrescrever a revisão mais nova.
+
+## Roteiro anterior para regressão
+
 # Verificações V3.3
 Regressão local em Node com DOM simulado e Canvas real. Vidas, escudo, baú, banana, estrelas laterais, preços e progresso, teclas e poderes. Chromium sem interface em oito tamanhos, seleção dos cinco mapas, persistência de tecla, trilha calma e abertura do desafio. Replays do jogo conferidos com a regra Python em contas fictícias. Sem testes em aparelho físico ou no Discord de produção.
 

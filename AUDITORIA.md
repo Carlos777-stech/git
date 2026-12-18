@@ -1,3 +1,7 @@
+# Escopo V4.0
+
+A análise mais abaixo é histórica. A V4 permite conexões à própria origem e o serviço privado acrescenta imagens de avatar do CDN do Discord. O pacote público não precisa de segredos. O save do jogo não é fonte de créditos de Discord. O bot valida membro, cargo, sessão, replay, prazo e limite diário. Não há garantia contra automação ou manipulação do progresso pessoal.
+
 # Orbital · Animals — auditoria de segurança e integridade V3.1
 
 Data: 18/12/2026. Base: ZIP "bichos em orbital compactado.zip" fornecido pelo proprietário do projeto. Todos os 15 arquivos do ZIP eram idênticos aos da V3 entregue anteriormente. O arquivo não incluía histórico Git, credenciais nem os arquivos ocultos .gitignore e .nojekyll. Validação e revisão abaixo se restringem a esses arquivos e às correções da V3.1; não abrangem uma hospedagem ativa, a conta GitHub ou o computador do proprietário.

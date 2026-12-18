@@ -1,5 +1,11 @@
-# Orbital · Animals — V3.3
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 19 skins, 12 mapas, 24 conquistas e loja de poderes. Aplicação estática, sem servidor de dados, dependências externas, login ou pagamentos.
+# Orbital · Animals — V4.0
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 19 skins, 12 mapas, 32 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## Novidades
+
+Em Coleção e pets → Pets ou Lojinha → Ver pets e metas, equipe Galinha Banana com 3 portais, Galopera com 8 estrelas e Cavalelha com 5 mapas visitados. As metas são cumulativas. Equipar ou guardar é grátis. Os companheiros não alteram colisões nem Ovinhos. O painel de conquistas tem filtros e progresso individual. A loja mostra o estoque e quanto falta para comprar. Os oito arranjos foram refeitos e os colecionáveis ganharam novas formas e áreas de contato.
+
+No serviço conectado, entre com Discord para salvar progresso por conta e acessar o perfil. O login usa identificação básica. A página exibe o nome e avatar, mais os dados do Projeto Ovinhos para participantes. O jogo sincroniza o progresso ao salvar e ao carregar a conta. Aguarde Sincronizado antes de trocar de aparelho. O visitante mantém o progresso no navegador de origem. A conta inicia separada. Vídeo, teclas e volume ficam em cada dispositivo. O modo conectado usa cookies de sessão. Saia da conta no computador compartilhado.
 
 ## Rodar localmente
 No terminal do VS Code, dentro da pasta que contém index.html:
@@ -10,13 +16,13 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v3.3 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
+2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.0 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
-git add -- index.html style.css game.js assets/music README.md TESTES.md MUSIC_LICENSES.md
+git add -- index.html style.css game.js assets .gitignore .nojekyll README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
 git diff --cached --stat
-git commit -m "Orbital Animals V3.3 - Voo do Ninho"
+git commit -m "Orbital Animals V4.0 - Voo do Ninho"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5.
@@ -28,7 +34,7 @@ O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache
 - AUDITORIA.md descreve a versão 3.1. A 3.2 permite mídia da própria origem e adiciona links de créditos externos, abertos por escolha do jogador. A instalação opcional usa a rede apenas no computador que prepara o jogo.
 
 ## Voo do Ninho
-O jogo comum não envia dados para o bot. Para ganhar Ovinhos promocionais, use /ovo orbital no Nosso Ninho após a instalação do patch privado. Abra o link pessoal e selecione Desafio do Ninho. Controle com botões ou setas. Passe pelos seis portais e cole o código no mesmo comando. Cada estrela vale um Ovinho (um resgate por dia, máximo seis). O bot recalcula o voo. O código não inclui dados pessoais. Não compartilhe o link. O desafio não consome poderes nem altera recordes locais.
+Na edição conectada, o botão Desafio do Ninho inicia o voo e envia o replay para resgate automático ao terminar com estrelas. Na edição visitante, use o caminho manual. Para ganhar Ovinhos promocionais, use /ovo orbital no Nosso Ninho após a instalação do patch privado. Abra o link pessoal e selecione Desafio do Ninho. Controle com botões ou setas. Passe pelos seis portais e cole o código no mesmo comando. Cada estrela vale um Ovinho mais metade do bônus do pet equipado no bot, arredondada para baixo e aplicada uma vez por dia ao total. O bot recalcula o voo. O código não inclui dados pessoais. Não compartilhe o link. O desafio não consome poderes nem altera recordes locais.
 
 ## Controles
 - Configurações → Personalizar teclas. Escolha uma ação, depois A–Z, número ou espaço. Conflitos trocam as teclas. V toca o som da skin, também disponível ao clicar nela na coleção com FX ligado.
@@ -47,7 +53,7 @@ Tokens: +1 por portal, +4 por estrela, +5 por nível alcançado. Níveis: 1 + pi
 - Lento: 26 tokens, -32% por 5 segundos.
 - Rage: 30 tokens, 3 segundos, vermelho, imunidade a colisões, aceleração para destruir e passar até cinco portais.
 - Velocidade: 18 tokens, 4 segundos, +35% de velocidade.
-- Hitbox: 45 tokens, 5 segundos, raio de colisão reduzido de 0,32 para 0,15 unidades.
+- Hitbox: 45 tokens, 5 segundos, raio de colisão reduzido de 0,285 para 0,145 unidades.
 O saldo anterior conserva o valor já ganho. A pontuação econômica nova vale só para portais e estrelas novos. Compra aumenta o estoque; ativação consome uma unidade. Um poder de cada vez. Pausar congela o tempo do poder. Treino não dá progresso e não consome poderes.
 Recordes com poderes são separados dos recordes clássicos/turbo sem poderes. O modo assistido ainda rende XP, estrelas e tokens. Skins são desbloqueadas por recordes, nível, estrelas e conquistas; não alteram a hitbox.
 
@@ -55,7 +61,7 @@ Recordes com poderes são separados dos recordes clássicos/turbo sem poderes. O
 Usa localStorage, separado pelo caminho do jogo e pela origem do navegador. Preserva saves anteriores coerentes de V1/V2/V3 na mesma origem; o saldo V1/V2 é convertido uma única vez. O save novo tem duas cópias verificadas, revisão, checksum e validação do saldo/estoque. Se ambas estiverem inválidas, mantém os arquivos locais e permite apenas treino até recuperação ou reinício explícito. Em navegadores modernos no HTTPS/localhost, Web Locks reserva uma única aba gravadora; sem esse recurso há comparação de revisões e detecção de mudanças. Não apague o armazenamento do navegador; o progresso não sincroniza entre amigos. Mudar de domínio, porta ou perfil do navegador altera a origem do save.
 Estrelas só rendem XP e tokens quando o portal foi completado; visitas a mapas exigem completar um portal no mapa. As conquistas são recalculadas pelas estatísticas coerentes.
 **Limite:** não existe anti-cheat inviolável em um jogo estático. Checksum é para integridade local, não autenticação. Para competição/ranking real, um servidor deverá validar as partidas e manter os dados autoritativos; não confie em recordes locais enviados por jogadores.
-As imagens novas foram recriadas a partir das referências enviadas, recortadas em fundo transparente e comprimidas em WebP. As imagens mais antigas e a fonte local permanecem.
+As imagens novas foram recriadas a partir das referências enviadas, recortadas em fundo transparente e salvas em WebP ou PNG. As imagens mais antigas e a fonte local permanecem.
 
 ## Compatibilidade
 Versão leve para navegador moderno; recomendado Econômico/30 FPS/640×360 em computadores de baixo desempenho. A simulação usa passo de física fixo, independente do FPS. Nenhum download externo é necessário.
