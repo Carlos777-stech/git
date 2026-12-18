@@ -362,3 +362,12 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
 #orbital-aviary .account4 p{white-space:pre-line}
 #orbital-aviary .account4 img{border-radius:50%}
 #orbital-aviary #oa-lives{color:#ff95ae;letter-spacing:2px;text-shadow:0 2px #8e395b,0 0 9px #fd568877}
+
+/* Coleção conectada: o estado de visitante fica separado do inventário. */
+#orbital-aviary .oa-pet-gate{grid-column:1/-1;max-width:100%;text-align:center;padding:26px 18px;background:#241e3a;border:1px solid #695a88;border-radius:18px;display:grid;gap:10px;justify-items:center}
+#orbital-aviary .oa-pet-gate h3{font-family:Caveat,cursive;color:#effaaf;font-size:30px;margin:0}
+#orbital-aviary .oa-pet-gate p{margin:0;max-width:460px;color:#e7dcf2}
+#orbital-aviary .oa-pet-gate small{color:#c9bcdf;max-width:420px}
+#orbital-aviary .oa-pet-gate a{width:min(100%,230px);justify-content:center}
+#orbital-aviary .nest canvas{width:118px;height:118px}
+#orbital-aviary .nest h3{overflow-wrap:anywhere}

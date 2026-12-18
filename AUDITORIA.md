@@ -1,3 +1,7 @@
+# Correção V4.0.1 — pets do Discord
+
+Pets locais foram desativados. O perfil autenticado recebe apenas dados sanitizados dos pets realmente possuídos na economia do bot. A troca de pet usa a regra existente pets.equipar dentro de economia.executar, com o ID da sessão, participação e cargo. A API de alteração exige POST, JSON, Origin exata e identidade da conta. Não recebe saldo, bônus nem inventário do navegador. A rota de fotos aceita somente arquivos do catálogo autorizados por uma consulta autenticada recente e checa o cargo. O site público não contém dados de jogadores. O servidor revoga o acesso aos pets quando a sessão termina ou a participação é perdida. O perfil é consultado a cada 15 segundos com a aba ativa.
+
 # Escopo V4.0
 
 A análise mais abaixo é histórica. A V4 permite conexões à própria origem e o serviço privado acrescenta imagens de avatar do CDN do Discord. O pacote público não precisa de segredos. O save do jogo não é fonte de créditos de Discord. O bot valida membro, cargo, sessão, replay, prazo e limite diário. Não há garantia contra automação ou manipulação do progresso pessoal.

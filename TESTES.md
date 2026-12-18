@@ -1,9 +1,11 @@
-# Validação V4.0
+# Validação V4.0.1
 
-- Abra Coleção e pets, confira 19 skins, 12 mapas, 32 conquistas e três pets. Filtre troféus. Confira as metas com um save anterior. Equipe e guarde um pet, recarregue e confira a escolha.
-- Abra a loja sem saldo, ganhe tokens, compre um poder e confira o inventário. Confira o resumo da partida. No treino não há ganho persistente.
-- Teste estrelas laterais, baú, banana, vida extra, mini e Rage em janela e tela cheia. Selecione as oito faixas nas configurações.
-- Verifique o modo visitante sem servidor. Para o modo conectado siga o guia privado e teste em duas sessões antes de liberar. Um save antigo não deve sobrescrever a revisão mais nova.
+- Abra a coleção como visitante. Confira 22 skins, inclusive Galinha Banana HD, Galopera e Cavalelha. Complete as metas locais, selecione as novas skins e confira a persistência após recarregar. A aba Pets deve estar bloqueada.
+- Migre um save V4.0 contendo o campo antigo pet. Estrelas, tokens, recordes, skins e poderes permanecem. O campo pet deixa de existir no novo save.
+- No serviço conectado, faça login com uma conta do Nosso Ninho que possui pets. Confira somente os animais do inventário da conta, raridade, bônus, apelido e estado equipado. Confira os ícones na ausência de imagens e as fotos reais quando disponíveis.
+- Equipe e desequipe pelo site. Confira o estado no Discord e o companheiro visual no voo. Troque o pet no Discord; aguarde a próxima consulta do perfil (até 15 segundos com a aba visível). Remova a participação e verifique o bloqueio do inventário.
+- Confira que requisições sem sessão, sem origem válida, usando outra conta ou tentando equipar um pet alheio são recusadas. A mídia de pets usa o inventário verificado da sessão. Teste o desafio diário e confirme que o bônus usa o pet equipado no bot.
+- Teste loja, poderes, 32 conquistas, 12 mapas, tela cheia e os controles da versão anterior.
 
 ## Roteiro anterior para regressão
 
@@ -51,3 +53,11 @@ Limitação adicional: tentou-se iniciar Playwright/Chromium real, mas o execut�
 - Arraste até a borda: reage com passarinhos girando, encerra o efeito de carinho e mantém o retorno à posição original.
 - O temporizador encerra a reação e restaura a dica de controle. P durante a partida continua reservado à pausa.
 - Todos os testes automatizados de regressão de V3.1 passaram novamente. A animação CSS em navegador real ainda não foi validada.
+
+## Resultados automatizados da V4.0.1
+
+- Chromium em ambiente isolado: 22 skins disponíveis na coleção; desbloqueios cumulativos; seleção e migração do save V4.0; visitante sem requisições à API e sem companheiro; layout de 375 px sem transbordamento.
+- Chromium com API simulada: coleção real representada pelo retorno autenticado; equipar/desequipar; atualização após troca externa em 15 segundos; retirada dos pets quando a participação deixa de ser válida.
+- API Python com OAuth, bot e Cofre simulados, memória de economia descartável usando as regras originais: propriedade do pet, troca, desequipar, ausência de sessão, ID divergente, origem inválida, cargo removido, restrição de fotos, resgate único e bônus. 20 replays do desafio conferidos.
+- Regressões de voo, vidas, loja, poderes, saves, conquistas, controles, corrupção local, pesquisa de teclas e modos de jogo aprovadas.
+- Pendente: execução com Discord, Cofre e hospedagem HTTPS reais. Nenhuma conta ou saldo de produção foi usado.

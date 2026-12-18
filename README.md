@@ -1,9 +1,11 @@
-# Orbital · Animals — V4.0
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 19 skins, 12 mapas, 32 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+# Orbital · Animals — V4.0.1
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 22 skins, 12 mapas, 32 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
 
 ## Novidades
 
-Em Coleção e pets → Pets ou Lojinha → Ver pets e metas, equipe Galinha Banana com 3 portais, Galopera com 8 estrelas e Cavalelha com 5 mapas visitados. As metas são cumulativas. Equipar ou guardar é grátis. Os companheiros não alteram colisões nem Ovinhos. O painel de conquistas tem filtros e progresso individual. A loja mostra o estoque e quanto falta para comprar. Os oito arranjos foram refeitos e os colecionáveis ganharam novas formas e áreas de contato.
+As três imagens novas são skins, disponíveis também para visitantes. Galinha Banana HD exige 3 portais, Galopera exige 8 estrelas e Cavalelha exige 5 mapas visitados. A Galinha Banana clássica foi preservada. Os desbloqueios são cumulativos e não alteram a hitbox. O painel de conquistas tem filtros e progresso individual. A loja mostra o estoque e quanto falta para comprar. As oito faixas da V4 foram mantidas, assim como os colecionáveis detalhados.
+
+A aba Pets consulta somente o inventário real do Projeto Ovinhos no Galopeirando, após login com Discord. O visitante vê um painel bloqueado. Adote os pets pelo Discord. Equipar e desequipar pelo jogo usa as mesmas regras do bot, atualiza a conta no Discord e sincroniza o companheiro de voo com o pet equipado. O pet é visual, sem colisões; seu bônus de Ovinhos só é aplicado pelo bot ao voo diário validado. As fotos vêm da pasta de arte do bot quando disponíveis. Caso falte uma foto, o jogo mostra um ícone da espécie. A escolha de companheiros locais da V4.0 foi removida dos saves sem afetar estrelas, tokens, inventário de poderes, skins ou recordes.
 
 No serviço conectado, entre com Discord para salvar progresso por conta e acessar o perfil. O login usa identificação básica. A página exibe o nome e avatar, mais os dados do Projeto Ovinhos para participantes. O jogo sincroniza o progresso ao salvar e ao carregar a conta. Aguarde Sincronizado antes de trocar de aparelho. O visitante mantém o progresso no navegador de origem. A conta inicia separada. Vídeo, teclas e volume ficam em cada dispositivo. O modo conectado usa cookies de sessão. Saia da conta no computador compartilhado.
 
@@ -16,13 +18,13 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.0 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
+2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.0.1 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
-git add -- index.html style.css game.js assets .gitignore .nojekyll README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
+git add -- index.html style.css game.js assets README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
 git diff --cached --stat
-git commit -m "Orbital Animals V4.0 - Voo do Ninho"
+git commit -m "Orbital Animals V4.0.1 - Skins e Pets do Discord"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5.
