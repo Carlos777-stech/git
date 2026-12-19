@@ -1,9 +1,35 @@
-# Orbital · Animals — V4.0.1
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 22 skins, 12 mapas, 32 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+# Orbital · Animals — V4.2.0
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 21 skins, 12 mapas, 32 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
 
-## Novidades
+## Novidades da V4.2.0 (Worlds & Vault)
 
-As três imagens novas são skins, disponíveis também para visitantes. Galinha Banana HD exige 3 portais, Galopera exige 8 estrelas e Cavalelha exige 5 mapas visitados. A Galinha Banana clássica foi preservada. Os desbloqueios são cumulativos e não alteram a hitbox. O painel de conquistas tem filtros e progresso individual. A loja mostra o estoque e quanto falta para comprar. As oito faixas da V4 foram mantidas, assim como os colecionáveis detalhados.
+- Clássico e Turbo: pausa de recuperação de até 2 s mantida, sem ricochete. A velocidade base cresce com os portais e chega a 8,85 u/s no Clássico e 10,35 u/s no Turbo (antes, 10,6 e 12,2 respectivamente). Portais de entrada suaves, limite de estreitamento e espaçamento mínimo. Treino mantém regras próprias. Os poderes de velocidade e Rage ainda podem superar a velocidade base.
+- Bananas raras: surgem após as primeiras passagens, mais frequentemente no Turbo, nunca no Treino. Escorregada lateral suave por 0,7 s, sem impulso vertical ou perda direta de vida, mantendo o controle. Escudo/Rage protegem. 
+- Os três mapas temáticos existentes foram remodelados: Vale dos Blocos, Pátio de Areia e Expresso Urbano, com árvores blocadas, construções de areia, caixas e trens/trilhos originais. Mantêm os IDs, total de mapas e conquistas.
+- Baús remodelados, alternando vida, câmera lenta (5 s) e escudo (2,5 s).
+- Aba **Cofre**, com saldo confirmado, Ovinhos a validar, retiradas parciais ou totais e bloco cinza de resgatados. A economia externa exige um Voo do Cofre gratuito de seis portais, separado do jogo casual, aberto com /ovo orbitalcofre no Galopeirando. Cada baú vale 1–8 Ovinhos, até 24/dia. É preciso enviar a prova para confirmar ou guardar os Ovinhos. Não aceita saldo local como fonte de créditos. Abra o link atualizado devolvido pelo bot. O Desafio do Ninho antigo continua independente.
+- Não requer Cloudflare, OAuth ou login para jogar. O patch opcional do bot acompanha a entrega fora da pasta pública do site, com instruções próprias. O usuário pode jogar Clássico/Turbo sem instalar o patch. A atualização do bot não foi feita automaticamente.
+
+## Novidades da V4.1.1 (Recovery & Flight Fix)
+
+- Clássico, Turbo e Treino normal: ao perder uma das duas primeiras vidas, o personagem vai para uma altura segura, para de se mover e os portais, itens, bônus e poderes congelam por até 2 segundos. Use a tecla de voo, setas/teclas de direção ou toque para continuar antes. Na retomada automática, a velocidade vertical começa em zero; ao usar a tecla de voo, o impulso normal é aplicado apenas uma vez.
+- O escudo de 1,55 s começa a contar na retomada. A terceira colisão válida termina a partida, sem recuperação. O tutorial continua sem consumir vidas. O Desafio do Ninho preserva integralmente sua simulação e regras.
+- Limites do corredor não fazem o personagem ricochetear durante o escudo/Rage. O arrasto é limitado pela velocidade lateral, e o efeito da banana virou uma perda de sustentação mais leve e imediatamente recuperável.
+- Perda de foco, configurações, tela cheia e pausa interrompem também a contagem da recuperação. Retomar, voltar ao menu e tentar novamente limpam as entradas antigas.
+- Todas as melhorias da V4.1.0 foram mantidas; não há alteração de formato do save ou de API.
+
+## Novidades da V4.1.0 (Gameplay & Polish)
+- **Tutorial interativo** de ~30 s (voo, altura, portais, estrelas e poderes), oferecido na primeira partida, pulável e repetível em Configurações. Roda em modo Treino: não altera recorde, estrelas, tokens nem poderes.
+- **Entrada mais suave** no jogo casual: os primeiros portais têm vão maior, menos variação de altura, velocidade e gravidade de largada reduzidas; tudo converge para a dificuldade original depois do 6º portal. O Desafio do Ninho não foi alterado.
+- **Game over** com recorde (e "Novo recorde!"), recompensas da partida e progresso até a próxima skin e a próxima conquista. O botão Pausa fica desativado após o fim da partida.
+- **Galinha Banana unificada**: a clássica e a HD viraram uma só ("Galinha Banana", arte HD, 21 skins). Quem tinha qualquer uma continua com ela. O save guarda o índice numérico antigo como ID estável (campo `i`; 14 vira 19), sem mudar o formato nem o checksum, então voltar à V4.0.1 não perde progresso.
+- **Interface**: menu cabe em 1280×720 e 1366×768; estatísticas dividem a linha do cabeçalho no desktop (canvas ~23% maior em 1280×720); em retrato o cabeçalho é compacto e os controles são grandes; alvos de toque ≥ 44 px onde há espaço; dica do mascote por dispositivo; rótulos acessíveis, foco visível e carinho no mascote por teclado.
+- **Opção "Mostrar hitbox"** (desligada por padrão): desenha a área real de colisão (raio fixo, igual para todas as skins).
+- **Peso**: `personagens-6.png` virou WebP (1,66 MB → 0,46 MB), `pets.png` (cópia idêntica, sem uso) foi removido, a música só baixa a faixa final, e há metadados Open Graph (`assets/og-image.jpg`).
+
+## Novidades da V4.0.1
+
+As três imagens novas são skins, disponíveis também para visitantes. Galinha Banana HD exige 3 portais, Galopera exige 8 estrelas e Cavalelha exige 5 mapas visitados. (Na V4.1 a Galinha Banana clássica e a HD foram unificadas.) Os desbloqueios são cumulativos e não alteram a hitbox. O painel de conquistas tem filtros e progresso individual. A loja mostra o estoque e quanto falta para comprar. As oito faixas da V4 foram mantidas, assim como os colecionáveis detalhados.
 
 A aba Pets consulta somente o inventário real do Projeto Ovinhos no Galopeirando, após login com Discord. O visitante vê um painel bloqueado. Adote os pets pelo Discord. Equipar e desequipar pelo jogo usa as mesmas regras do bot, atualiza a conta no Discord e sincroniza o companheiro de voo com o pet equipado. O pet é visual, sem colisões; seu bônus de Ovinhos só é aplicado pelo bot ao voo diário validado. As fotos vêm da pasta de arte do bot quando disponíveis. Caso falte uma foto, o jogo mostra um ícone da espécie. A escolha de companheiros locais da V4.0 foi removida dos saves sem afetar estrelas, tokens, inventário de poderes, skins ou recordes.
 
@@ -18,21 +44,21 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.0.1 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git.
+2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.2.0 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git. Apague também `assets/pets.png` e `assets/personagens-6.png` do repositório (substituídos por `personagens-6.webp`).
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
-git add -- index.html style.css game.js assets README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
+git add -A -- index.html style.css game.js assets README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
 git diff --cached --stat
-git commit -m "Orbital Animals V4.0.1 - Skins e Pets do Discord"
+git commit -m "Orbital Animals V4.2.0 - Worlds & Vault"
 git push
 ```
-O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5.
+O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. O formato do save não mudou.
 
 ## Música local e tela cheia
 - Clique em Ouvir trilha ou interaja com o menu. Em Configurações selecione a trilha fixa, por mapa, aleatória ou desativada. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
 - F ou ⛶ abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário mantém 16:9, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
-- As oito músicas originais já vêm prontas. Para usar as cinco faixas de Kevin MacLeod, rode opcionalmente `python3 instalar_trilhas.py` na raiz do projeto antes de executar git add. Requer internet. Verifique se a conclusão foi confirmada, teste no navegador e mantenha MUSIC_LICENSES.md. O instalador não precisa ser publicado. Para voltar ao pacote padrão troque data-pack="km" por data-pack="oa" em index.html.
+- As oito músicas originais já vêm prontas. O pacote padrão inclui apenas as oito faixas locais originais. As faixas opcionais de Kevin MacLeod e a ferramenta antiga de instalação não fazem parte deste ZIP; não mude data-pack="oa" sem ter os arquivos de áudio opcionais e suas licenças.
 - AUDITORIA.md descreve a versão 3.1. A 3.2 permite mídia da própria origem e adiciona links de créditos externos, abertos por escolha do jogador. A instalação opcional usa a rede apenas no computador que prepara o jogo.
 
 ## Voo do Ninho
@@ -40,7 +66,7 @@ Na edição conectada, o botão Desafio do Ninho inicia o voo e envia o replay p
 
 ## Controles
 - Configurações → Personalizar teclas. Escolha uma ação, depois A–Z, número ou espaço. Conflitos trocam as teclas. V toca o som da skin, também disponível ao clicar nela na coleção com FX ligado.
-- Três vidas, imunidade de 1,55 s após dano. A/D ou setas para alcançar estrelas. No celular, arraste na partida comum. Baú a cada seis portais dá uma vida ou 5 s de desaceleração com vida cheia. Banana empurra para baixo. O desafio diário usa seu próprio percurso sem itens.
+- Três vidas, recuperação de até 2 s e imunidade de 1,55 s após retomar no jogo casual. A/D ou setas para alcançar estrelas. No celular, arraste na partida comum. Baú a cada seis portais alterna uma vida (ou câmera lenta quando cheio), 5 s de desaceleração e 2,5 s de escudo. Banana provoca apenas uma breve deriva lateral. Os voos validados usam percursos próprios.
 - As faixas 6 a 8 são relaxantes. Selecione Só relaxantes ou uma faixa fixa.
 
 - Espaço / seta para cima / toque: voo.

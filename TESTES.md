@@ -1,3 +1,56 @@
+# Validação V4.2.0
+
+- 23 grupos de testes Node VM aprovados, DOM/áudio simulados, incluindo impacto de chão/teto/portal nos três modos normais, recuperação, 200 portais por modo, progressão monotônica com teto, raridade de banana (15 Clássico, 32 Turbo, 0 Treino), baús, código do cofre, migração e loja.
+- 60/60 voos do Desafio do Ninho original permanecem idênticos à V4.0.1.
+- Patch Python: 8 grupos aprovados com o motor real economia.executar e normalizar do bot fornecido, usando disco, relógio e config simulados. Não usou dados de produção. 25 vetores do JS conferidos com Python; concorrência, replay, retirada parcial/total, prazo, saldo, manutenção, corrupção e falha de gravação.
+- Capturas dos 3 mapas foram produzidas com canvas real. Não são capturas de navegador completo. Chromium, hardware do usuário, celular físico, áudio audível e conexão real do bot não foram testados.
+- Testes e logs estão na pasta revisao da entrega. Antes de publicar, siga os passos manuais abaixo e os do patch do bot. Teste também a aba Cofre no celular, o código em cópia/cola, o saldo atualizado e o bloqueio de um código já usado.
+
+---
+
+# Validação independente V4.1.1
+
+Executada com Node.js, VM isolada, DOM/áudio simulados e o game.js real injetado apenas para leitura e controle determinístico durante testes. A captura do cenário usa o renderizador Canvas real via @napi-rs/canvas. Não foi possível iniciar Chromium neste ambiente (o executável real está ausente); portanto não se afirma nova validação visual de HTML/CSS, áudio audível nem celular físico.
+
+**19 grupos aprovados**: recuperação, temporizador em 20–240 Hz, pausas, perda de foco, tecla repetida e configurável, toque iniciado antes da colisão, arrasto, escudo, banana, última vida, baús, estrelas, Rage/Hitbox, 21 skins, tutorial, migração/retorno, save inconsistente, progressão e áudio simulado.
+
+- Ninho: 60/60 tickets e entradas iguais à referência V4.0.1 geraram a mesma sequência de replay, vidas, estrelas, pontuação e código; 45 completaram com estrelas.
+- Voo de 3 segundos sem impactos em 20, 30, 60, 120 e 240 Hz: 3 vidas em todas as simulações; variação máxima de altura entre resultados de 0,027 unidade e diferença de até um passo fixo (1/120 s).
+- Saves representativos: saldo, recordes, skins e conquistas preservados; alias 14 → 19; contas privadas e tokens reais não foram utilizados.
+- Material adicional: `revisao/resultado.log` e `revisao/testes/revisao.cjs` fora da pasta do site.
+
+## Teste manual recomendado antes de publicar
+
+1. Em 1280×720 e no seu Fedora, inicie uma rodada, bata no chão/portal e observe o aviso de 2 s. Continue por Espaço, depois por toque e por tempo.
+2. Segure A/D e bata; solte a tecla; confirme que o personagem não desliza sozinho. Faça o mesmo arrastando o canvas.
+3. Durante a recuperação, abra configurações ou saia da aba; retome e confirme que o tempo congelado é preservado. Teste tela cheia e F11.
+4. Teste a banana, baú, escudo, poderes, primeira e última vida. Recarregue e confira estrelas, tokens e skin.
+5. Em celular, teste retrato/paisagem, botão Voar, controle lateral e legibilidade do aviso.
+6. Ouça as trilhas e confira que o volume e as teclas continuam editáveis. Não é necessário testar a integração privada para publicar a edição visitante.
+
+---
+
+# Histórico: relatório entregue pelo Claude na V4.1.0
+
+
+Executada em Chromium headless (Playwright) sobre servidor local, comparando com a V4.0.1 intacta. Os scripts estão no pacote de entrega (`testes-v4.1/`, não publicar).
+
+## Automatizado
+- **Migração de saves** (11 cenários + persistência + volta): banana clássica (14) e HD (19) migram para a mesma skin; skins 15–21 mantêm a identidade; perfil (tokens, estrelas, recordes, conquistas) idêntico; um save gravado pela V4.1 abre na V4.0.1.
+- **Desafio do Ninho**: 60 tickets com entradas idênticas (piloto automático + aleatórias) geram replay, código, score, vidas e estrelas **idênticos** à V4.0.1 (45 chegaram aos 6 portais).
+- **Colisão**: trajetória idêntica nas 21 skins com a mesma entrada; Rage atravessa sem perder vida; Hitbox (raio 0,145) passa onde o raio normal (0,285) bate.
+- **Física por FPS**: 20, 30, 60, 120 e 240 FPS, mesmo score e vidas; maior diferença de altura 0,087.
+- **Tutorial** (9 verificações), **música** (11), **acessibilidade** (8), **metas de skins vs requisitos** (21 skins).
+- **Rede**: sem 4xx/5xx; menu carrega 1.591 KB (antes 2.775 KB); nenhuma música baixada antes do clique.
+
+## Visual / manual-assistido
+Capturas conferidas: menu 1280×720, tutorial, game over, coleção, retrato 390×844. Não substituem teste em aparelho real.
+
+## Ainda precisa de hardware real
+Fluidez no i3-6100U/HD 520, toque em celular físico, tela cheia nativa, áudio audível, login Discord e Galopeirando.
+
+---
+
 # Validação V4.0.1
 
 - Abra a coleção como visitante. Confira 22 skins, inclusive Galinha Banana HD, Galopera e Cavalelha. Complete as metas locais, selecione as novas skins e confira a persistência após recarregar. A aba Pets deve estar bloqueada.

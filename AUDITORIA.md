@@ -1,3 +1,20 @@
+# Revisão V4.2.0 — Cofre
+
+O GitHub Pages é estático, e não autentica nem confirma saldo. O cofre inclui uma fotografia do saldo na URL pessoal, mas o bot ignora esses valores para qualquer crédito. O replay é simulado no servidor, com ticket vinculado à conta do Discord, limite diário, prazo e validação de quantidade. O crédito promocional, histórico, saldo restante e rotação do ticket são gravados em uma única transação da economia existente. Repetição do código, tentativa de uso por outra conta e retirada acima do saldo são rejeitadas. Apenas um voo validado por dia e até 24 Ovinhos novos; sem pagamento real nem transferência.
+
+Isso NÃO é antitrapaça inviolável: uma pessoa pode editar o que vê no navegador e automatizar uma sequência válida de ações; o servidor não consegue distinguir um humano de um programa. O limite de recompensa reduz o impacto. Não distribua créditos de valor monetário, permissões sensíveis nem bens externos com base nessas provas. O site não sincroniza em tempo real: abra o link atualizado após cada confirmação. Não inclua arquivos privados no repositório do jogo. 
+O patch é aditivo, o bot real e seus dados não foram modificados nem publicados. Testes usam cópias simuladas e o motor real. O Desafio do Ninho original foi comparado em 60 casos e mantido intacto.
+
+---
+
+# Revisão V4.1.1
+
+A atualização corrige estados de corrida e controles no voo casual. Não modifica o algoritmo inteiro do Desafio do Ninho, o formato dos saves, a política CSP, a chave local de armazenamento nem os endpoints privados. Foram testados recuperação de backup e bloqueio de saves inconsistentes. Não há promessas de antitrapaça inviolável: o checksum de um save local não é autenticação criptográfica. O progresso público no navegador não serve como fonte confiável para resgates reais.
+
+O login/sincronização de Discord e o bot continuam dependentes da infraestrutura privada e não foram ativados ou testados nesta entrega. Nenhuma credencial ou backend foi incluído.
+
+---
+
 # Correção V4.0.1 — pets do Discord
 
 Pets locais foram desativados. O perfil autenticado recebe apenas dados sanitizados dos pets realmente possuídos na economia do bot. A troca de pet usa a regra existente pets.equipar dentro de economia.executar, com o ID da sessão, participação e cargo. A API de alteração exige POST, JSON, Origin exata e identidade da conta. Não recebe saldo, bônus nem inventário do navegador. A rota de fotos aceita somente arquivos do catálogo autorizados por uma consulta autenticada recente e checa o cargo. O site público não contém dados de jogadores. O servidor revoga o acesso aos pets quando a sessão termina ou a participação é perdida. O perfil é consultado a cada 15 segundos com a aba ativa.

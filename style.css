@@ -371,3 +371,137 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
 #orbital-aviary .oa-pet-gate a{width:min(100%,230px);justify-content:center}
 #orbital-aviary .nest canvas{width:118px;height:118px}
 #orbital-aviary .nest h3{overflow-wrap:anywhere}
+
+/* ===================== V4.1 · Gameplay & Polish (bloco aditivo) ===================== */
+
+/* --- Menu: cabe em 1280×720 e 1366×768 sem cortar botões (em janelas ainda menores a página rola) --- */
+@media (min-width:561px) and (max-height:800px){
+  body{padding:10px 18px}
+  #orbital-aviary .oa-main-menu{padding:14px 36px 8px;min-height:0}
+  #orbital-aviary .oa-main-layout{min-height:0;gap:12px}
+  #orbital-aviary .oa-main-copy{padding:4px 0 6px}
+  #orbital-aviary .oa-titleblock{margin-bottom:12px}
+  #orbital-aviary .oa-titleblock h1{font-size:clamp(44px,min(7.4vw,11.5vh),88px);margin:2px 0 14px}
+  #orbital-aviary .oa-animals{margin-top:6px}
+  #orbital-aviary .oa-tagline{margin:24px 0 0}
+  #orbital-aviary .oa-main-actions{gap:8px}
+  #orbital-aviary .oa-main-button{min-height:44px;padding-block:8px;font-size:16px}
+  #orbital-aviary .oa-main-play{min-height:54px;font-size:20px}
+  #orbital-aviary .oa-mascot-area{min-height:0;height:clamp(300px,52vh,430px)}
+  #orbital-aviary #oa-mascot{height:clamp(250px,46vh,350px)}
+  #orbital-aviary #oa-radio{margin:0 auto 8px;padding:6px 16px}
+  #orbital-aviary .oa-lobby-stats{padding-top:10px}
+  #orbital-aviary .oa-lobby-stats strong{font-size:22px}
+}
+
+/* --- Jogo (desktop/tela cheia): estatísticas dividem a linha do cabeçalho, devolvendo ~58 px ao canvas --- */
+@media (min-width:900px) and (min-height:560px){
+  #orbital-aviary[data-screen=game] .oa-game-view{grid-template-rows:auto auto minmax(0,1fr) auto;align-content:stretch}
+  #orbital-aviary[data-screen=game] .oa-header{grid-row:1;grid-column:1}
+  #orbital-aviary[data-screen=game] .oa-logo{display:none}
+  #orbital-aviary[data-screen=game] .oa-kicker{max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+  #orbital-aviary[data-screen=game] .oa-status{grid-row:1;grid-column:1;align-self:center;margin:0 370px 0 190px;background:none;border:0;padding:0;pointer-events:none;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr)}
+  #orbital-aviary[data-screen=game] .oa-stat{border:0;flex-direction:column;gap:0;align-items:center;justify-content:center;min-width:0}
+  #orbital-aviary[data-screen=game] .oa-stat span{font-size:9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #orbital-aviary[data-screen=game] .oa-stat b{font-size:18px;line-height:1.1}
+  #orbital-aviary[data-screen=game] #oa-biome{font-size:12px;margin:2px 0 0;max-width:100%}
+  #orbital-aviary[data-screen=game] .oa-strip{grid-row:2}
+  #orbital-aviary[data-screen=game] .oa-stage{grid-row:3}
+  #orbital-aviary[data-screen=game] .oa-dock{grid-row:4}
+}
+
+/* --- Dispositivos de toque: alvos ≥ 44 px --- */
+@media (pointer:coarse) and (min-height:541px){
+  #orbital-aviary[data-screen=game] .oa-hdr-actions button,
+  #orbital-aviary .oa-dock button,#orbital-aviary .oa-pad button,#orbital-aviary .oa-menu-actions button,
+  #orbital-aviary #oa-coach button{min-height:44px;min-width:44px}
+  #orbital-aviary .oa-dock #oa-flap{min-height:52px}
+}
+
+/* --- Retrato (celular): cabeçalho compacto e dock aproveitando o espaço vertical sem esticar o canvas --- */
+@media (max-width:560px) and (orientation:portrait){
+  #orbital-aviary[data-screen=game] .oa-game-view{grid-template-rows:auto auto auto min(56.25cqw,58dvh) minmax(0,1fr);align-content:stretch}
+  #orbital-aviary[data-screen=game] .oa-header{padding:4px 5px;gap:4px}
+  #orbital-aviary[data-screen=game] .oa-kicker{max-width:62px;font-size:9px;line-height:1.1;white-space:normal}
+  #orbital-aviary[data-screen=game] .oa-hdr-actions{gap:4px}
+  #orbital-aviary[data-screen=game] .oa-hdr-actions button{min-height:44px;min-width:44px;padding:4px 6px}
+  #orbital-aviary[data-screen=game] .oa-status{padding:4px 2px}
+  #orbital-aviary[data-screen=game] .oa-dock{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+  #orbital-aviary[data-screen=game] .oa-dock .oa-powerbar{order:1;flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0}
+  #orbital-aviary[data-screen=game] .oa-dock .oa-powerbar button{min-height:46px;font-size:12px;padding:4px}
+  #orbital-aviary[data-screen=game] .oa-dock .oa-minirow{order:2;flex:1 1 auto;display:flex;align-items:stretch;padding:0;border:0;min-height:0}
+  #orbital-aviary[data-screen=game] .oa-dock #oa-flap{flex:1;width:100%;min-height:96px;max-height:240px;font-size:22px;border-radius:16px}
+  #orbital-aviary[data-screen=game] .oa-dock .oa-pad{order:0;padding:0}
+  #orbital-aviary[data-screen=game] .oa-dock .oa-pad button{min-height:46px;font-size:13px}
+}
+/* Resumo do game over e coach cabem no palco pequeno */
+@media (max-width:560px) and (orientation:portrait){
+  #orbital-aviary .oa-summary{font-size:11px;gap:3px}
+  #orbital-aviary .oa-summary progress,#orbital-aviary .oa-summary .oa-sum-row:nth-child(2){display:none}
+  #orbital-aviary .oa-coach{top:4px;width:calc(100% - 8px);max-width:none;padding:6px 8px}
+  #orbital-aviary .oa-coach p{font-size:11px;margin:2px 0 4px}
+}
+
+/* --- Pausa desativada no fim da partida --- */
+#orbital-aviary[data-screen=game] #oa-pause:disabled{background:#3a3450;color:#8f89a8;border-color:#4f4868;cursor:not-allowed;opacity:.7}
+
+/* --- Resumo do game over --- */
+#orbital-aviary .oa-summary{display:grid;gap:6px;margin:0 0 12px;max-width:340px;font-size:12px;text-align:left}
+#orbital-aviary .oa-summary[hidden]{display:none}
+#orbital-aviary .oa-sum-row{display:grid;gap:2px;color:#e3d5ed;line-height:1.3}
+#orbital-aviary .oa-sum-main{color:#effaaf;font-weight:800;font-size:14px}
+#orbital-aviary .oa-summary progress{width:100%;height:6px;border:0;border-radius:6px;overflow:hidden;background:#17142c;accent-color:#b7f38e}
+#orbital-aviary .oa-summary progress::-webkit-progress-bar{background:#17142c}
+#orbital-aviary .oa-summary progress::-webkit-progress-value{background:linear-gradient(90deg,#5edfc9,#dbf989);border-radius:6px}
+#orbital-aviary .oa-summary progress::-moz-progress-bar{background:#b7f38e}
+
+/* --- Coach do tutorial --- */
+#orbital-aviary .oa-coach{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);width:min(56%,420px);padding:9px 12px;background:#211830f0;border:1px solid #aa92ba;border-radius:14px;box-shadow:0 8px 24px #0006;color:#fff2d3}
+#orbital-aviary .oa-coach[hidden]{display:none}
+#orbital-aviary .oa-coach-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#orbital-aviary .oa-coach-top b{color:#effaaf;font-size:14px}
+#orbital-aviary .oa-coach-top span{color:#ffdf86;font-weight:800;font-variant-numeric:tabular-nums}
+#orbital-aviary .oa-coach p{margin:4px 0 8px;font-size:12.5px;line-height:1.4;color:#e8dcf2}
+#orbital-aviary .oa-coach-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#orbital-aviary .oa-coach-actions button{min-height:34px;padding:5px 12px;font-size:12px}
+
+/* --- Botão de pular na oferta de tutorial e botão do tutorial nas configurações --- */
+#orbital-aviary #oa-skip-tut{min-width:112px}
+#orbital-aviary #oa-tutorial-btn{flex:none;font-size:12px;padding:7px 12px;min-height:38px}
+
+/* --- Foco visível em controles personalizados --- */
+#orbital-aviary .oa-mascot-track:focus-visible{outline:3px solid #f6ffaf;outline-offset:6px;border-radius:24px}
+#orbital-aviary summary:focus-visible,#orbital-aviary input[type=range]:focus-visible,#orbital-aviary input[type=checkbox]:focus-visible,#orbital-aviary input[type=number]:focus-visible{outline:3px solid #f6ffaf;outline-offset:3px}
+
+/* V4.1.1 — recovery HUD: keep the player and opening visible. */
+#orbital-aviary .oa-recovery{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:min(390px,calc(100% - 20px));padding:10px 13px;border:1px solid #ffc477;background:#211d32f5;color:#fff1d9;border-radius:16px;box-shadow:0 8px 28px #08112770;text-align:center}
+#orbital-aviary .oa-recovery[hidden]{display:none}
+#orbital-aviary .oa-recovery-head{display:flex;align-items:center;text-align:left;gap:10px}
+#orbital-aviary .oa-recovery-head strong{display:block;font-size:16px;line-height:1.12;color:#ffe6a4}
+#orbital-aviary .oa-recovery-head small{display:block;color:#d6cadd;font-size:11px;margin-top:3px}
+#orbital-aviary .oa-recovery-shield{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#6a3449;color:#ffaaa6;font-size:20px}
+#orbital-aviary #oa-recovery-count{margin-left:auto;font-weight:900;font-size:20px;color:#ffdc83;white-space:nowrap;font-variant-numeric:tabular-nums}
+#orbital-aviary .oa-recovery-track{height:5px;border-radius:10px;background:#ffffff25;overflow:hidden;margin:9px 0}
+#orbital-aviary .oa-recovery-track span{display:block;background:linear-gradient(90deg,#ff9870,#ffdf8e);height:100%;transform-origin:left}
+#orbital-aviary #oa-recovery-resume{width:100%;min-height:36px;font-size:12px;padding:6px 9px}
+@media(pointer:coarse){#orbital-aviary #oa-recovery-resume{min-height:44px}}
+@media(max-width:560px){#orbital-aviary .oa-recovery{top:4px;padding:6px 9px;width:min(320px,calc(100% - 12px))}#orbital-aviary .oa-recovery-track{margin:5px 0}#orbital-aviary .oa-recovery-head strong{font-size:14px}}
+
+/* V4.2 — cofre do Ninho; no new row in the compact menu. */
+#orbital-aviary .oa-quick-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 10px}
+#orbital-aviary .oa-quick-actions #oa-radio{margin:0;padding:6px 12px}
+#orbital-aviary #oa-menu-vault{color:#ffe4ad;background:#30243e;border:1px solid #8f704e;border-radius:30px;padding:6px 14px}
+#orbital-aviary #oa-pace{font-size:11px;color:#d4f4f0;white-space:nowrap;font-weight:800}
+#orbital-aviary .oa-vault-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 14px}
+#orbital-aviary .oa-vault-stats>div{padding:15px 12px;border-radius:13px;background:#372b4c;border:1px solid #80674d;color:#ffe8aa}
+#orbital-aviary .oa-vault-stats span{display:block;font-size:11px;color:#cfc6dd}
+#orbital-aviary .oa-vault-stats strong{display:block;margin-top:4px;font-size:26px;font-variant-numeric:tabular-nums}
+#orbital-aviary .oa-vault-stats .oa-vault-redeemed{background:#2e3342;border-color:#596170;color:#c4ccd5}
+#orbital-aviary .oa-vault-withdraw,#orbital-aviary .oa-vault-code-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0}
+#orbital-aviary .oa-vault-withdraw label{display:flex;align-items:center;gap:6px}
+#orbital-aviary .oa-vault input{background:#141930;color:#fff;border:1px solid #76698b;padding:10px;border-radius:10px;font:inherit;min-width:0}
+#orbital-aviary #oa-vault-quantity{width:85px}
+#orbital-aviary #oa-vault-code{flex:1;min-width:120px;font-family:monospace}
+#orbital-aviary .oa-vault-history{background:#292b36;border:1px solid #58606c;color:#c9ced6;border-radius:12px;padding:12px}
+#orbital-aviary #oa-vault-message{color:#ffe5a0;overflow-wrap:anywhere}
+@media(max-width:560px){#orbital-aviary .oa-vault-stats>div{padding:9px 6px}#orbital-aviary .oa-vault-stats strong{font-size:21px}#orbital-aviary .oa-vault-withdraw button,#orbital-aviary .oa-vault-code-row button{min-height:44px}}
