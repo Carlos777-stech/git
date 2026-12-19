@@ -1,3 +1,13 @@
+# Validação V4.3.1
+
+- 27 grupos de regressão de jogo aprovados, incluindo 60 vetores do Ninho; 8 grupos de rádio adicionais aprovados (DOM e Audio simulados).
+- Teste de reprodução tardia, continuidade nas transições, dez faixas sem repetição em cada ciclo geral, seleção de playlists, reprodução fixa e próxima faixa, migração de preferências, visibilidade/mudo, cancelamento e recuperação de erro.
+- Sintaxe JS verificada. Dez MP3 decodificados integralmente; relatório de volume e hashes em revisao/.
+- Não foi possível rodar Chromium real nesta etapa porque seu executável está ausente. Não houve escuta auditiva, teste de alto-falante, teste de dispositivo físico nem mensuração de FPS na V4.3.1.
+- Antes do push, sirva esta versão localmente. Clique na rádio, selecione playlists, ouça faixas, confira volume, mude de mapa e alterne entre pausa e menu. Compare os níveis de volume com os efeitos do jogo. Verifique o número V4.3.1 em Créditos e licenças.
+
+---
+
 # Validação V4.3.0
 
 - 27 grupos Node VM, sem falhas; 26 skins com física idêntica, migração de progresso, curva XP/ledger, recarga, mascote e temas, entre outras regressões.

@@ -1,3 +1,12 @@
+# Revisão V4.3.1 — Rádio Orbital
+
+- Nenhuma mudança de permissões na CSP, no formato de save de progresso, na API, no bot, no algoritmo de replay ou na carteira do Cofre. O player faz somente solicitações de MP3 da origem local; links de atribuição externos são opcionais.
+- Os dez arquivos foram obtidos das páginas individuais com CC0 e recodificados localmente; metadados de origem e autoria foram mantidos nos MP3. Consulte MUSIC_LICENSES.md. Não há garantia contra reclamações automatizadas ou direitos de terceiros.
+- Preferências de áudio usam as mesmas chaves; novos campos musicEdition e musicResume são validados, e apenas a seleção fixa de uma música removida muda para automático. O progresso não é migrado nem regravado por causa da atualização de áudio.
+- A troca de faixa cancela solicitações pendentes; o player usa um único elemento Audio, sem sobreposição entre faixas. Em erro, apresenta opção de tentar novamente ou avançar; uma aba escondida pausa o áudio.
+
+---
+
 # Revisão V4.3.0
 
 A atualização mantém as chaves e o esquema de save e a política CSP. A progressão visual é recalculada a partir do mesmo XP; o checkpoint antigo e o campo rewardDebt preservam a validação contábil e impedem nova concessão de tokens por marcos já contabilizados. Conquistas de nível e coleção anteriormente ganhas continuam aceitas se as estatísticas correspondem aos requisitos antigos. Os novos IDs são 22–26. Em rollback, versões antigas desconhecem essas seleções.

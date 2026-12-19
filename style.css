@@ -552,3 +552,15 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
 #orbital-aviary[data-theme]:not([data-theme=orbital]) :is(.oa-logo span,#oa-level-fill){color:var(--lime)}
 #orbital-aviary[data-theme]:not([data-theme=orbital]) #oa-level-fill{background:var(--lime)}
 #orbital-aviary[data-theme]:not([data-theme=orbital]) .oa-tab.active{color:var(--lime)!important;background:var(--theme-button)!important}
+
+/* Cozy Radio */
+#orbital-aviary .oa-quick-actions #oa-radio{max-width:min(65vw,340px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#orbital-aviary #oa-next-menu{min-width:38px;padding:6px 10px;border-radius:24px;color:var(--teal);font-size:15px}
+#orbital-aviary .oa-music-choice{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#orbital-aviary .oa-music-choice>label{min-width:0;flex:1}
+#orbital-aviary .oa-music-choice #oa-now{display:block;overflow-wrap:anywhere;line-height:1.35}
+#orbital-aviary .oa-music-actions{display:flex;align-items:center;gap:6px;max-width:58%;min-width:0;flex-shrink:0}
+#orbital-aviary .oa-music-actions select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#orbital-aviary #oa-next-track{min-width:38px;min-height:38px;padding:6px 9px}
+#orbital-aviary .oa-music-credits{padding-left:20px;line-height:1.6;font-size:12px}
+@media(max-width:560px){#orbital-aviary .oa-music-choice{align-items:stretch;flex-direction:column;gap:8px}#orbital-aviary .oa-music-actions{max-width:100%}#orbital-aviary #oa-next-menu,#orbital-aviary #oa-next-track{min-width:44px;min-height:44px}}
