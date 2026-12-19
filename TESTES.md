@@ -1,3 +1,22 @@
+# Validação V4.3.0
+
+- 27 grupos Node VM, sem falhas; 26 skins com física idêntica, migração de progresso, curva XP/ledger, recarga, mascote e temas, entre outras regressões.
+- 60/60 vetores do Ninho original idênticos à V4.0.1.
+- 600 s de jogo simulado a 120 passos/s, piloto automatizado com inputs (sem reposicionar o jogador): Clássico 300 s/168 portais/82 estrelas, Turbo 300 s/189 portais/92 estrelas/2 recuperações. Nenhuma derrota, estado inválido ou save inválido.
+- 12 mapas × 3 qualidades × 32 quadros por configuração e versão comparados com Canvas nativo, não FPS de navegador. Consulte benchmark e relatório da entrega.
+- 9 grupos Python aprovados; 49 vetores JS/Python do Cofre v1/v2. As duas versões suportam créditos de uso único e a mesma carteira/limites.
+- A página publicada anterior foi aberta e teve voo e pausa testados na sessão de navegador remoto. A versão nova foi testada no motor real com DOM e áudio simulados; não se afirma validação de 10 minutos em navegador, renderização completa do HTML/CSS, hardware Intel HD 520, celular físico, som audível ou bot em produção.
+
+## Verificação local antes de publicar
+
+1. Faça backup e sirva a V4.3.0 em pasta separada. Teste Clássico/Turbo em 960×540, Equilibrado e 60 FPS. Use Expresso Urbano como mapa inicial, anote FPS mínimo/médio e compare com V4.2.0. Repita no Econômico se necessário.
+2. Teste poderes com estoque de dois, tente repetir durante efeito e recarga, pause durante recarga e confira que não gastou item inválido.
+3. Verifique XP, conquistas e saldo existentes antes/depois no mesmo navegador/origem. Seleção de novas skins só existe na V4.3.
+4. Abra/feche a esfera, faça carinho, cochilo, dança, giro, clique, arrasto e teste teclado e toque; troque os temas e recarregue.
+5. Publique o site antes de substituir o módulo Python opcional. Confira link v=2, crédito parcial/total, reuso rejeitado. Ninho antigo deve continuar funcionando.
+
+---
+
 # Validação V4.2.0
 
 - 23 grupos de testes Node VM aprovados, DOM/áudio simulados, incluindo impacto de chão/teto/portal nos três modos normais, recuperação, 200 portais por modo, progressão monotônica com teto, raridade de banana (15 Clássico, 32 Turbo, 0 Treino), baús, código do cofre, migração e loja.

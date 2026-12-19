@@ -505,3 +505,50 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
 #orbital-aviary .oa-vault-history{background:#292b36;border:1px solid #58606c;color:#c9ced6;border-radius:12px;padding:12px}
 #orbital-aviary #oa-vault-message{color:#ffe5a0;overflow-wrap:anywhere}
 @media(max-width:560px){#orbital-aviary .oa-vault-stats>div{padding:9px 6px}#orbital-aviary .oa-vault-stats strong{font-size:21px}#orbital-aviary .oa-vault-withdraw button,#orbital-aviary .oa-vault-code-row button{min-height:44px}}
+
+/* 4.3: esfera de ajuda, reações visuais e temas */
+#orbital-aviary button.oa-planet{z-index:5;min-height:0;padding:0;border:1px solid #f4dcf080;cursor:pointer;transition:transform .18s,box-shadow .18s;box-shadow:0 0 35px #eab4ec50}
+#orbital-aviary button.oa-planet:hover,#orbital-aviary button.oa-planet:focus-visible{background:radial-gradient(circle at 35% 25%,#fff1cf,#d9afea 59%,#8055a3 90%);transform:scale(1.06);box-shadow:0 0 24px #f2d3ff90}
+#orbital-aviary .oa-planet[aria-expanded=true]{outline:2px solid var(--lime);outline-offset:3px}
+#orbital-aviary .oa-mascot-help{position:absolute;z-index:7;right:2%;top:24%;width:min(300px,95%);padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px #0006;color:var(--ink);font-size:12px}
+#orbital-aviary .oa-mascot-help[hidden],#orbital-aviary .oa-mascot-bed[hidden],#orbital-aviary .oa-mascot-zzz[hidden],#orbital-aviary .oa-mascot-spark[hidden]{display:none!important}
+#orbital-aviary .oa-help-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#orbital-aviary .oa-help-head button{min-height:34px;padding:5px 10px}
+#orbital-aviary .oa-mascot-help p{margin:7px 0}
+#orbital-aviary .oa-help-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}
+#orbital-aviary .oa-help-grid button{min-height:40px;padding:5px;font-size:12px}
+#orbital-aviary .oa-help-grid kbd{font:inherit;color:var(--lime);margin-right:3px}
+#orbital-aviary .oa-mascot-bed{position:absolute;z-index:0;bottom:14%;left:19%;width:64%;height:19%;border-radius:35px 35px 18px 18px;background:linear-gradient(155deg,#c7a9e2,#765494);border:4px solid #5b426f;box-shadow:0 15px 0 -7px #b396d0,0 13px 0 -3px #3e2e52;transform:rotate(-4deg)}
+#orbital-aviary .oa-mascot-bed::before{content:"";position:absolute;width:28%;height:80%;left:7%;top:-33%;border-radius:35%;background:#fff1d4;box-shadow:inset 0 -6px #dac4d7}
+#orbital-aviary .oa-mascot-track.sleeping #oa-mascot{animation:oa-nap-breath 3s ease-in-out infinite!important;transform-origin:center center;filter:drop-shadow(0 8px 8px #1b1529aa)}
+#orbital-aviary .oa-mascot-track.sleeping{cursor:pointer}
+#orbital-aviary .oa-mascot-zzz{position:absolute;top:24%;left:18%;color:#fff6d7;font-size:24px;font-weight:900;letter-spacing:8px;transform:rotate(-18deg);animation:oa-zzz 2.6s ease-in-out infinite;pointer-events:none}
+#orbital-aviary .oa-mascot-spark{position:absolute;top:7%;left:15%;width:70%;text-align:center;color:#ffe68f;font-size:32px;letter-spacing:14px;animation:oa-spark 1.25s ease-out both;pointer-events:none}
+#orbital-aviary .oa-mascot-track.dance #oa-mascot{animation:oa-dance .28s ease-in-out 4 alternate!important}
+#orbital-aviary .oa-mascot-track.spin #oa-mascot{animation:oa-spin .75s ease-in-out both!important}
+#orbital-aviary .oa-mascot-track.surprised #oa-mascot{animation:oa-surprise .45s ease-out both!important}
+@keyframes oa-nap-breath{0%,100%{transform:translateY(20%) rotate(-78deg) scale(.68)}50%{transform:translateY(20%) rotate(-78deg) scale(.70,.68)}}
+@keyframes oa-zzz{0%,100%{opacity:.45;transform:translateY(4px) rotate(-18deg)}50%{opacity:1;transform:translateY(-12px) rotate(-18deg)}}
+@keyframes oa-spark{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:translateY(-30px) scale(.85)}}
+@keyframes oa-dance{from{transform:rotate(-9deg) translateY(3px)}to{transform:rotate(9deg) translateY(-14px)}}
+@keyframes oa-spin{from{transform:rotate(0) scale(1)}to{transform:rotate(360deg) scale(1)}}
+@keyframes oa-surprise{0%,100%{transform:scale(1)}30%{transform:scale(.90,1.12) translateY(-12px)}}
+#orbital-aviary[data-animation="0"] .oa-mascot-track.sleeping #oa-mascot{animation:none!important;transform:translateY(20%) rotate(-78deg) scale(.68)}
+#orbital-aviary[data-animation="0"] .oa-mascot-track:not(.sleeping) #oa-mascot,#orbital-aviary[data-animation="0"] .oa-mascot-zzz,#orbital-aviary[data-animation="0"] .oa-mascot-spark{animation:none!important}
+@media(prefers-reduced-motion:reduce){#orbital-aviary .oa-mascot-track.sleeping #oa-mascot{animation:none!important;transform:translateY(20%) rotate(-78deg) scale(.68)}#orbital-aviary .oa-mascot-track:not(.sleeping) #oa-mascot,#orbital-aviary .oa-mascot-zzz,#orbital-aviary .oa-mascot-spark{animation:none!important}}
+@media(max-width:560px){#orbital-aviary .oa-mascot-help{top:18%;right:1%;width:min(260px,98%)}#orbital-aviary button.oa-planet{width:54px}}
+/* alternative themes, original stays unchanged */
+#orbital-aviary[data-theme=oceano]{--bg:#152c3c;--panel:#203c4b;--line:#436475;--ink:#f0fcff;--soft:#b9dfe6;--lime:#9cf3e0;--teal:#63d8ff;--theme-glow:#397d9970;--theme-deep:#132735;--theme-button:#2b485b}
+#orbital-aviary[data-theme=floresta]{--bg:#1c302a;--panel:#2c4338;--line:#567660;--ink:#f2f8e8;--soft:#d0e2bf;--lime:#c3ef8e;--teal:#92e5b8;--theme-glow:#55834f70;--theme-deep:#172c24;--theme-button:#344e3f}
+#orbital-aviary[data-theme=sorvete]{--bg:#402b44;--panel:#593d5b;--line:#886387;--ink:#fff2ff;--soft:#efd3ef;--lime:#ffc7df;--teal:#c8e5f5;--theme-glow:#bd759870;--theme-deep:#36243d;--theme-button:#60445f}
+#orbital-aviary[data-theme=noturno]{--bg:#151921;--panel:#232a36;--line:#394452;--ink:#f2f7fc;--soft:#b6c7d8;--lime:#a8cdfc;--teal:#90cce8;--theme-glow:#46577b70;--theme-deep:#10151e;--theme-button:#2a3445}
+#orbital-aviary[data-theme=solar]{--bg:#3c2930;--panel:#53383d;--line:#8d6260;--ink:#fff2dd;--soft:#f3d5c8;--lime:#ffd794;--teal:#ffd2ac;--theme-glow:#c4775370;--theme-deep:#332329;--theme-button:#65494b}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) .oa-main-menu{background:radial-gradient(ellipse at 69% 40%,var(--theme-glow),transparent 67%),linear-gradient(125deg,var(--theme-deep),var(--bg))}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) :is(.oa-header,.oa-panel,.oa-settings,.oa-dock,.oa-strip,.oa-nav,.oa-menu,.oa-powerbar){background:var(--panel);border-color:var(--line);color:var(--ink)}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) :is(.oa-skin,.oa-ach,.oa-shop-card,.oa-option){background:var(--theme-button)!important;border-color:var(--line)!important;color:var(--ink)}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) .oa-skin.current{border-color:var(--lime)!important}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) :is(button,select):not(.primary):not(.oa-planet){background:var(--theme-button);border-color:var(--line);color:var(--ink)}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) button.primary{background:var(--lime);color:#172020;box-shadow:0 3px 0 var(--line)}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) :is(.oa-logo span,#oa-level-fill){color:var(--lime)}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) #oa-level-fill{background:var(--lime)}
+#orbital-aviary[data-theme]:not([data-theme=orbital]) .oa-tab.active{color:var(--lime)!important;background:var(--theme-button)!important}

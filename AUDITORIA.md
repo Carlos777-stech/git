@@ -1,3 +1,11 @@
+# Revisão V4.3.0
+
+A atualização mantém as chaves e o esquema de save e a política CSP. A progressão visual é recalculada a partir do mesmo XP; o checkpoint antigo e o campo rewardDebt preservam a validação contábil e impedem nova concessão de tokens por marcos já contabilizados. Conquistas de nível e coleção anteriormente ganhas continuam aceitas se as estatísticas correspondem aos requisitos antigos. Os novos IDs são 22–26. Em rollback, versões antigas desconhecem essas seleções.
+
+O cofre v2 amplia a área de coleta sem alterar a carteira, a duração, a validade e o limite diário. O código oc2 é validado em Python com a mesma simulação do site; oc1 continua válido, sem permitir validar dois voos no mesmo dia. A economia real e o site publicado não foram alterados. Não há nova autenticação, telemetria ou API. A segurança continua limitada à validação do replay e da transação; isso não detecta automação nem torna o save local inviolável.
+
+---
+
 # Revisão V4.2.0 — Cofre
 
 O GitHub Pages é estático, e não autentica nem confirma saldo. O cofre inclui uma fotografia do saldo na URL pessoal, mas o bot ignora esses valores para qualquer crédito. O replay é simulado no servidor, com ticket vinculado à conta do Discord, limite diário, prazo e validação de quantidade. O crédito promocional, histórico, saldo restante e rotação do ticket são gravados em uma única transação da economia existente. Repetição do código, tentativa de uso por outra conta e retirada acima do saldo são rejeitadas. Apenas um voo validado por dia e até 24 Ovinhos novos; sem pagamento real nem transferência.

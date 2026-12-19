@@ -1,5 +1,15 @@
-# Orbital · Animals — V4.2.0
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 21 skins, 12 mapas, 32 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+# Orbital · Animals — V4.3.0
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 26 skins, 12 mapas, 32 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## Novidades da V4.3.0 (Cozy Flight)
+
+- XP progressivo: 45 XP por nível nos níveis 1–5; 60 nos 6–10; 75 nos 11–15; 90 nos 16–20; 105 nos 21–25 e 120 a partir do 26. Portais e estrelas mantêm a mesma quantidade de XP. O nível exibido é recalculado, mas XP, saldos, recordes e conquistas anteriormente obtidas são preservados. Os tokens já recebidos não são cobrados.
+- Cinco skins: Galo Noel, Pinguigato, Galo Elegante, Gatobaiacu e Coruja Encharcada. As artes novas são WebP. Todas as skins preservam as proporções e usam a mesma hitbox. Requisitos antigos continuam equivalentes em XP.
+- Esfera no menu abre dicas do Senhor Cachecol; P (carinho), C (cochilo na cama), D (dança), G (giro), toque e arrasto. As reações são visuais; o cochilo termina ao interagir com ele. Seis temas em Configurações, salvos por dispositivo.
+- Renderização: descarte de faces não visíveis, menos geometria de trens, trilhos, blocos e outros detalhes distantes; cache de cores e menos alterações redundantes na interface. Transição de paleta entre mapas de 0,75 s, sem alterar obstáculos/física; respeita partículas desligadas e redução de movimento.
+- Baús casuais: primeiro no segundo portal; depois a cada quatro portais, com área de coleta ampliada. O Voo do Cofre v2 (link com v=2, após atualizar o bot) tem baús centralizados e alcance ampliado; tickets antigos permanecem compatíveis. O limite gratuito não muda (1–8 por baú, até 24/dia); o Clássico/Turbo não gera créditos externos.
+- 3 s de recarga compartilhada pelos poderes após o fim de cada efeito. Pausar ou recuperar uma vida congela a recarga; tentativas bloqueadas não gastam o estoque.
+- O Desafio do Ninho original e o motor de física casual foram mantidos. Não foi feita a publicação nem a atualização do bot.
 
 ## Novidades da V4.2.0 (Worlds & Vault)
 
@@ -44,16 +54,16 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.2.0 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git. Apague também `assets/pets.png` e `assets/personagens-6.png` do repositório (substituídos por `personagens-6.webp`).
+2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.3.0 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git. Apague também `assets/pets.png` e `assets/personagens-6.png` do repositório (substituídos por `personagens-6.webp`).
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
 git add -A -- index.html style.css game.js assets README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
-git diff --cached --stat
-git commit -m "Orbital Animals V4.2.0 - Worlds & Vault"
+git --no-pager diff --cached --stat
+git commit -m "Orbital Animals V4.3.0 - Cozy Flight"
 git push
 ```
-O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. O formato do save não mudou.
+O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. O formato do save não mudou. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.
 
 ## Música local e tela cheia
 - Clique em Ouvir trilha ou interaja com o menu. Em Configurações selecione a trilha fixa, por mapa, aleatória ou desativada. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
@@ -66,18 +76,18 @@ Na edição conectada, o botão Desafio do Ninho inicia o voo e envia o replay p
 
 ## Controles
 - Configurações → Personalizar teclas. Escolha uma ação, depois A–Z, número ou espaço. Conflitos trocam as teclas. V toca o som da skin, também disponível ao clicar nela na coleção com FX ligado.
-- Três vidas, recuperação de até 2 s e imunidade de 1,55 s após retomar no jogo casual. A/D ou setas para alcançar estrelas. No celular, arraste na partida comum. Baú a cada seis portais alterna uma vida (ou câmera lenta quando cheio), 5 s de desaceleração e 2,5 s de escudo. Banana provoca apenas uma breve deriva lateral. Os voos validados usam percursos próprios.
+- Três vidas, recuperação de até 2 s e imunidade de 1,55 s após retomar no jogo casual. A/D ou setas para alcançar estrelas. No celular, arraste na partida comum. Baú a cada quatro portais (primeiro no segundo) alterna uma vida (ou câmera lenta quando cheio), 5 s de desaceleração e 2,5 s de escudo. Banana provoca apenas uma breve deriva lateral. Os voos validados usam percursos próprios.
 - As faixas 6 a 8 são relaxantes. Selecione Só relaxantes ou uma faixa fixa.
 
 - Espaço / seta para cima / toque: voo.
 - WASD (opcional): W sobe, S desce, A e D movem lateralmente dentro do corredor. O movimento lateral ajuda a posicionar; não permite contornar portais.
 - P ou Escape: pausa / retoma. R: reiniciar após derrota.
-- 1, 2, 3, 4: Rage, Velocidade, Hitbox e Lento; também há botões na tela com estoque.
-- Menu: arraste o mascote; ao alcançar as bordas, ele reage. Ao bater nas bordas, passarinhos giram. Coloque o cursor sobre ele e pressione P para fazer carinho (PatPat!): aparecem corações e uma reação de carinho. O mascote volta à posição inicial após soltar.
+- 1, 2, 3, 4: Rage, Velocidade, Hitbox e Lento; também há botões na tela com estoque. Recarga global de 3 s após o fim do efeito.
+- Menu: arraste o mascote; ao alcançar as bordas, ele reage. Ao bater nas bordas, passarinhos giram. Coloque o cursor sobre ele e pressione P para fazer carinho (PatPat!): aparecem corações e uma reação de carinho. O mascote volta à posição inicial após soltar. A esfera revela os comandos e botões do mascote. C ativa o cochilo; toque nele para acordar.
 - Graus de animação 0–3, qualidade, resolução automática/predefinida/personalizada (16:9, 480–1920 px), largura da área de jogo, limite e contador FPS, WASD e controles visíveis, áudio, partículas e guia de altura. A opção de resolução não altera a resolução física do monitor ou tamanho da janela do navegador.
 
 ## Progresso e loja
-Tokens: +1 por portal, +4 por estrela, +5 por nível alcançado. Níveis: 1 + piso((portais totais + 2 × estrelas)/15). Os tokens são exclusivamente moeda do jogo, sem pagamento real.
+Tokens: +1 por portal, +4 por estrela, +5 por nível alcançado. XP total = portais totais + 2 × estrelas; custo crescente por nível conforme descrito no início deste documento. Os tokens são exclusivamente moeda do jogo, sem pagamento real.
 - Lento: 26 tokens, -32% por 5 segundos.
 - Rage: 30 tokens, 3 segundos, vermelho, imunidade a colisões, aceleração para destruir e passar até cinco portais.
 - Velocidade: 18 tokens, 4 segundos, +35% de velocidade.
