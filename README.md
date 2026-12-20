@@ -1,5 +1,13 @@
-# Orbital · Animals — V4.4.1
+# Orbital · Animals — V4.4.2
 Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 41 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## Novidades da V4.4.2 · Hard Test
+
+- Cofre do Discord limitado a 192 Ovinhos guardados, com máximo diário de 48. Saldo histórico acima de 192 é preservado e pode ser retirado; novo voo só abaixo do teto. Se os novos ganhos ultrapassarem a capacidade, resgate o excedente junto. A coleção local permanece separada.
+- O site indica a capacidade, desativa operações que excedem o teto e limpa códigos antigos ao editar a quantidade. O módulo Python, atualizado separadamente, é a autoridade de saldo. Renovar o link durante o mesmo dia não muda os prêmios sorteados; o ticket é substituído.
+- Corrigida a cadência de renderização em monitores com frequência diferente do limite de FPS, o contador após pausa/recuperação, entradas pendentes nos voos validados e desenho fora da tela. O Expresso Urbano evita desenhar duas grades sobrepostas; o cenário mantém seus trens, trilhos e obstáculos. Sol e planeta ficam dentro do cenário em retrato. Física e recompensas dos dois modos casuais mantidas.
+- O patch inclui instalador idempotente que registra /ovo orbitalcofre antes da sincronização normal, preservando o restante do módulo Ovinhos. Atualize jogo e bot separadamente.
+- Rádio local continua igual. Não há integração Spotify: a política de widgets restringe a incorporação de conteúdo do Spotify em jogos sem aprovação escrita; não inserimos player, scraping ou scripts externos.
 
 ## Novidades da V4.4.1 · Hidden Secrets
 
@@ -74,13 +82,13 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.4.1 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git. Apague também `assets/pets.png` e `assets/personagens-6.png` do repositório (substituídos por `personagens-6.webp`).
+2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.4.2 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git. Apague também `assets/pets.png` e `assets/personagens-6.png` do repositório (substituídos por `personagens-6.webp`).
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
 git add -A -- index.html style.css game.js assets README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
 git --no-pager diff --cached --stat
-git commit -m "Orbital Animals V4.4.1 - Hidden Secrets"
+git commit -m "Orbital Animals V4.4.2 - Hard Test & Vault Fix"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. O formato do save não mudou. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.

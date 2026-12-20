@@ -1,3 +1,11 @@
+# V4.4.2 · Hard Test
+
+- Limite do cofre de 192, verificado no bot; saldo anterior de até 2400 permitido exclusivamente para evitar perda. Nenhum novo ganho acima do teto e nenhum voo novo enquanto cheio. Ganhos de coleção continuam exclusivamente locais.
+- Validação transacional de identidade/cargo, ticket de uso único, janela diária brasileira e prova inteira. Troca de ticket durante o dia mantém a parte que define os portais e os prêmios. Códigos inválidos e saldo alegado pelo cliente não dão crédito. O site mostra um retrato do saldo e não é autoridade.
+- O jogo público estático e seu checksum local não constituem anticheat robusto: é possível automatizar controles e alterar o próprio progresso local; a segurança dos créditos promocionais depende de atualizar o bot e não confiar nesses valores. Sem mudança no sistema geral de carteira, pets, XP ou Desafio do Ninho.
+- Registro do comando: instalador insere apenas o necessário no __init__.py antes de comandos.instalar(bot), com backup e verificação de sintaxe. Se o grupo de comandos está cheio, avisa sem remover outro comando. Nenhuma credencial ou arquivo de dados foi incluído na entrega.
+- CSP permanece restrita à própria origem e a arquivos locais blob de áudio; não adicionamos Spotify, scraping, tokens ou acesso de terceiros. Referência: https://developer.spotify.com/documentation/embeds/terms.
+
 # V4.4.1 · Cofre
 
 Limite diário aumentado de 24 para 48, um voo por dia. Seis baús de 1 a 8. Saldo máximo guardado de 2400, retirada de até 2448 com os ganhos do voo. Teste de máximo, uso único e bloqueio de um segundo crédito diário.

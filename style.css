@@ -605,3 +605,7 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
 #orbital-aviary .oa-help-grid #oa-help-bow{grid-column:1/-1}
 #orbital-aviary .oa-mascot-help{max-height:95%;overflow-y:auto}
 #orbital-aviary #oa-planet-help.discovery{box-shadow:0 0 12px 5px #fff7a9,0 0 55px 14px #f7ce6088;outline:2px solid #fff4b1}
+
+#orbital-aviary #oa-vault-meter{display:block;width:100%;margin:6px 0 3px;height:6px;accent-color:var(--lime)}
+#orbital-aviary #oa-vault-meter[hidden]{display:none}
+#orbital-aviary #oa-vault-cap{display:block;font-size:11px;color:inherit;line-height:1.4;margin-top:3px}

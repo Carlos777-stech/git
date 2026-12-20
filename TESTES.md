@@ -1,3 +1,14 @@
+# V4.4.2 · Hard Test
+
+## Resultados
+- 28 grupos de regressão JS: migração, saves, Ninho anterior, cofre v1/v2/v3, colisão, recuperação, tutorial, poderes, loja, skins, configurações, interface. 8 grupos de rádio e 6 grupos de segredos aprovados. Testes adicionais hard.cjs: cap e migração, código inválido/edição, taxa limitada em 75/90/120/144/240 Hz, contador após pausa. Save V4.4.1 com 30 skins, seis secretas e 154 Ovinhos reabriu sem perder campos, com ordenação das listas normalizada pelo catálogo.
+- 12 grupos do Cofre Python com 74 vetores JS/Python, incluindo 48 novos créditos, fila concorrente, cargo/identidade, limite de 192, legado de 2400, tempo mínimo/expiração, rejeição de replay repetido, falha de gravação e renovação sem mudar os prêmios. Usou economia.executar/normalizar reais com disco/relógio simulado.
+- discord.py 2.7.1 real: 24 subcomandos /ovo, orbitalcofre com código opcional; instalador preserva código anterior, backup e idempotência. Sem login do Discord, sem sync remoto.
+- 90 s de voo real automatizado em Chromium por modo, inputs de teclado, 44 portais Clássico, 52 Turbo, nenhuma derrota e uma recuperação no Turbo. Mediana de 60 FPS nos mapas visitados na máquina de teste, qualidade média; não corresponde ao hardware do usuário. Mais 300 s simulados por modo: 175 portais Clássico, 196 Turbo; todos os 12 mapas, nenhuma derrota, uma recuperação Turbo. 
+- Medições sintéticas de 100 quadros por mapa/qualidade antes e depois, 10 descartados para aquecimento. Expresso Urbano em qualidade média: mediana 4,2 → 3,6 ms, p95 11,1 → 5,4 ms. Em baixa: p95 3,0 → 2,3 ms. Em alta: p95 7,9 → 7,9 ms. Outros cenários têm variação; não demonstram ganho universal. A revisão visual final removeu a grade genérica redundante no metrô e o último teste de bancada e interface usou a versão final.
+- Chromium: 390×844, 320×568, 740×360, 1280×720; toque padrão, Rage sem pulo, toque opcional, playlist local com áudio real/troca/limpeza, um segredo e persistência, cofre legado/final, duas abas concorrentes e recuperação do save. Sem erros inesperados de página/console ou requisições durante os voos.
+- Testes feitos localmente, sem alterar o site publicado, a Discloud, os dados do bot ou o navegador do usuário. Celular físico e GPU Intel HD 520 ainda precisam de verificação pelo usuário. Códigos de resgate são simulados; não há prova de jogo humano.
+
 # V4.4.1 · Cofre
 
 Limite diário aumentado de 24 para 48, um voo por dia. Seis baús de 1 a 8. Saldo máximo guardado de 2400, retirada de até 2448 com os ganhos do voo. Teste de máximo, uso único e bloqueio de um segundo crédito diário.
