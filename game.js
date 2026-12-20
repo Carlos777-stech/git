@@ -4,6 +4,7 @@ const root=document.getElementById('orbital-aviary'),$=id=>root.querySelector('#
 // Somente a origem privada injeta o perfil autenticado. O save local de visitante continua separado.
 const connected=root.dataset.service==='yes',account=connected?(root.dataset.uid||''):'';
 let rev4=Number(root.dataset.rev||0),pending4=null,busy4=false,conflict4=false;
+const newEconomy=!account;
 const memory4=new Map(),store4=account?{getItem:k=>memory4.get(k),setItem:(k,v)=>memory4.set(k,v)}:null;
 async function api4(path,data){
  const r=await fetch('/api/'+path,data?{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,account})}:{cache:'no-store'});
@@ -90,15 +91,15 @@ const skins=[{i:0,n:'Laranjinha',emoji:'🍊',color:'#ff962a',atlas:0,cell:0,req
  {i:17,n:'Orelhão',emoji:'😺',color:'#ad92c4',atlas:5,cell:1,req:p=>p.broken>=5,desc:'Quebre 5 portais com Rage'},
  {i:18,n:'Frangato',emoji:'🐔',color:'#e9b581',atlas:5,cell:2,req:p=>p.total+p.stars*2>=105,desc:'105 XP total'},
  {i:19,n:'Galinha Banana',emoji:'🍌',color:'#ffcc52',atlas:6,cols:3,rows:1,cell:0,req:p=>p.total>=3||p.total+p.stars*2>=45,desc:'3 portais no total'},
- {i:20,n:'Galopera',emoji:'🍐',color:'#c4d86a',atlas:6,cols:3,rows:1,cell:1,req:p=>p.stars>=8,desc:'8 estrelas'},
+ {i:20,n:'Galopêra',emoji:'🍐',color:'#c4d86a',atlas:6,cols:3,rows:1,cell:1,req:p=>p.stars>=8,desc:'8 estrelas'},
  {i:21,n:'Cavalelha',emoji:'🐝',color:'#eab05e',atlas:6,cols:3,rows:1,cell:2,req:p=>p.visited.length>=5,desc:'5 mapas visitados'},
  {i:22,n:'Galo Noel',emoji:'🐓',color:'#ef7774',atlas:8,cell:0,single:true,req:p=>p.total>=180,desc:'180 portais no total'},
  {i:23,n:'Pinguigato',emoji:'🐧',color:'#afd8ed',atlas:7,cell:0,req:p=>p.best>=40,desc:'Recorde 40'},
  {i:24,n:'Galo Elegante',emoji:'🐓',color:'#dc9d72',atlas:7,cell:1,req:p=>p.total>=350,desc:'350 portais no total'},
  {i:25,n:'Gatobaiacu',emoji:'🐟',color:'#a6dadf',atlas:7,cell:2,req:p=>p.stars>=80,desc:'80 estrelas'},
  {i:26,n:'Coruja Encharcada',emoji:'🦉',color:'#dbccad',atlas:7,cell:3,req:p=>p.visited.length>=10,desc:'10 mapas visitados'},
- {i:27,n:'Capinauta',emoji:'🪐',color:'#b3edff',atlas:9,cell:0,req:p=>p.eggs>=12,desc:'12 Ovinhos de coleção'},
- {i:28,n:'Croissangato',emoji:'🥐',color:'#ffb85f',atlas:9,cell:1,req:p=>p.eggs>=60,desc:'60 Ovinhos de coleção'},
+ {i:27,n:'Capinauta',emoji:'🪐',color:'#b3edff',atlas:9,cell:0,req:p=>p.eggs>=12,desc:'12 Cristais Orbitais'},
+ {i:28,n:'Croissangato',emoji:'🥐',color:'#ffb85f',atlas:9,cell:1,req:p=>p.eggs>=60,desc:'60 Cristais Orbitais'},
  {i:29,n:'Ganso Radical',emoji:'🪿',color:'#5ac7ee',atlas:9,cell:2,req:p=>p.turboBest>=35,desc:'Recorde 35 no Turbo'},
  {i:30,n:'Rei do Brejo',emoji:'🐸',color:'#abeb72',atlas:9,cell:3,req:p=>p.secrets.length>=6,desc:'6 conquistas secretas'}];
 // ID estável da skin = índice numérico da V4.0.1 (campo i), gravado em profile.skin. Não renumere ao reordenar/remover.
@@ -137,7 +138,7 @@ const secretList=[
  ['echo','Sinal do espaço','Pegue as 3 estrelas de uma passagem pela Órbita Estelar.','🪐'],
  ['master','Mestre da Órbita','Descubra os outros 8 segredos.','👑']
 ];
-const freshProfile=()=>({eggs:0,dry:0,secrets:[],best:0,classicBest:0,turboBest:0,stars:0,runs:0,total:0,visited:[],ach:[],skin:0,map:-1,tokens:0,tokensEarned:0,oldTotal:0,oldStars:0,inventory:{rage:0,speed:0,mini:0,slow:0},broken:0,purchases:0,powersUsed:0,assistedBest:0,lastRewardLevel:1,rewardDebt:0,spent:0});
+const freshProfile=()=>({...(newEconomy?{economyStars:0}:{}),eggs:0,dry:0,secrets:[],best:0,classicBest:0,turboBest:0,stars:0,runs:0,total:0,visited:[],ach:[],skin:0,map:-1,tokens:0,tokensEarned:0,oldTotal:0,oldStars:0,inventory:{rage:0,speed:0,mini:0,slow:0},broken:0,purchases:0,powersUsed:0,assistedBest:0,lastRewardLevel:1,rewardDebt:0,spent:0});
 const scope=(typeof location==='undefined'?'/':location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'));
 if(account&&root.dataset.cloud){const raw=root.dataset.cloud;memory4.set('orbital-animals-save-v3.1:'+scope+account,raw);memory4.set('orbital-animals-save-v3.1:'+scope+account+':backup',raw)}
 const saveKey='orbital-animals-save-v3.1:'+scope+account,backupKey=saveKey+':backup',settingsKey='orbital-animals-settings-v3.1:'+scope;
@@ -145,7 +146,9 @@ const legacyKey='bichos-orbita-v1',legacySettingsKey='orbital-animals-settings-v
 const isRecord=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=(v,max=1000000000)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
-const prices={rage:30,speed:18,mini:45,slow:26};
+const previousPrices={rage:30,speed:18,mini:45,slow:26};
+const prices=newEconomy?{rage:58,speed:24,mini:48,slow:34}:previousPrices;
+const starTokenReward=newEconomy?2:4;
 const statFields=['best','classicBest','turboBest','stars','runs','total','tokens','tokensEarned','broken','purchases','powersUsed','assistedBest','lastRewardLevel','rewardDebt','spent'];
 const getLevel=p=>1+Math.floor((p.total+p.stars*2)/15);
 function cleanProfile(raw,legacy=false){
@@ -170,15 +173,23 @@ function cleanProfile(raw,legacy=false){
  p.oldStars=own(raw,'oldStars')?raw.oldStars:p.stars;
  if(!int(p.oldTotal,p.total)||!int(p.oldStars,p.stars)||p.stars-p.oldStars>p.total-p.oldTotal)return null;
  const lv=getLevel(p),base=p.total+p.oldTotal+p.stars*4-p.oldStars;
+ // Checkpoint: stars earned before V4.4.4 retain their original value.
+ // The authenticated/legacy economy still uses the previous server contract.
+ const hasEconomy=newEconomy&&own(raw,'economyStars');
+ if(hasEconomy&&(!int(raw.economyStars,p.stars)||raw.economyStars<p.oldStars))return null;
+ if(newEconomy)p.economyStars=hasEconomy?raw.economyStars:p.stars;
+ const starAdjustment=hasEconomy?2*(p.stars-p.economyStars):0;
  if(legacy&&!own(raw,'tokens')){p.tokens=p.tokensEarned=base;p.lastRewardLevel=lv;}
  if(p.lastRewardLevel<1||p.lastRewardLevel>lv)return null;
- const expected=base+(p.lastRewardLevel-1)*5;
+ const expected=base+(p.lastRewardLevel-1)*5-starAdjustment;
  if(legacy){p.rewardDebt=expected-p.tokensEarned;p.spent=p.tokensEarned-p.tokens;}
  if(!int(p.rewardDebt,10000000000)||p.rewardDebt%5!==0||p.rewardDebt>(p.lastRewardLevel-1)*5||p.tokensEarned!==expected-p.rewardDebt)return null;
  if(p.tokens>p.tokensEarned||p.spent!==p.tokensEarned-p.tokens||p.spent<0)return null;
  const stock=Object.values(p.inventory).reduce((a,b)=>a+b,0);
- const stockCost=Object.keys(prices).reduce((a,k)=>a+prices[k]*p.inventory[k],0);
- if(p.purchases!==p.powersUsed+stock||p.broken>p.powersUsed*5||p.spent<stockCost+18*p.powersUsed||p.spent>stockCost+45*p.powersUsed)return null;
+ // Prior purchases may coexist with the new price table; old stock is not repriced.
+ const minStockCost=Object.keys(previousPrices).reduce((a,k)=>a+previousPrices[k]*p.inventory[k],0);
+ const maxStockCost=Object.keys(prices).reduce((a,k)=>a+(hasEconomy?prices[k]:previousPrices[k])*p.inventory[k],0);
+ if(p.purchases!==p.powersUsed+stock||p.broken>p.powersUsed*5||p.spent<minStockCost+18*p.powersUsed||p.spent>maxStockCost+(hasEconomy?Math.max(...Object.values(prices)):45)*p.powersUsed)return null;
  p.visited=Array.isArray(raw.visited)?[...new Set(raw.visited.slice(0,64).filter(i=>int(i,maps.length-1)))]:[];
  p.ach=Array.isArray(raw.ach)?[...new Set(raw.ach.slice(0,64).filter(x=>typeof x==='string'&&x.length<=32))]:[];
  if(own(raw,'eggs')&&!int(raw.eggs)||own(raw,'dry')&&!int(raw.dry,2))return null;
@@ -204,6 +215,9 @@ try{
  const entries=expectedRaw.map(decodeSave),valid=entries.filter(Boolean).sort((a,b)=>b.rev-a.rev);
  if(valid.length&&!(valid.length===2&&valid[0].rev===valid[1].rev&&valid[0].data!==valid[1].data)){
   profile=valid[0].profile;revision=valid[0].rev;lastPayload=valid[0].data;
+  if(newEconomy&&!own(JSON.parse(lastPayload),'economyStars')){
+   try{const key=saveKey+':pre-economy-v444';if(localStorage.getItem(key)==null)localStorage.setItem(key,JSON.stringify({version:1,rev:revision,data:lastPayload,sum:checksum(revision+'|'+lastPayload)}));}catch{}
+  }
   if(valid.length!==2||entries[0].rev!==entries[1].rev)saveNotice='Uma cópia do progresso foi recuperada. O jogo verificou o save disponível.';
  }else if(expectedRaw.some(v=>v!==null)){saveBlocked=true;resetAllowed=true;saveNotice='Progresso local inválido ou inconsistente. O original foi preservado. Treino disponível; reinicie o progresso somente se desejar.';}
  else{
@@ -241,7 +255,7 @@ normalizeSettings();
 const modes={practice:{name:'TREINO',speed:5.25,max:7.0,acc:.075,extraGap:.9,spacing:15.0,gravity:8.5,flap:4.0},classic:{name:'CLÁSSICO',speed:6.4,max:8.85,acc:.09,extraGap:0,spacing:14,gravity:9.45,flap:4.35},turbo:{name:'TURBO',speed:7.65,max:10.35,acc:.12,extraGap:-.18,spacing:14,gravity:9.45,flap:4.35}};
 let runMode=settings.difficulty,quality='medium',renderInterval=1000/60,accumulator=0,drawBudget=0,mapFlash=0,previousMap=null;
 function resetFrameMeter(){drawBudget=renderInterval;fpsFrames=0;fpsStart=0;}
-const powers={rage:{name:'Rage',icon:'🔥',price:30,duration:3,desc:'Fúria vermelha: atravessa e destrói até 5 portais em 3 s, sem colisão.'},speed:{name:'Velocidade',icon:'⚡',price:18,duration:4,desc:'Acelera o voo em 35% por 4 s. Ainda precisa desviar!'},mini:{name:'Hitbox',icon:'◉',price:45,duration:5,desc:'Reduz a área de colisão e o tamanho do bicho por 5 s.'},slow:{name:'Lento',icon:'⏱',price:26,duration:5,desc:'Reduz a velocidade dos portais em 32% durante 5 s.'}};
+const powers={rage:{name:'Rage',icon:'🔥',price:prices.rage,duration:3,desc:'Fúria vermelha: atravessa e destrói até 5 portais em 3 s, sem colisão.'},speed:{name:'Velocidade',icon:'⚡',price:prices.speed,duration:4,desc:'Acelera o voo em 35% por 4 s. Ainda precisa desviar!'},mini:{name:'Hitbox',icon:'◉',price:prices.mini,duration:5,desc:'Reduz a área de colisão e o tamanho do bicho por 5 s.'},slow:{name:'Lento',icon:'⏱',price:prices.slow,duration:5,desc:'Reduz a velocidade dos portais em 32% durante 5 s.'}};
  let activePower=null,powerCooldown=0,runAssisted=false,playerX=0,sideV=0,heldKeys=new Set(),fpsStart=0,fpsFrames=0;
  const ranked=()=>runMode!=='practice'&&!saveBlocked&&!writerPending;
 const xp=()=>profile.total+profile.stars*2;
@@ -306,7 +320,7 @@ function localChest(){
  const amount=Math.min(1000000000-profile.eggs,1+Math.floor(Math.random()*8));
  profile.eggs+=amount;runEggs+=amount;
  const note=$('oa-toast').textContent;
- checkAchievements();notify(note+' · +'+amount+' 🥚 coleção');
+ checkAchievements();notify(note+' · +'+amount+' 💎 Cristais');
 }
 function el4(tag,label,cls){let e=document.createElement(tag);if(label!=null)e.textContent=label;if(cls)e.className=cls;return e}
 function meter4(val,max){const bar=el4('progress');bar.max=max;bar.value=Math.min(max,val);return bar}
@@ -567,7 +581,14 @@ document.addEventListener('fullscreenchange',()=>{
  $('oa-full').setAttribute('aria-label',document.fullscreenElement?'Sair da tela cheia':'Tela cheia');
  if(status==='playing'||status==='recovering')pause();
 });
-function notify(t){$('oa-toast').textContent=t;$('oa-toast').classList.add('show');toastUntil=performance.now()+2700;}
+const uiIcons={'🥚':['egg','Ovinhos'],'🏆':['trophy','Conquista'],'🪦':['gravestone','']};
+function uiIcon(symbol){const [name,alt]=uiIcons[symbol],im=document.createElement('img');im.src='assets/icons/'+name+'.webp';im.className='oa-ui-icon oa-icon-'+name;im.alt=alt;im.draggable=false;return im;}
+function iconText(node,value){
+ if(!/[🥚🏆🪦]/u.test(value)){node.textContent=value;return node;}
+ node.textContent='';for(const part of value.split(/(🥚|🏆|🪦)/u)){if(!part)continue;node.append(own(uiIcons,part)?uiIcon(part):el4('span',part));}
+ return node;
+}
+function notify(t){iconText($('oa-toast'),t);$('oa-toast').classList.add('show');toastUntil=performance.now()+2700;}
 function earn(n){profile.tokens+=n;profile.tokensEarned+=n;}
  function checkAchievements(){let newOne=[];if(!saveBlocked&&getLevel(profile)>profile.lastRewardLevel){
  const old=profile.lastRewardLevel,checkpoint=getLevel(profile),count=levelInfo((checkpoint-1)*15).level-levelInfo((old-1)*15).level;
@@ -626,11 +647,11 @@ function renderAchievements(){const holder=$('oa-achievements');holder.replaceCh
  if(filter4==='open'&&profile.ach.includes(a.id)||filter4==='done'&&!profile.ach.includes(a.id))continue;
  if(filter4==='secret'&&!a.secret)continue;
  if(a.secret){const done=profile.ach.includes(a.id),card=el4('div',null,'oa-ach mystery'+(done?' complete':'')),t=el4('div');t.append(el4('b',done?a.n+' ✓':'???'),el4('small',done?a.desc:'Conquista secreta'));card.append(el4('i',done?a.icon:'🔒'),t);holder.append(card);continue}
- let d=document.createElement('div');d.className='oa-ach'+(profile.ach.includes(a.id)?' complete':'');let i=document.createElement('i');i.append(badge(achievements.indexOf(a)+4));let t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');b.textContent=a.n+(profile.ach.includes(a.id)?' ✓':'');s.textContent=a.desc;t.append(b,s);const [key,goal]=goals4[a.id]||[a.key,a.goal];const val=key==='level'?level():key==='skins'?skins.filter(u=>u.req(profile)).length:progress4(profile,key);s.textContent=a.desc+' · '+Math.min(goal,val)+'/'+goal;t.append(meter4(val,goal));d.append(i,t);holder.append(d)}if(!holder.children.length)holder.append(el4('p',filter4==='done'?'Complete um voo para começar.':'Tudo desbloqueado!'))}
+ let d=document.createElement('div');d.className='oa-ach'+(profile.ach.includes(a.id)?' complete':'');let i=document.createElement('i');i.append(a.icon==='🏆'?uiIcon('🏆'):badge(achievements.indexOf(a)+4));let t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');b.textContent=a.n+(profile.ach.includes(a.id)?' ✓':'');s.textContent=a.desc;t.append(b,s);const [key,goal]=goals4[a.id]||[a.key,a.goal];const val=key==='level'?level():key==='skins'?skins.filter(u=>u.req(profile)).length:progress4(profile,key);s.textContent=a.desc+' · '+Math.min(goal,val)+'/'+goal;t.append(meter4(val,goal));d.append(i,t);holder.append(d)}if(!holder.children.length)holder.append(el4('p',filter4==='done'?'Complete um voo para começar.':'Tudo desbloqueado!'))}
 function renderMaps(){const holder=$('oa-maps');holder.replaceChildren();maps.forEach((m,i)=>{let b=document.createElement('button');b.className='oa-map'+(profile.map===i?' selected':'');b.style.background='linear-gradient(145deg,'+m.sky[0]+','+m.dark+')';let e=document.createElement('em');e.textContent=m.emoji;let s=document.createElement('span');s.textContent=m.n;b.append(e,s);b.addEventListener('click',()=>{if(!canWrite())return;profile.map=i;save();renderMaps();if(status==='menu'){curMap=i;preview();refreshMeta();}else notify('Mapa inicial definido para a próxima partida.');});holder.append(b)});$('oa-random-map').style.borderColor=profile.map===-1?'var(--lime)':'var(--line)';}
 function selectTab(tab){if(status==='playing'||status==='recovering')pause();root.querySelectorAll('.oa-tab').forEach(x=>{x.classList.toggle('active',x.dataset.tab===tab);x.setAttribute('aria-selected',String(x.dataset.tab===tab))});['skins','pets','achievements','maps','shop','vault'].forEach(x=>$('oa-'+x+'-panel').hidden=x!==tab);if(tab==='pets')renderPets();if(tab==='vault')renderVault();}
  root.querySelectorAll('.oa-tab').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
- function renderShop(){const holder=$('oa-shop-items');holder.replaceChildren();for(const [key,p] of Object.entries(powers)){const card=document.createElement('div');card.className='oa-shop-card '+key;const icon=document.createElement('div');icon.className='oa-shop-icon';icon.append(badge(Object.keys(powers).indexOf(key)));const name=document.createElement('h3');name.textContent=p.name;const desc=document.createElement('p');desc.textContent=p.desc;const stock=document.createElement('small');stock.textContent='Na mochila · '+profile.inventory[key]+' / 99';const buy=document.createElement('button');buy.className='primary';buy.textContent=profile.inventory[key]>=99?'Mochila cheia':profile.tokens<p.price?'✦ '+p.price+' · Faltam '+(p.price-profile.tokens):'Comprar · ✦ '+p.price;buy.disabled=writerPending||saveBlocked||profile.tokens<p.price||profile.inventory[key]>=99;buy.addEventListener('click',()=>buyPower(key));card.append(icon,name,desc,stock,meter4(profile.tokens,p.price),buy);holder.append(card);}const link=el4('button','Meus pets do Discord →','petslink');link.addEventListener('click',()=>selectTab('pets'));holder.append(link);}
+ function renderShop(){$('oa-shop-rules').textContent='Ganhe 1 token por portal, '+starTokenReward+' por estrela confirmada e 5 por nível. Use os poderes durante o voo; não há compras com dinheiro real.';const holder=$('oa-shop-items');holder.replaceChildren();for(const [key,p] of Object.entries(powers).sort((a,b)=>a[1].price-b[1].price)){const card=document.createElement('div');card.className='oa-shop-card '+key;const icon=document.createElement('div');icon.className='oa-shop-icon';icon.append(badge(Object.keys(powers).indexOf(key)));const name=document.createElement('h3');name.textContent=p.name;const desc=document.createElement('p');desc.textContent=p.desc;const stock=document.createElement('small');stock.textContent='Na mochila · '+profile.inventory[key]+' / 99';const buy=document.createElement('button');buy.className='primary';buy.textContent=profile.inventory[key]>=99?'Mochila cheia':profile.tokens<p.price?'✦ '+p.price+' · Faltam '+(p.price-profile.tokens):'Comprar · ✦ '+p.price;buy.disabled=writerPending||saveBlocked||profile.tokens<p.price||profile.inventory[key]>=99;buy.addEventListener('click',()=>buyPower(key));card.append(icon,name,desc,stock,meter4(profile.tokens,p.price),buy);holder.append(card);}const link=el4('button','Meus pets do Discord →','petslink');link.addEventListener('click',()=>selectTab('pets'));holder.append(link);}
  function buyPower(key){const p=own(powers,key)?powers[key]:null;if(!p||!canWrite()||profile.tokens<p.price||profile.inventory[key]>=99)return false;profile.tokens-=p.price;profile.spent+=p.price;profile.inventory[key]++;profile.purchases++;const saved=checkAchievements();$('oa-shop-message').textContent=saved?p.name+' comprado! Use durante a partida.':'Não foi possível confirmar a compra. Recarregue para verificar seu estoque.';return saved;}
  function ensureGates(count=5){const mode=modes[runMode];while(gates.filter(g=>!g.passed&&!g.broken).length<count){let zz=gates.length?gates[gates.length-1].z+Math.max(runMode==='practice'?10.5:runMode==='turbo'?13.1:12.7,mode.spacing-idSeq*.025):16;gates.push(gate(zz,idSeq++));}}
  function activatePower(key){const p=own(powers,key)?powers[key]:null;if(!p||status!=='playing'||!ranked()||!canWrite()||activePower||powerCooldown>0||profile.inventory[key]<=0||$('oa-settings').open)return false;profile.inventory[key]--;profile.powersUsed++;runAssisted=true;activePower={key,remaining:p.duration,broken:0,dash:0};if(key==='rage'){ensureGates(5);const next=gates.filter(g=>!g.passed&&!g.broken).slice(0,5);activePower.dash=Math.max(modes[runMode].speed,(next[4].z+next[4].thick+.8)/2.78);}
@@ -713,23 +734,23 @@ for(const [id,key] of [['oa-resolution','resolution'],['oa-window','windowWidth'
  function resetMascot(){if(!drag&&!mascotSleeping)moveMascot(0,0);}
  function setMascotHelp(open){help.hidden=!open;orb.setAttribute('aria-expanded',String(open));}
  orb.addEventListener('click',()=>setMascotHelp(help.hidden));
- function clearMascotReaction(){dizzyUntil=patUntil=mascotReactionUntil=0;$('oa-dizzy').hidden=true;$('oa-pat-hearts').hidden=true;$('oa-mascot-spark').hidden=true;for(const c of ['dizzy','patted','dance','surprised','spin','bow','encore'])mascot.classList.remove(c);}
+ function clearMascotReaction(){dizzyUntil=patUntil=mascotReactionUntil=0;$('oa-dizzy').hidden=true;$('oa-anger').hidden=true;$('oa-pat-hearts').hidden=true;$('oa-mascot-spark').hidden=true;for(const c of ['dizzy','patted','dance','surprised','spin','bow','encore'])mascot.classList.remove(c);}
  function wakeMascot(){if(!mascotSleeping)return false;mascotSleeping=false;mascot.classList.remove('sleeping');$('oa-mascot-bed').hidden=true;$('oa-mascot-zzz').hidden=true;moveMascot(0,0);return true;}
  function sleepMascot(){if(mascotSleeping)return;combo='';endDrag();clearMascotReaction();mascotSleeping=true;napTime=0;moveMascot(0,0);mascot.classList.add('sleeping');$('oa-mascot-bed').hidden=false;$('oa-mascot-zzz').hidden=false;}
- function mascotReact(){const now=performance.now();if(now<dizzyUntil)return;clearMascotReaction();dizzyUntil=now+1700;$('oa-dizzy').hidden=false;mascot.classList.add('dizzy');beep(270,.1,'triangle');}
+ function mascotReact(angry=false){const now=performance.now();if(now<dizzyUntil&&!angry)return;clearMascotReaction();dizzyUntil=now+1700;$('oa-dizzy').hidden=angry;$('oa-anger').hidden=!angry;mascot.classList.add('dizzy');beep(270,.1,'triangle');}
  function mascotPat(){combo='';wakeMascot();const now=performance.now();if(patUntil>now)return;clearMascotReaction();patUntil=now+1300;$('oa-pat-hearts').hidden=false;mascot.classList.add('patted');beep(740,.12,'sine',.045);}
  function mascotFun(kind){wakeMascot();clearMascotReaction();
  combo=(combo+({dance:'D',spin:'G',bow:'B'}[kind]||'-')).slice(-3);
  if(combo==='DGB'){kind='encore';reveal('encore')}
  mascotReactionUntil=performance.now()+1250;mascot.classList.add(kind);$('oa-mascot-spark').hidden=false;beep(kind==='surprised'?465:720,.12,'triangle',.045);}
- function endDrag(e){if(!drag||e&&e.pointerId!==undefined&&e.pointerId!==drag.id)return;const id=drag.id,moved=drag.moved;drag=null;mascot.classList.remove('dragging');if(mascot.hasPointerCapture?.(id))mascot.releasePointerCapture(id);resetMascot();if(e?.type==='pointerup'&&!moved&&!mascotSleeping)mascotFun('surprised');}
+ function endDrag(e){if(!drag||e&&e.pointerId!==undefined&&e.pointerId!==drag.id)return;const id=drag.id,moved=drag.moved,thrown=moved&&performance.now()-drag.motionAt<150&&drag.motionSpeed>1.05;drag=null;mascot.classList.remove('dragging');if(mascot.hasPointerCapture?.(id))mascot.releasePointerCapture(id);resetMascot();if(e?.type==='pointerup'&&!mascotSleeping){if(thrown)mascotReact(true);else if(!moved)mascotFun('surprised');}}
  mascot.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();mascotPat();}else if(['KeyC','KeyD','KeyG','KeyB','KeyP'].includes(e.code)){e.preventDefault();e.stopPropagation();mascotKey(e.code);}});
  function mascotKey(code){if(code==='KeyC')sleepMascot();else if(code==='KeyP')mascotPat();else if(code==='KeyD')mascotFun('dance');else if(code==='KeyG')mascotFun('spin');else if(code==='KeyB')mascotFun('bow');}
  for(const [id,code] of [['oa-help-pat','KeyP'],['oa-help-nap','KeyC'],['oa-help-dance','KeyD'],['oa-help-spin','KeyG'],['oa-help-bow','KeyB']])$(id).addEventListener('click',()=>mascotKey(code));
  $('oa-help-close').addEventListener('click',()=>setMascotHelp(false));
  mascot.addEventListener('pointerenter',()=>mascotHover=true);mascot.addEventListener('pointerleave',()=>mascotHover=false);
- mascot.addEventListener('pointerdown',e=>{if(root.dataset.screen!=='menu'||drag||e.button>0)return;e.preventDefault();wakeMascot();const a=$('oa-mascot-area').getBoundingClientRect(),r=mascot.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:mascotX,sy:mascotY,minX:a.left-r.left+mascotX,maxX:a.right-r.right+mascotX,minY:a.top-r.top+mascotY,maxY:a.bottom-r.bottom+mascotY,moved:false};mascot.classList.add('dragging');mascot.setPointerCapture?.(e.pointerId);});
- mascot.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=drag.sx+e.clientX-drag.x,dy=drag.sy+e.clientY-drag.y;drag.moved=drag.moved||Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6;const x=clamp(dx,Math.min(drag.minX,0),Math.max(drag.maxX,0)),yy=clamp(dy,Math.min(drag.minY,0),Math.max(drag.maxY,0));moveMascot(x,yy,settings.animation?clamp((dx-drag.sx)*.05,-15,15):0);if(Math.abs(x-dx)>8||Math.abs(yy-dy)>8)mascotReact();});
+ mascot.addEventListener('pointerdown',e=>{if(root.dataset.screen!=='menu'||drag||e.button>0)return;e.preventDefault();wakeMascot();const a=$('oa-mascot-area').getBoundingClientRect(),r=mascot.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:mascotX,sy:mascotY,minX:a.left-r.left+mascotX,maxX:a.right-r.right+mascotX,minY:a.top-r.top+mascotY,maxY:a.bottom-r.bottom+mascotY,moved:false,lastX:e.clientX,lastY:e.clientY,motionAt:performance.now(),motionSpeed:0};mascot.classList.add('dragging');mascot.setPointerCapture?.(e.pointerId);});
+ mascot.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const now=performance.now(),delta=Math.hypot(e.clientX-drag.lastX,e.clientY-drag.lastY);if(delta>0){drag.motionSpeed=delta/Math.max(12,now-drag.motionAt);drag.motionAt=now;drag.lastX=e.clientX;drag.lastY=e.clientY;}const dx=drag.sx+e.clientX-drag.x,dy=drag.sy+e.clientY-drag.y;drag.moved=drag.moved||Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6;const x=clamp(dx,Math.min(drag.minX,0),Math.max(drag.maxX,0)),yy=clamp(dy,Math.min(drag.minY,0),Math.max(drag.maxY,0));moveMascot(x,yy,settings.animation?clamp((dx-drag.sx)*.05,-15,15):0);if(Math.abs(x-dx)>8||Math.abs(yy-dy)>8)mascotReact();});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])mascot.addEventListener(ev,e=>endDrag({...e,pointerId:e.pointerId,type:e.type}));
  window.addEventListener?.('storage',e=>{if(e.key===saveKey||e.key===backupKey||e.key===null){if(!saveBlocked)canWrite();}});
  $('oa-save-reset').addEventListener('click',()=>{
@@ -751,7 +772,7 @@ $('oa-menu-collection').addEventListener('click',()=>{status='menu';setScreen('c
  $('oa-menu-shop').addEventListener('click',()=>{status='menu';setScreen('collection');selectTab('shop');refreshMeta();});
 $('oa-collection-play').addEventListener('click',()=>{playClick();$('oa-collection-play').blur();});
 $('oa-back').addEventListener('click',()=>{if(status==='playing'||status==='recovering')pause();home()});
-function showOverlay(title,sub,cta,home=false){$('oa-vault-review').hidden=true;$('oa-title').textContent=title;$('oa-subtitle').textContent=sub;$('oa-play').textContent=cta;$('oa-home').hidden=!home;$('oa-skip-tut').hidden=!offerOpen;$('oa-summary').hidden=true;$('oa-pause').disabled=status==='over';$('oa-overlay').hidden=false;updateAvatar();}
+function showOverlay(title,sub,cta,home=false){$('oa-vault-review').hidden=true;iconText($('oa-title'),title==='Eita, caiu!'?'🪦 '+title:title);iconText($('oa-subtitle'),sub);$('oa-play').textContent=cta;$('oa-home').hidden=!home;$('oa-skip-tut').hidden=!offerOpen;$('oa-summary').hidden=true;$('oa-pause').disabled=status==='over';$('oa-overlay').hidden=false;updateAvatar();}
 function visit(m){if(!visitedInRun.has(m)){visitedInRun.add(m);if(ranked()){if(!profile.visited.includes(m))profile.visited.push(m);checkAchievements()}else refreshHud()}}
 // Desafio do Nosso Ninho. Simulação inteira a 20 Hz, repetida pelo bot.
 let ticket=/^#ovo=([a-f0-9]{16})$/.exec(window.location?.hash||'')?.[1];
@@ -766,9 +787,9 @@ function invalidateVaultCode(message=''){
 }
 function renderVault(){
  const eggs=profile.eggs;
- $('egg-count').textContent='🥚 '+eggs+' Ovinhos de coleção';
+ $('egg-count').textContent='💎 '+eggs+(eggs===1?' Cristal Orbital':' Cristais Orbitais');
  $('egg-meter').value=Math.min(60,eggs);
- $('egg-tip').textContent=(eggs<12?'Capinauta · '+eggs+'/12':eggs<60?'Croissangato · '+eggs+'/60':'As duas skins foram liberadas!')+' · Baús com 40% de chance. Após dois sem Ovinhos, o próximo é garantido.';
+ $('egg-tip').textContent=(eggs<12?'Capinauta · '+eggs+'/12':eggs<60?'Croissangato · '+eggs+'/60':'As duas skins foram liberadas!')+' · Baús com 40% de chance. Após dois sem Cristais, o próximo é garantido.';
  $('egg-rules').textContent=(vaultLink?.version===3?'Cada portal dá um baú automático de 1 a 8 Ovinhos. ':'Mire nos baús do Voo do Cofre. ')+'Conclua os 6 portais e envie o código ao bot. Até 48 por dia; cofre de 192.';
 
  const total=vaultLink?vaultLink.bank+vaultEarned:0;
@@ -779,7 +800,7 @@ function renderVault(){
  $('oa-vault-bank').textContent=vaultLink?String(vaultLink.bank):'—';
  $('oa-vault-pending').textContent=String(vaultEarned);
  $('oa-vault-redeemed').textContent=vaultLink?String(vaultLink.redeemed):'—';
- $('oa-vault-last').textContent=vaultLink&&vaultLink.last?'Último resgate confirmado: '+vaultLink.last+' 🥚':'Nenhum resgate exibido nesta consulta.';
+ iconText($('oa-vault-last'),vaultLink&&vaultLink.last?'Último resgate confirmado: '+vaultLink.last+' 🥚':'Nenhum resgate exibido nesta consulta.');
  $('oa-vault-start').disabled=!vaultLink||!vaultLink.available||!!vaultProof||vaultFull();
  $('oa-vault-code-all').disabled=!vaultLink||total<=0;
  $('oa-vault-code-part').disabled=!vaultLink||total<=0;
@@ -960,6 +981,7 @@ function voice(i){
  const riffs=[[330,495,660],[810,630,900],[530,1060],[392,440,587,784],[220,165],[115,96,73],[880,1108,1318],[740,659,988],[275,550,412,825],[186,247,371],[540,405,303],[693,925],[147,220,196],[1047,1568,1397],[587,698,587,932],[163,130,98],[294,587,440],[1234,822],[349,523,466,698],[520,390,780,392],[460,690,350],[172,258,510,680],[522,440,660],[392,523,784],[300,480,720],[240,180,300],[190,145,120],[262,392,523,784],[515,638,522],[280,560,315],[150,225,300,450]];
  riffs[i].forEach((f,j)=>window.setTimeout?.(()=>beep(f,.11+(i%3)*.025,i%2?'triangle':'sine',.055),j*84));
 }
+const eggArt444=new Image();eggArt444.src='assets/icons/egg.webp';
 function drawItem(g){
  const p=proj(g.vaultChest?g.sx:g.bx,g.center,g.z-(g.vaultChest?0:4));if(!p)return;
  const size=clamp(cam.f/p[2]*.52,6,44);
@@ -969,12 +991,18 @@ function drawItem(g){
   ctx.beginPath();ctx.moveTo(-.84,.62);ctx.lineTo(-.84,-.32);ctx.quadraticCurveTo(-.84,-.81,0,-.78);ctx.quadraticCurveTo(.84,-.81,.84,-.32);ctx.lineTo(.84,.62);ctx.closePath();ctx.fillStyle=lid;ctx.fill();ctx.stroke();
   ctx.fillStyle='#461f39';ctx.fillRect(-.84,-.23,1.68,.24);ctx.fillStyle='#ffd367';ctx.fillRect(-.84,-.17,1.68,.12);
   for(let x of [-.65,.65]){ctx.fillRect(x-.09,-.58,.18,1.15);for(let y of [-.39,.41])ellipse(x,y,.045,.045,'#853831')}
-  if(g.vaultChest){ellipse(0,-.98,.25,.34,'#fff2af');ellipse(-.07,-1.05,.065,.105,'#fffaf0');}
+  if(g.vaultChest){if(eggArt444.complete&&eggArt444.naturalWidth)ctx.drawImage(eggArt444,-.62,-1.61,1.24,1.24);else{ellipse(0,-.98,.25,.34,'#fff2af');ellipse(-.07,-1.05,.065,.105,'#fffaf0');}}
   else{ctx.font='bold .43px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff6c5';ctx.fillText(g.chestReward==='shield'?'ESC':g.chestReward==='slow'?'Ⅱ':'+',0,-.41);}
   ctx.rotate(Math.PI/4);ctx.fillStyle='#ffec94';ctx.fillRect(-.26,-.26,.52,.52);ctx.strokeRect(-.26,-.26,.52,.52);ctx.fillStyle='#44eae4';ctx.fillRect(-.15,-.15,.3,.3);ctx.fillStyle='#fff';ctx.fillRect(-.12,-.12,.13,.13);
  }else{
-  ctx.beginPath();ctx.moveTo(-.76,-.1);ctx.quadraticCurveTo(.16,.41,.52,-.71);ctx.lineTo(.73,-.65);ctx.quadraticCurveTo(.66,.99,-.68,.21);ctx.closePath();ctx.fillStyle='#ffe349';ctx.fill();ctx.stroke();
-  ctx.beginPath();ctx.moveTo(-.6,.08);ctx.quadraticCurveTo(.3,.45,.6,-.52);ctx.strokeStyle='#e08b23';ctx.stroke();ctx.fillStyle='#81442e';ctx.fillRect(.5,-.83,.22,.22);
+  // Casca aberta (três abas), com contorno legível em mapas claros.
+  ctx.strokeStyle='#704528';ctx.lineWidth=.105;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-.12,.30);ctx.quadraticCurveTo(-.37,-.31,-.18,-.73);ctx.lineTo(-.11,-.89);ctx.lineTo(.12,-.88);ctx.quadraticCurveTo(.38,-.41,.22,.23);ctx.closePath();ctx.fillStyle='#ffe76b';ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-.06,.13);ctx.quadraticCurveTo(-.54,.06,-.96,-.4);ctx.quadraticCurveTo(-1.05,.26,-.54,.55);ctx.quadraticCurveTo(-.32,.7,.01,.39);ctx.closePath();ctx.fillStyle='#efbb32';ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(.06,.14);ctx.quadraticCurveTo(.60,.1,.96,-.37);ctx.quadraticCurveTo(1.04,.26,.61,.55);ctx.quadraticCurveTo(.33,.72,-.01,.39);ctx.closePath();ctx.fillStyle='#f9cf48';ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-.16,.17);ctx.quadraticCurveTo(-.21,-.37,-.07,-.70);ctx.lineTo(.06,-.69);ctx.quadraticCurveTo(.23,-.28,.16,.19);ctx.quadraticCurveTo(.36,.66,0,.89);ctx.quadraticCurveTo(-.32,.70,-.16,.17);ctx.closePath();ctx.fillStyle='#fff0a6';ctx.fill();ctx.stroke();
+  ctx.fillStyle='#89512d';ctx.fillRect(-.11,-.95,.21,.13);
+  ctx.strokeStyle='#fff3a3';ctx.lineWidth=.08;ctx.beginPath();ctx.moveTo(-.82,-.18);ctx.quadraticCurveTo(-.53,.25,-.28,.3);ctx.moveTo(.82,-.17);ctx.quadraticCurveTo(.53,.25,.28,.3);ctx.stroke();
  }
  ctx.restore();
 }
@@ -1004,7 +1032,7 @@ function pause(){
  }
 }
 function home(){clearRecovery();clearFlightInput();slipLeft=slipDirection=0;paid4=false;vaultMode=false;mission=false;tutorial=null;offerOpen=false;$('oa-coach').hidden=true;$('oa-claim').hidden=true;bonus=grace=0;activePower=null;powerCooldown=0;runAssisted=false;heldKeys.clear();playerX=sideV=0;status='menu';setScreen('menu');soundtrack();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});runMode=saveBlocked?'practice':settings.difficulty;score=0;runStars=0;curMap=profile.map<0?curMap:profile.map;preview();showOverlay('Voe sem cair!','Atravesse os portais, colete estrelas e descubra novos mundos.','▶ JOGAR');$('oa-pause').textContent='Ⅱ Pausa';refreshMeta()}
-function die(reason){if(status!=='playing')return;clearRecovery();clearFlightInput();status='over';tutorial=null;$('oa-coach').hidden=true;bonus=grace=0;lifeBar();activePower=null;powerCooldown=0;heldKeys.clear();if(ranked()){profile.runs++;if(runAssisted)profile.assistedBest=Math.max(profile.assistedBest,score);else profile.best=Math.max(profile.best,score);checkAchievements()}else refreshHud();updatePowerUI();beep(155,.28,'sawtooth',.06);if(settings.particles&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ $('oa-stage').classList.remove('oa-flash');void $('oa-stage').offsetWidth;$('oa-stage').classList.add('oa-flash');}showOverlay('Eita, caiu!',reason+' · '+score+' ponto'+(score===1?'':'s')+' · '+runStars+' estrela'+(runStars===1?'':'s')+(ranked()?' · +'+(profile.tokens-runTokens4)+' ✦':''),'↻ TENTAR DE NOVO',true);if(!mission)fillSummary();}
+function die(reason){if(status!=='playing')return;clearRecovery();clearFlightInput();status='over';slipLeft=slipDirection=0;tutorial=null;$('oa-coach').hidden=true;bonus=grace=0;lifeBar();activePower=null;powerCooldown=0;heldKeys.clear();if(ranked()){profile.runs++;if(runAssisted)profile.assistedBest=Math.max(profile.assistedBest,score);else profile.best=Math.max(profile.best,score);checkAchievements()}else refreshHud();updatePowerUI();beep(155,.28,'sawtooth',.06);if(settings.particles&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ $('oa-stage').classList.remove('oa-flash');void $('oa-stage').offsetWidth;$('oa-stage').classList.add('oa-flash');}showOverlay('Eita, caiu!',reason+' · '+score+' ponto'+(score===1?'':'s')+' · '+runStars+' estrela'+(runStars===1?'':'s')+(ranked()?' · +'+(profile.tokens-runTokens4)+' ✦':''),'↻ TENTAR DE NOVO',true);if(!mission)fillSummary();}
 function flap(){if($('oa-settings').open||root.dataset.screen==='collection')return;if(offerOpen){startTutorial();return}if(status==='menu'||status==='over'){start();return}if(status==='paused'){pause();return}if(status==='recovering'&&!resumeRecovery())return;if(status!=='playing')return;if(mission){queued=true;beep(425,.06,'triangle',.035);return}if(time-lastFlap<.11)return;lastFlap=time;v=modes[runMode].flap;beep(425,.065,'triangle',.035);if(tutorial)tutorialEvent('flap');if(settings.particles&&settings.animation)for(let i=0;i<Math.ceil((quality==='low'?3:6)*settings.animation/2);i++)parts.push({x:playerX+rand(-.25,.25),y:y+rand(-.15,.15),z:rand(-.1,.5),vx:rand(-.5,.5),vy:rand(-1.4,.2),vz:rand(1.3,3),life:rand(.25,.55),max:.55,color:settings.trail==='gold'?'#ffdb70':settings.trail==='aurora'?(i%2?'#7cffe8':'#e2a2ff'):maps[curMap].glow});}
 $('oa-play').addEventListener('click',()=>{if(status==='paused')pause();else if(offerOpen)startTutorial();else start();$('oa-play').blur();});$('oa-home').addEventListener('click',home);$('oa-pause').addEventListener('click',pause);flightClick('oa-flap',flap);$('oa-recovery-resume').addEventListener('click',()=>{flap();$('oa-recovery-resume').blur()});
 canvas.addEventListener('pointerdown',e=>{
@@ -1017,7 +1045,7 @@ const tutSteps=[
  {t:'1/5 · Voar',m:'Use ↑ Voar, clique com o mouse ou aperte Espaço para subir. Solte e o bicho cai. Dê 3 batidas de asa.',goal:'flap',n:3},
  {t:'2/5 · Altura',m:'Passe pelo vão do portal. A barra ALTURA, à direita, mostra onde fica a abertura segura.',goal:'gate',n:1},
  {t:'3/5 · Estrelas',m:'Pegue uma estrela ★ ao lado do portal (aparece a cada 2 portais): use ← → ou A/D, ou arraste no celular.',goal:'star',n:1},
- {t:'4/5 · Portais e itens',m:'Passe mais 2 portais. Baús ajudam. No Clássico e Turbo, bananas causam uma leve escorregada lateral. São 3 vidas, com recuperação de até 2 s e escudo curto após cada batida no voo normal.',goal:'gate',n:2},
+ {t:'4/5 · Portais e itens',m:'Passe mais 2 portais. Baús ajudam. No Clássico e Turbo, cascas de banana causam uma leve escorregada lateral. São 3 vidas, com recuperação de até 2 s e escudo curto após cada batida no voo normal.',goal:'gate',n:2},
  {t:'5/5 · Poderes',m:'Compre poderes na Lojinha ✦ e use na partida pelos botões ou teclas: 🔥 Rage [1] atravessa portais · ⚡ Velocidade [2] · ◉ Hitbox [3] encolhe · ⏱ Lento [4] desacelera.',goal:'ack',n:1}
 ];
 function startTutorial(){tutorialQueued=true;offerOpen=false;start();tutorialQueued=false}
@@ -1044,9 +1072,9 @@ function fillSummary(){
  const box=$('oa-summary');box.replaceChildren();
  if(!ranked()){box.append(el4('div','Treino: esta partida não conta recorde, estrelas nem tokens.','oa-sum-row'));box.hidden=false;return}
  const rec=runAssisted?profile.assistedBest:profile.best,prev=runAssisted?assistedAtStart:bestAtStart,isNew=score>prev&&score>0;
- box.append(el4('div',(runAssisted?'Recorde com poderes: ':'Recorde: ')+rec+(isNew?'  🏆 Novo recorde!':score>0&&rec>score?'  ·  faltaram '+(rec-score+1)+' para superar':''),'oa-sum-row oa-sum-main'));
+ box.append(iconText(el4('div',null,'oa-sum-row oa-sum-main'),(runAssisted?'Recorde com poderes: ':'Recorde: ')+rec+(isNew?'  🏆 Novo recorde!':score>0&&rec>score?'  ·  faltaram '+(rec-score+1)+' para superar':'')));
  const tok=profile.tokens-runTokens4;
- box.append(el4('div','Nesta partida: '+score+(score===1?' portal':' portais')+' · '+runStars+' ★ · +'+tok+' ✦ · +'+runEggs+' 🥚 coleção','oa-sum-row'));
+ box.append(el4('div','Nesta partida: '+score+(score===1?' portal':' portais')+' · '+runStars+' ★ · +'+tok+' ✦ · +'+runEggs+' 💎 Cristais','oa-sum-row'));
  const {ns,na}=nextGoals();
  if(ns){const r=el4('div',null,'oa-sum-row');r.append(el4('span','Próxima skin: '+ns.s.n+' · '+Math.min(ns.goal,ns.val)+'/'+ns.goal+' ('+ns.s.desc+')'),meter4(ns.val,ns.goal));box.append(r)}
  if(na){const r=el4('div',null,'oa-sum-row');r.append(el4('span','Próxima conquista: '+na.a.n+' · '+Math.min(na.goal,na.val)+'/'+na.goal),meter4(na.val,na.goal));box.append(r)}
@@ -1175,7 +1203,7 @@ function step(dt){
     else if(g.chestReward==='slow'){bonus=Math.max(bonus,5);notify('Baú · 5 s de câmera lenta')}
     else if(lives<3){lives++;notify('Baú · +1 vida')}else{bonus=Math.max(bonus,5);notify('Baú · 5 s de câmera lenta')}
     if(lives!==1)lineCount=0;lifeBar();beep(900,.2);localChest();
-   }else if(!rage&&!grace){slips++;slipLeft=.7;slipDirection=playerX>=g.bx?1:-1;notify('Banana! Escorregada leve');beep(270,.16)}
+   }else if(!rage&&!grace){slips++;slipLeft=.7;slipDirection=playerX>=g.bx?1:-1;notify('Casca de banana! Escorregou!');beep(270,.16);beep(475,.09,'triangle',.035)}
   }
   if(g.star&&!g.got&&Math.abs(g.z)<.65&&((y-g.center-g.sy)/.81)**2+((playerX-g.sx)/.92)**2<=1){
    g.got=true;if(tutorial)tutorialEvent('star');beep(1120,.14,'triangle');
@@ -1185,7 +1213,7 @@ function step(dt){
  if(!g.broken&&g.z<.32&&g.z+g.thick>-.22){let low=g.center-g.gap/2,high=g.center+g.gap/2;let inset=0;if(y-radius<low+inset||y+radius>high-inset){if(!rage){hurt('Você bateu no portal',g);if(status!=='playing')return;}}}
   if(g.z+g.thick<-.25&&!g.passed){
    g.passed=true;score++;if(g.got)runStars++;if(tutorial)tutorialEvent('gate');
-   if(ranked()){if(g.got){profile.stars++;earn(4);}profile.total++;earn(1);if(runAssisted)profile.assistedBest=Math.max(profile.assistedBest,score);else{profile.best=Math.max(profile.best,score);if(runMode==='turbo')profile.turboBest=Math.max(profile.turboBest,score);else profile.classicBest=Math.max(profile.classicBest,score);}}
+   if(ranked()){if(g.got){profile.stars++;earn(starTokenReward);}profile.total++;earn(1);if(runAssisted)profile.assistedBest=Math.max(profile.assistedBest,score);else{profile.best=Math.max(profile.best,score);if(runMode==='turbo')profile.turboBest=Math.max(profile.turboBest,score);else profile.classicBest=Math.max(profile.classicBest,score);}}
    beep(780,.09,'triangle',.05);
    visit(g.mapId);
    if(ranked()){
@@ -1312,7 +1340,9 @@ if(g.star&&!g.got){let p=proj(g.sx,g.center+g.sy,z);if(p){let s=cam.f/p[2]*.37;l
 }
 function drawPlayer(){let anim=(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?0:settings.animation/2),py=status==='menu'?y+Math.sin(clock*2)*.12*anim:y,p=proj(playerX,py,0);if(!p)return;let size=cam.f/p[2]*1.06*(activePower?.key==='mini'?.57:1);let shadow=proj(playerX,.025,0);if(shadow){ellipse(shadow[0],shadow[1],size*.44,size*.14,'#17304665')}for(const part of parts){let pp=proj(part.x,part.y,part.z);if(pp){ctx.globalAlpha=part.life/part.max;ellipse(pp[0],pp[1],2.5*cam.f/pp[2]/50,2.5*cam.f/pp[2]/50,part.color);ctx.globalAlpha=1}}
 const pet=activeDiscordPet4();if(pet)paintDiscordPet4(ctx,pet,p[0]-size*.86,p[1]+size*(.3+.1*anim*Math.sin(clock*4)),size*.58);
-if(grace>0){ellipse(p[0],p[1],size*.67,size*.67,'#82ffeb77')}ctx.save();ctx.translate(p[0],p[1]);ctx.rotate((status==='menu'?Math.sin(clock*2)*.04:bank)*anim+sideV*.035*anim);let squash=Math.max(0,1-(time-lastFlap)/.22)*.13*anim;ctx.scale(1-squash,1+squash);const rage=activePower?.key==='rage';ctx.shadowColor=rage?'#ff2525':'#051524b0';ctx.shadowBlur=quality==='high'?(rage?12:6):0;ctx.shadowOffsetY=quality==='high'?3:0;if(rage){ellipse(0,0,size*.56,size*.56,'#ff25254f');if(quality==='high')ctx.filter='sepia(1) saturate(7) hue-rotate(318deg)';}if(activePower?.key==='speed')for(let i=0;i<3;i++){ctx.globalAlpha=.3-i*.07;ellipse(-size*.6-i*13,(-1+i)*size*.17,17+i*6,3,'#c5f7ff');}ctx.globalAlpha=1;drawSkin(ctx,skinNow(),-size/2,-size/2,size,size);ctx.restore();
+if(grace>0){ellipse(p[0],p[1],size*.67,size*.67,'#82ffeb77')}ctx.save();ctx.translate(p[0],p[1]);// The tumble is purely visual: collision radius, drift, gravity and replay are unchanged.
+const slipProgress=1-clamp(slipLeft/.7,0,1),slipSpin=slipLeft>0&&anim>0?slipDirection*Math.PI*2*slipProgress*slipProgress*(3-2*slipProgress):0;
+ctx.rotate((status==='menu'?Math.sin(clock*2)*.04:bank)*anim+sideV*.035*anim+slipSpin);let squash=Math.max(0,1-(time-lastFlap)/.22)*.13*anim;ctx.scale(1-squash,1+squash);const rage=activePower?.key==='rage';ctx.shadowColor=rage?'#ff2525':'#051524b0';ctx.shadowBlur=quality==='high'?(rage?12:6):0;ctx.shadowOffsetY=quality==='high'?3:0;if(rage){ellipse(0,0,size*.56,size*.56,'#ff25254f');if(quality==='high')ctx.filter='sepia(1) saturate(7) hue-rotate(318deg)';}if(activePower?.key==='speed')for(let i=0;i<3;i++){ctx.globalAlpha=.3-i*.07;ellipse(-size*.6-i*13,(-1+i)*size*.17,17+i*6,3,'#c5f7ff');}ctx.globalAlpha=1;drawSkin(ctx,skinNow(),-size/2,-size/2,size,size);ctx.restore();
 }
 function altitude(g){let X=W-43,Y=126,L=H-232,py=a=>Y+L*(1-clamp(a,0,7)/7);ctx.save();ctx.fillStyle='#0c1c2dbb';ctx.fillRect(X-25,Y-37,45,L+65);ctx.fillStyle='#ecf9ff';ctx.textAlign='center';ctx.font='bold 11px system-ui';ctx.fillText('ALTURA',X-3,Y-19);ctx.strokeStyle='#b0c7d766';ctx.lineWidth=2;ctx.strokeRect(X-7,Y,8,L);let lo=g.center-g.gap/2,hi=g.center+g.gap/2;ctx.fillStyle='#b7f36d92';ctx.fillRect(X-6,py(hi),6,py(lo)-py(hi));ctx.fillStyle='#ffe58b';ctx.beginPath();ctx.moveTo(X-13,py(y));ctx.lineTo(X-21,py(y)-6);ctx.lineTo(X-21,py(y)+6);ctx.closePath();ctx.fill();ctx.strokeStyle='#ffe58b';ctx.beginPath();ctx.moveTo(X-12,py(y));ctx.lineTo(X+7,py(y));ctx.stroke();ctx.fillStyle='#c6f7a1';ctx.font='bold 10px system-ui';ctx.fillText('VÃO',X-3,Y+L+18);ctx.restore()}
 function scenePalette(m){

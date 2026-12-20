@@ -1,3 +1,20 @@
+# V4.4.4 · Hangar & Banana Spin
+
+- 28 grupos de regressão Node/VM aprovados (expectativas de preço e estrela ajustadas); 60/60 vetores antigos do Ninho idênticos; 24 e 25 voos de cofre v2/v3; testes de teto, FPS, segredos, baús e migração passaram.
+- Migração de save simulado V4.4.3: 5773 Tokens, 774 estrelas, 287 Cristais, 30/30 skins, skin 20 equipada, quatro poderes antigos guardados, um usado e contador de garantia preservados. Backup do save anterior confirmado. Compras novas e antigas coexistem e permanecem válidas após recarregar.
+- Loja: preços ascendentes 24, 34, 48 e 58; compra desconta o valor correto. Portais com estrela pagam 3 Tokens antes de nível, tanto Clássico quanto Turbo; Treino não paga. Checkpoint evita desconto retroativo e sobreposição de bônus de nível.
+- Casca: deslizamento continua em 0,7 s, força lateral limitada, sem impulso vertical adicional; giro puramente visual, com animação desligada ou preferência de movimento reduzido sem giro. Teste comparativo do deslocamento antes/depois e visual com Chromium.
+- Chromium 158 automatizado, local: 1366×768 e 390×844, loja, cofre, coleção, arrasto rápido do mascote (símbolo bravo sem sobrepor as aves), casca e giro, game over com lápide. Nenhum erro de execução ou requisição HTTP com erro, sem overflow horizontal no teste mobile. Não realizado teste em celular físico, medição de desempenho no notebook do usuário ou implantação do GitHub Pages/Discloud.
+- O visual usa os quatro ícones fornecidos pelo responsável. Licenças de terceiros não foram verificadas.
+
+# V4.4.3 · Cristais Orbitais
+
+- Nome, ícone e cores da coleção local atualizados; não há mudança nas regras do jogo nem no formato do save.
+- Node VM com DOM simulado: 28 grupos de regressão aprovados, mais os testes de teto do cofre, retirada parcial, FPS e preservação de saves.
+- Save simulado V4.4.2 com 287 unidades de coleção, 30 skins e contador de garantia igual a 1: preservado na V4.4.3. Reabrir na V4.4.2 também preservou saldo e skins. Nome mostrado: 287 Cristais Orbitais.
+- Limites do Discord permanecem 48 por dia e 192 guardados, sem conversão de Cristais e sem mudança no bot.
+- Sintaxe JavaScript conferida. Sem validação visual em navegador nesta revisão exclusivamente de apresentação.
+
 # V4.4.2 · Hard Test
 
 ## Resultados

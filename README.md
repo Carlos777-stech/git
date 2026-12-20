@@ -1,5 +1,21 @@
-# Orbital · Animals — V4.4.2
+# Orbital · Animals — V4.4.4
 Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 41 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## Novidades da V4.4.4 · Hangar & Banana Spin
+
+- Loja em ordem crescente: Velocidade 24, Lento 34, Hitbox 48 e Rage 58 Tokens. Quatro cartões ocupam toda a largura no desktop, com layout adaptado ao celular.
+- No jogo público, cada portal continua dando 1 Token; cada estrela confirmada agora dá 2 (era 4); cada nível continua dando 5. XP, estrelas, Cristais, poderes já comprados e saldo anterior são preservados. Em 100 portais com 50 estrelas, o ganho antes de níveis passa de 300 para 200 Tokens.
+- Galopêra é a skin existente ID 20 (arte de galo com pera). Nome ajustado, mantendo requisito de 8 estrelas e os desenhos de alta resolução já existentes.
+- Ícones enviados pelo responsável do projeto: ovo no Cofre, troféu nas conquistas/recordes, lápide na tela de fim e raiva ao lançar o Senhor Cachecol. O símbolo de raiva não se mistura com os passarinhos da reação de batida. Consulte assets/icons/CREDITOS.md.
+- A banana agora é uma casca aberta desenhada pelo Canvas. A colisão mantém o deslizamento lateral de 0,7 s, e o sprite dá uma volta de 360° visual durante esse intervalo, respeitando a preferência de movimento reduzido. Sem impulso vertical nem mudança de hitbox. O Treino e voos validados continuam sem cascas.
+- O Cofre do Discord permanece 48/dia e 192 guardados. A versão pública recebe a nova economia de Tokens; a edição autenticada privada mantém a anterior até que seu backend seja adaptado. Nenhuma alteração ou implantação no Galopeirando.
+
+### Compatibilidade de save
+O campo economyStars guarda quantas estrelas já existiam na atualização. Assim, cada estrela antiga conserva seu valor de 4 Tokens e cada nova estrela vale 2. A verificação de compras aceita o estoque formado pelas duas tabelas de preço; o saldo e total gasto continuam sendo conferidos. O save válido imediatamente anterior à migração é copiado, quando o armazenamento permite, sob a chave de save com sufixo `:pre-economy-v444`. **Não faça downgrade sem restaurar o save anterior**: depois de ganhar estrelas ou comprar com os novos preços, uma versão antiga pode rejeitar o save. O backup é um ponto anterior e não inclui os novos ganhos. A verificação local não é autenticação nem autoriza crédito externo.
+
+## Novidades da V4.4.3 · Cristais Orbitais
+
+- A moeda local de coleção agora se chama **Cristais Orbitais 💎**. O saldo, os requisitos das skins e os drops permanecem iguais. O Cofre do Discord continua usando Ovinhos 🥚 (48 por dia e 192 guardados). A mudança é apenas visual; não exige migração do save ou atualização do bot.
 
 ## Novidades da V4.4.2 · Hard Test
 
@@ -13,8 +29,8 @@ Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 
 
 - 30 skins e 41 conquistas. Quatro novas artes originais geradas com assistência de IA. As skins usam a hitbox comum e têm sons próprios. A conquista de coleção obtida na versão anterior permanece.
 - Nove conquistas ficam ocultas. Use o filtro Secretas. Duas liberam o rastro Aurora e seis liberam o Estelar e o Rei do Brejo. Escolha o rastro nas configurações com partículas e animação ativas. Há uma nova reverência do mascote, uma combinação de gestos e aparições nos mapas de gelo e espaço em qualidade média/alta com partículas.
-- Capinauta e Croissangato exigem 12 e 60 Ovinhos de coleção acumulados. O Ganso Radical exige recorde 35 no Turbo sem poderes.
-- A chance de Ovinhos nos baús comuns era zero. Agora cada baú coletado no Clássico ou Turbo mantém o efeito e dá 40% de chance de 1 a 8 Ovinhos locais. Dois baús coletados sem Ovinhos garantem o prêmio no terceiro. O contador persiste entre partidas. O Treino não conta. O Cofre mostra o progresso separado.
+- Capinauta e Croissangato exigem 12 e 60 Cristais Orbitais acumulados (antes chamados de Ovinhos de coleção). O Ganso Radical exige recorde 35 no Turbo sem poderes.
+- A chance de prêmio de coleção nos baús comuns era zero. Desde a V4.4.1, cada baú coletado no Clássico ou Turbo mantém o efeito e dá 40% de chance de 1 a 8 Cristais Orbitais. Dois baús coletados sem Cristais garantem o prêmio no terceiro. O contador persiste entre partidas. O Treino não conta. O Cofre mostra o progresso separado.
 - Para crédito no Discord, abra /ovo orbitalcofre. No novo voo v3, cada portal dá um baú automático com 1 a 8 Ovinhos, respeitando o limite de 48 no total diário. Conclua os seis portais, gere o código e envie ao bot. O bot recalcula a partida. Créditos locais nunca se convertem em crédito externo. Links antigos continuam com suas regras. O Desafio do Ninho original permanece separado.
 - Durante o primeiro minuto a velocidade evolui por portais. De 60 a 240 segundos de voo ativo há aceleração adicional gradual. Tetos base de 9,7 u/s no Clássico e 11,3 no Turbo. Poderes podem alterar a velocidade temporariamente. Treino e voos validados não têm essa aceleração extra.
 - Celular em retrato até 560 px usa cenário 4:3 com botões laterais. Arraste para os lados e use ↑ Voar para subir. Toque curto opcional no cenário. Arrastar, segurar ou cancelar não ativa o pulo. A opção fica em Configurações.
@@ -67,7 +83,7 @@ Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 
 
 ## Novidades da V4.0.1
 
-As três imagens novas são skins, disponíveis também para visitantes. Galinha Banana HD exige 3 portais, Galopera exige 8 estrelas e Cavalelha exige 5 mapas visitados. (Na V4.1 a Galinha Banana clássica e a HD foram unificadas.) Os desbloqueios são cumulativos e não alteram a hitbox. O painel de conquistas tem filtros e progresso individual. A loja mostra o estoque e quanto falta para comprar. As oito faixas da V4 foram mantidas, assim como os colecionáveis detalhados.
+As três imagens novas são skins, disponíveis também para visitantes. Galinha Banana HD exige 3 portais, Galopêra exige 8 estrelas e Cavalelha exige 5 mapas visitados. (Na V4.1 a Galinha Banana clássica e a HD foram unificadas.) Os desbloqueios são cumulativos e não alteram a hitbox. O painel de conquistas tem filtros e progresso individual. A loja mostra o estoque e quanto falta para comprar. As oito faixas da V4 foram mantidas, assim como os colecionáveis detalhados.
 
 A aba Pets consulta somente o inventário real do Projeto Ovinhos no Galopeirando, após login com Discord. O visitante vê um painel bloqueado. Adote os pets pelo Discord. Equipar e desequipar pelo jogo usa as mesmas regras do bot, atualiza a conta no Discord e sincroniza o companheiro de voo com o pet equipado. O pet é visual, sem colisões; seu bônus de Ovinhos só é aplicado pelo bot ao voo diário validado. As fotos vêm da pasta de arte do bot quando disponíveis. Caso falte uma foto, o jogo mostra um ícone da espécie. A escolha de companheiros locais da V4.0 foi removida dos saves sem afetar estrelas, tokens, inventário de poderes, skins ou recordes.
 
@@ -82,16 +98,16 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.4.2 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git. Apague também `assets/pets.png` e `assets/personagens-6.png` do repositório (substituídos por `personagens-6.webp`).
+2. Extraia o patch V4.4.4 sobre a pasta do repositório V4.4.3, substituindo os arquivos correspondentes. Preserve os assets, o .git e os arquivos do bot.
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
-git add -A -- index.html style.css game.js assets README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
+git add -- index.html style.css game.js assets/icons README.md TESTES.md AUDITORIA.md
 git --no-pager diff --cached --stat
-git commit -m "Orbital Animals V4.4.2 - Hard Test & Vault Fix"
+git commit -m "Orbital Animals V4.4.4 - Hangar & Banana Spin"
 git push
 ```
-O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. O formato do save não mudou. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.
+O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. A V4.4.4 mantém o envelope, mas introduz o checkpoint economyStars; leia a compatibilidade antes de qualquer downgrade. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.
 
 ## Música local e tela cheia
 - Clique em Ouvir trilha ou interaja com o menu. Em Configurações selecione uma playlist, uma faixa fixa ou desativada; use Próxima faixa para avançar. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
@@ -115,11 +131,11 @@ Na edição conectada, o botão Desafio do Ninho inicia o voo e envia o replay p
 - Graus de animação 0–3, qualidade, resolução automática/predefinida/personalizada (480–1920 px), largura da área de jogo, limite e contador FPS, WASD e controles visíveis, áudio, partículas e guia de altura. A opção de resolução não altera a resolução física do monitor ou tamanho da janela do navegador.
 
 ## Progresso e loja
-Tokens: +1 por portal, +4 por estrela, +5 por nível alcançado. XP total = portais totais + 2 × estrelas; custo crescente por nível conforme descrito no início deste documento. Os tokens são exclusivamente moeda do jogo, sem pagamento real.
-- Lento: 26 tokens, -32% por 5 segundos.
-- Rage: 30 tokens, 3 segundos, vermelho, imunidade a colisões, aceleração para destruir e passar até cinco portais.
-- Velocidade: 18 tokens, 4 segundos, +35% de velocidade.
-- Hitbox: 45 tokens, 5 segundos, raio de colisão reduzido de 0,285 para 0,145 unidades.
+Tokens no jogo público V4.4.4: +1 por portal, +2 por estrela confirmada, +5 por nível alcançado. Na edição antiga/conectada, a estrela vale +4. XP total = portais totais + 2 × estrelas; custo crescente por nível conforme descrito no início deste documento. Os tokens são exclusivamente moeda do jogo, sem pagamento real.
+- Lento: 34 tokens, -32% por 5 segundos.
+- Rage: 58 tokens, 3 segundos, vermelho, imunidade a colisões, aceleração para destruir e passar até cinco portais.
+- Velocidade: 24 tokens, 4 segundos, +35% de velocidade.
+- Hitbox: 48 tokens, 5 segundos, raio de colisão reduzido de 0,285 para 0,145 unidades.
 O saldo anterior conserva o valor já ganho. A pontuação econômica nova vale só para portais e estrelas novos. Compra aumenta o estoque; ativação consome uma unidade. Um poder de cada vez. Pausar congela o tempo do poder. Treino não dá progresso e não consome poderes.
 Recordes com poderes são separados dos recordes clássicos/turbo sem poderes. O modo assistido ainda rende XP, estrelas e tokens. Skins são desbloqueadas por recordes, nível, estrelas e conquistas; não alteram a hitbox.
 

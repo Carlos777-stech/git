@@ -126,14 +126,14 @@ body{background:radial-gradient(ellipse at 8% 2%,#44305b 0%,#221b3a 34%,#100d20 
 #orbital-aviary #oa-mascot{height:350px}
 #orbital-aviary .oa-mascot-track.dragging{cursor:grabbing;transition:none!important}
 #orbital-aviary .oa-mascot-note,#orbital-aviary .oa-floating-star{pointer-events:none}
-#orbital-aviary .oa-mascot-track.dizzy img{animation:oaBonk .38s ease}
+#orbital-aviary .oa-mascot-track.dizzy #oa-mascot{animation:oaBonk .38s ease}
 #orbital-aviary .oa-dizzy{position:absolute;top:2%;left:14%;width:72%;height:29%;pointer-events:none;z-index:4;animation:oaSpin 1s linear infinite}
 #orbital-aviary .oa-dizzy span{position:absolute;font-size:clamp(16px,3vw,28px);filter:drop-shadow(0 2px 4px #0009);animation:oaCounter 1s linear infinite}
 #orbital-aviary .oa-dizzy span:nth-child(1){top:0;left:45%}
 #orbital-aviary .oa-dizzy span:nth-child(2){bottom:9%;left:8%}
 #orbital-aviary .oa-dizzy span:nth-child(3){bottom:9%;right:8%}
 @keyframes oaSpin{to{transform:rotate(360deg)}}@keyframes oaCounter{to{transform:rotate(-360deg)}}@keyframes oaBonk{0%,100%{transform:scale(1)}25%{transform:scale(1.07,.88) rotate(-7deg)}65%{transform:scale(.93,1.07) rotate(5deg)}}
-#orbital-aviary[data-animation="0"] .oa-dizzy,#orbital-aviary[data-animation="0"] .oa-dizzy span,#orbital-aviary[data-animation="0"] .oa-mascot-track.dizzy img{animation:none}
+#orbital-aviary[data-animation="0"] .oa-dizzy,#orbital-aviary[data-animation="0"] .oa-dizzy span,#orbital-aviary[data-animation="0"] .oa-mascot-track.dizzy #oa-mascot{animation:none}
 #orbital-aviary[data-animation="1"] .oa-dizzy,#orbital-aviary[data-animation="1"] .oa-dizzy span{animation-duration:2s}
 #orbital-aviary[data-animation="3"] .oa-dizzy,#orbital-aviary[data-animation="3"] .oa-dizzy span{animation-duration:.65s}
 #orbital-aviary .oa-shop-info{color:#d7c9e8;font-size:13px;margin:4px 0 14px}
@@ -208,13 +208,13 @@ body{background:radial-gradient(ellipse at 8% 2%,#44305b 0%,#221b3a 34%,#100d20 
 #orbital-aviary .oa-pat-hearts span:nth-child(1){left:12%;top:30%;--pat-x:-15px}
 #orbital-aviary .oa-pat-hearts span:nth-child(2){left:43%;top:1%;--pat-x:0px;animation-delay:.08s}
 #orbital-aviary .oa-pat-hearts span:nth-child(3){right:10%;top:25%;--pat-x:15px;animation-delay:.15s}
-#orbital-aviary .oa-mascot-track.patted img{animation:oaPatBounce .55s ease both}
+#orbital-aviary .oa-mascot-track.patted #oa-mascot{animation:oaPatBounce .55s ease both}
 @keyframes oaPatFloat{0%{transform:translate(0,10px) scale(.75);opacity:0}20%{opacity:1;transform:translate(0,0) scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translate(var(--pat-x),-38px) scale(.96)}}
 @keyframes oaPatBounce{0%,100%{transform:scale(1)}25%{transform:translateY(4px) scale(1.065,.94)}65%{transform:translateY(-8px) scale(.97,1.035)}}
-#orbital-aviary[data-animation="0"] .oa-pat-hearts span,#orbital-aviary[data-animation="0"] .oa-mascot-track.patted img{animation:none}
-#orbital-aviary[data-animation="1"] .oa-mascot-track.patted img{animation: none}
-#orbital-aviary[data-animation="3"] .oa-mascot-track.patted img{animation-duration:.65s}
-@media(prefers-reduced-motion:reduce){#orbital-aviary .oa-pat-hearts span,#orbital-aviary .oa-mascot-track.patted img{animation:none!important}}
+#orbital-aviary[data-animation="0"] .oa-pat-hearts span,#orbital-aviary[data-animation="0"] .oa-mascot-track.patted #oa-mascot{animation:none}
+#orbital-aviary[data-animation="1"] .oa-mascot-track.patted #oa-mascot{animation: none}
+#orbital-aviary[data-animation="3"] .oa-mascot-track.patted #oa-mascot{animation-duration:.65s}
+@media(prefers-reduced-motion:reduce){#orbital-aviary .oa-pat-hearts span,#orbital-aviary .oa-mascot-track.patted #oa-mascot{animation:none!important}}
 
 /* V3.2 — painel de voo */
 #orbital-aviary #oa-radio{display:block;margin:0 auto 14px;color:#9bfae8;background:#211b36;border:1px solid #66588a;border-radius:30px;font-size:13px;padding:8px 17px}
@@ -565,8 +565,8 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
 #orbital-aviary .oa-music-credits{padding-left:20px;line-height:1.6;font-size:12px}
 @media(max-width:560px){#orbital-aviary .oa-music-choice{align-items:stretch;flex-direction:column;gap:8px}#orbital-aviary .oa-music-actions{max-width:100%}#orbital-aviary #oa-next-menu,#orbital-aviary #oa-next-track{min-width:44px;min-height:44px}}
 /* Hidden Secrets */
-#orbital-aviary .egg-shelf{display:grid;gap:7px;padding:16px;border-radius:14px;border:1px solid #967756;background:linear-gradient(115deg,#ffbb481a,#ffa33c06);margin-top:12px}
-#orbital-aviary .egg-shelf progress{width:100%;accent-color:#f8ca71;height:10px}
+#orbital-aviary .egg-shelf{display:grid;gap:7px;padding:16px;border-radius:14px;border:1px solid #76a6bc;background:linear-gradient(115deg,#63c7ff20,#9d8cf80b);margin-top:12px}
+#orbital-aviary .egg-shelf progress{width:100%;accent-color:#8edcff;height:10px}
 #orbital-aviary .egg-shelf small{color:var(--soft)}
 #orbital-aviary .mystery i{font-style:normal;font-size:24px}
 #orbital-aviary .local-radio{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13px}
@@ -609,3 +609,13 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
 #orbital-aviary #oa-vault-meter{display:block;width:100%;margin:6px 0 3px;height:6px;accent-color:var(--lime)}
 #orbital-aviary #oa-vault-meter[hidden]{display:none}
 #orbital-aviary #oa-vault-cap{display:block;font-size:11px;color:inherit;line-height:1.4;margin-top:3px}
+
+/* V4.4.4 · Hangar & Cachecol */
+#orbital-aviary .oa-ui-icon{display:inline-block;width:1.45em;height:1.45em;object-fit:contain;vertical-align:middle;flex:none;pointer-events:none}
+#orbital-aviary .oa-icon-egg{width:1.55em;height:1.55em}
+#orbital-aviary .oa-ach i .oa-ui-icon{width:34px;height:34px;display:block}
+#orbital-aviary .oa-menu h2 .oa-icon-gravestone{width:.83em;height:.83em;margin-right:.13em;vertical-align:-.05em;image-rendering:auto}
+#orbital-aviary #oa-anger{position:absolute;left:67%;top:12%;width:clamp(28px,8vw,60px);height:auto;aspect-ratio:1;object-fit:contain;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
+#orbital-aviary #oa-shop-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:950px){#orbital-aviary #oa-shop-items{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:490px){#orbital-aviary #oa-shop-items{grid-template-columns:minmax(0,1fr)}}

@@ -1,3 +1,10 @@
+# V4.4.4 · Hangar & Banana Spin
+
+- Atualização do jogo público: recompensa por estrela reduzida de 4 para 2 Tokens, compras de acordo com a nova tabela; XP, Cristais, Ovinhos e saldo anterior preservados. Checkpoint economyStars valida a transição. A nova validação de estoque considera a faixa de valores das duas épocas, sem repreçar itens existentes. Como antes, checksum local não constitui autenticação.
+- A chave de backup pré-migração previne perda do save anterior em downgrade; não inclui ganhos posteriores. A edição privada autenticada continua no modelo econômico anterior. Nenhum ajuste de bot ou de resgate.
+- Ícones locais, sem dependências de rede. Nenhuma alteração nas regras de portal, hitbox, baús, física, tempo de recuperação, limite do cofre ou protocolo de replay. Rotação de escorregão apenas no sprite. Reação de raiva usa movimento do ponteiro, cancelada ao sair da tela ou ao iniciar outra reação.
+- As imagens fornecidas não vieram acompanhadas de licença; confirme autorização de distribuição antes do push.
+
 # V4.4.2 · Hard Test
 
 - Limite do cofre de 192, verificado no bot; saldo anterior de até 2400 permitido exclusivamente para evitar perda. Nenhum novo ganho acima do teto e nenhum voo novo enquanto cheio. Ganhos de coleção continuam exclusivamente locais.
