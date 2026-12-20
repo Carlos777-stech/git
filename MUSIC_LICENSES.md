@@ -1,4 +1,4 @@
-# Orbital · Animals — música e efeitos (V4.3.1)
+# Orbital · Animals — música e efeitos (V4.4.1)
 
 A Rádio Orbital usa dez gravações independentes obtidas nas páginas individuais do Free Music Archive em 19/12/2026. Todas as páginas consultadas identificavam a gravação como **CC0 1.0 Universal (dedicação ao domínio público)**. Consulte a [licença CC0](https://creativecommons.org/publicdomain/zero/1.0/). Créditos são mantidos voluntariamente no jogo, neste arquivo e nos metadados dos MP3. Não há endosso dos artistas. A indicação de CC0 não assegura que direitos de terceiros inexistam nem garante ausência de reivindicações automáticas.
 
@@ -20,3 +20,5 @@ A Rádio Orbital usa dez gravações independentes obtidas nas páginas individu
 Gravações completas, convertidas para MP3 estéreo 44,1 kHz a 112 kb/s; normalização de volume em duas passagens com alvo de −19 LUFS e −1,5 dBTP, sem cortes ou alteração intencional de andamento/melodia. O player controla volume, fades, pausa e repetição. O título, artista, CC0 e URL da fonte estão nos metadados. As páginas de origem informavam que as faixas não foram geradas por IA. As classificações de playlist são sugestões editoriais.
 
 Os efeitos sonoros do jogo continuam sintetizados por Web Audio. Nenhuma gravação de Zak Azoury ou Stress Relief foi incluída. As oito músicas sintetizadas antigas foram substituídas; o antigo pacote opcional não é usado. Não publique faixas adicionais sem verificar direitos de composição e gravação.
+
+Minha playlist usa apenas arquivos selecionados pelo jogador no aparelho. Esses arquivos não estão incluídos no pacote e não recebem automaticamente a licença das faixas da rádio.

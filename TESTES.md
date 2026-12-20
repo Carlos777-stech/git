@@ -1,3 +1,18 @@
+# V4.4.1 · Cofre
+
+Limite diário aumentado de 24 para 48, um voo por dia. Seis baús de 1 a 8. Saldo máximo guardado de 2400, retirada de até 2448 com os ganhos do voo. Teste de máximo, uso único e bloqueio de um segundo crédito diário.
+
+# Validação V4.4.0
+
+- 28 grupos gerais, 8 da rádio e 6 específicos da V4.4 em Node. Migração da V4.3.1 e testes com versões antigas. Os 60 vetores do Ninho original coincidiram.
+- Em 300 coletas simuladas, 153 deram Ovinhos, incluindo a garantia do terceiro. É uma amostra com semente fixa.
+- Piloto automático por 300 s simulados no Clássico (175 portais) e 300 s no Turbo (196 portais), passando pelos 12 mapas. Não mede FPS no hardware do jogador.
+- Chromium 158 automatizado em 390×844, 320×568, 740×360 e 1280×720. Testados toque, pausa, Rage, configuração de voo, persistência de segredo e reprodução de dois arquivos locais no navegador, sem avaliação auditiva humana.
+- 10 grupos com a economia do bot em ambiente simulado, incluindo 73 comparações JS/Python nas três versões do Cofre. O teste de falha de disco provoca erro de propósito e verifica que o saldo não muda.
+- Não houve push nem deploy, testes em celular físico, navegador interno de rede social, login Discord, Discloud ou banco de produção. O servidor privado de sincronização não faz parte desta edição. Progresso local pode ser editado por quem controla o navegador. O replay limita créditos falsos, mas não elimina automação.
+
+---
+
 # Validação V4.3.1
 
 - 27 grupos de regressão de jogo aprovados, incluindo 60 vetores do Ninho; 8 grupos de rádio adicionais aprovados (DOM e Audio simulados).

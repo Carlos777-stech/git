@@ -1,5 +1,17 @@
-# Orbital · Animals — V4.3.1
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 26 skins, 12 mapas, 32 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+# Orbital · Animals — V4.4.1
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 41 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## Novidades da V4.4.1 · Hidden Secrets
+
+- 30 skins e 41 conquistas. Quatro novas artes originais geradas com assistência de IA. As skins usam a hitbox comum e têm sons próprios. A conquista de coleção obtida na versão anterior permanece.
+- Nove conquistas ficam ocultas. Use o filtro Secretas. Duas liberam o rastro Aurora e seis liberam o Estelar e o Rei do Brejo. Escolha o rastro nas configurações com partículas e animação ativas. Há uma nova reverência do mascote, uma combinação de gestos e aparições nos mapas de gelo e espaço em qualidade média/alta com partículas.
+- Capinauta e Croissangato exigem 12 e 60 Ovinhos de coleção acumulados. O Ganso Radical exige recorde 35 no Turbo sem poderes.
+- A chance de Ovinhos nos baús comuns era zero. Agora cada baú coletado no Clássico ou Turbo mantém o efeito e dá 40% de chance de 1 a 8 Ovinhos locais. Dois baús coletados sem Ovinhos garantem o prêmio no terceiro. O contador persiste entre partidas. O Treino não conta. O Cofre mostra o progresso separado.
+- Para crédito no Discord, abra /ovo orbitalcofre. No novo voo v3, cada portal dá um baú automático com 1 a 8 Ovinhos, respeitando o limite de 48 no total diário. Conclua os seis portais, gere o código e envie ao bot. O bot recalcula a partida. Créditos locais nunca se convertem em crédito externo. Links antigos continuam com suas regras. O Desafio do Ninho original permanece separado.
+- Durante o primeiro minuto a velocidade evolui por portais. De 60 a 240 segundos de voo ativo há aceleração adicional gradual. Tetos base de 9,7 u/s no Clássico e 11,3 no Turbo. Poderes podem alterar a velocidade temporariamente. Treino e voos validados não têm essa aceleração extra.
+- Celular em retrato até 560 px usa cenário 4:3 com botões laterais. Arraste para os lados e use ↑ Voar para subir. Toque curto opcional no cenário. Arrastar, segurar ou cancelar não ativa o pulo. A opção fica em Configurações.
+- Minha playlist aceita até 30 arquivos de áudio locais de até 60 MB cada. Formatos conforme o navegador. Não há envio, armazenamento das faixas, acesso a serviços de streaming, playlists públicas ou classificação de letras. A lista dura até recarregar ou sair da página. A rádio original continua disponível.
+
 
 ## Novidades da V4.3.1 (Cozy Radio)
 
@@ -62,20 +74,20 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.3.1 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git. Apague também `assets/pets.png` e `assets/personagens-6.png` do repositório (substituídos por `personagens-6.webp`).
+2. Extraia o ZIP e copie o **conteúdo** da pasta orbital-animals-v4.4.1 para dentro da pasta do seu repositório (junto ao .git existente), substituindo os arquivos antigos. Não apague a pasta .git. Apague também `assets/pets.png` e `assets/personagens-6.png` do repositório (substituídos por `personagens-6.webp`).
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
 git add -A -- index.html style.css game.js assets README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
 git --no-pager diff --cached --stat
-git commit -m "Orbital Animals V4.3.1 - Cozy Radio"
+git commit -m "Orbital Animals V4.4.1 - Hidden Secrets"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. O formato do save não mudou. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.
 
 ## Música local e tela cheia
 - Clique em Ouvir trilha ou interaja com o menu. Em Configurações selecione uma playlist, uma faixa fixa ou desativada; use Próxima faixa para avançar. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
-- F ou ⛶ abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário mantém 16:9, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
+- F ou ⛶ abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário usa 4:3 em celular estreito na vertical e 16:9 nas demais telas, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
 - As dez músicas já vêm prontas em assets/music/oa0.mp3 a oa9.mp3. Não há dependência de streaming externo. O pacote total de áudio ocupa cerca de 21,7 MB, mas só a faixa escolhida é solicitada. Os arquivos opcionais antigos não são utilizados.
 - A política CSP continua permitindo somente mídia da própria origem. Links de créditos externos abrem por escolha do jogador.
 
@@ -92,7 +104,7 @@ Na edição conectada, o botão Desafio do Ninho inicia o voo e envia o replay p
 - P ou Escape: pausa / retoma. R: reiniciar após derrota.
 - 1, 2, 3, 4: Rage, Velocidade, Hitbox e Lento; também há botões na tela com estoque. Recarga global de 3 s após o fim do efeito.
 - Menu: arraste o mascote; ao alcançar as bordas, ele reage. Ao bater nas bordas, passarinhos giram. Coloque o cursor sobre ele e pressione P para fazer carinho (PatPat!): aparecem corações e uma reação de carinho. O mascote volta à posição inicial após soltar. A esfera revela os comandos e botões do mascote. C ativa o cochilo; toque nele para acordar.
-- Graus de animação 0–3, qualidade, resolução automática/predefinida/personalizada (16:9, 480–1920 px), largura da área de jogo, limite e contador FPS, WASD e controles visíveis, áudio, partículas e guia de altura. A opção de resolução não altera a resolução física do monitor ou tamanho da janela do navegador.
+- Graus de animação 0–3, qualidade, resolução automática/predefinida/personalizada (480–1920 px), largura da área de jogo, limite e contador FPS, WASD e controles visíveis, áudio, partículas e guia de altura. A opção de resolução não altera a resolução física do monitor ou tamanho da janela do navegador.
 
 ## Progresso e loja
 Tokens: +1 por portal, +4 por estrela, +5 por nível alcançado. XP total = portais totais + 2 × estrelas; custo crescente por nível conforme descrito no início deste documento. Os tokens são exclusivamente moeda do jogo, sem pagamento real.

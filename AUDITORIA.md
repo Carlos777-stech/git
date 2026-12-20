@@ -1,3 +1,13 @@
+# V4.4.1 · Cofre
+
+Limite diário aumentado de 24 para 48, um voo por dia. Seis baús de 1 a 8. Saldo máximo guardado de 2400, retirada de até 2448 com os ganhos do voo. Teste de máximo, uso único e bloqueio de um segundo crédito diário.
+
+# Revisão V4.4.0
+O navegador aceita mídia local e blob: para reproduzir a seleção temporária. Nenhum arquivo de áudio pessoal ou nome vai para o servidor. A interface usa textContent. A CSP mantém scripts e conexões restritos à origem. Não há compartilhamento de playlists ou avaliação do conteúdo das letras.
+O save ganhou eggs, dry e secrets. São dados cosméticos com validação de tipo, intervalo e lista de IDs. Versões antigas iniciam com campos vazios. O saldo do Discord permanece independente, recalculado no bot pelo replay. O módulo aceita oc1, oc2 e oc3, com o mesmo ticket de uso único, limites e carteira. O controle de saldo não impede pilotos automatizados. Nenhuma alteração na instalação privada foi feita.
+
+---
+
 # Revisão V4.3.1 — Rádio Orbital
 
 - Nenhuma mudança de permissões na CSP, no formato de save de progresso, na API, no bot, no algoritmo de replay ou na carteira do Cofre. O player faz somente solicitações de MP3 da origem local; links de atribuição externos são opcionais.
