@@ -1,3 +1,38 @@
+# V4.5.0 · Revisão integrada
+
+## Desempenho do Expresso Urbano
+
+Chromium sem interface e sem aceleração de GPU, canvas de 1280 × 720. Cada combinação de versão e perfil teve três rodadas de 160 amostras válidas, alternando a ordem e descartando 12 quadros iniciais de cada rodada. Medimos o desenho do cenário com portais e personagem, avanço visual da pista e leitura de um pixel. A cena foi montada em memória com a mesma semente para todos os perfis. Os números são milissegundos, menores são melhores.
+
+| Perfil | Mediana V4.4.4 | Mediana V4.5.0 | Percentil 95 V4.5.0 |
+| --- | ---: | ---: | ---: |
+| Batata | — | 0,4 | 0,7 |
+| Baixo (antigo Econômico) | 3,9 | 0,6 | 1,0 |
+| Médio | 4,1 | 0,7 | 1,0 |
+| Alto | 4,4 | 1,2 | 1,6 |
+| Alto Plus | — | 1,4 | 1,8 |
+
+O tempo exclui a apresentação na tela, a simulação e a espera do monitor. Esses valores variam com navegador e hardware. Não é possível converter a tabela em uma previsão de FPS para outro aparelho.
+
+## Cobertura
+
+- Chromium com Playwright. Os 12 mapas renderizaram nos cinco perfis, totalizando 60 combinações com 20 amostras após aquecimento em cada uma. Sem erros de página ou respostas HTTP de falha no teste integrado.
+- Voos automáticos por teclado de 65 segundos por modo durante a integração. Clássico em Batata passou por 30 portais e Turbo em Alto Plus por 36. Ambos começaram no Expresso Urbano. As duas partidas terminaram o teste com três vidas. A revisão final de interface, reflexos e renderização foi repetida após os retoques.
+- Desktop 1280 × 720 e toque simulado 390 × 844. Seis abas sem transbordamento horizontal. Troca de perfil durante a pausa preservou tempo, vidas, posição, velocidade vertical, pontos, modo, limite de quadros e largura personalizada de 1536 px. Testados os limites de 30, 60 e 120 FPS como configurações.
+- Verificados os extremos de 0 e 100% dos reflexos e as preferências independentes de Alto e Alto Plus após recarregar. Movimento reduzido, retorno à partida, menu, estrelas, 30 cartões de skins e quatro poderes também passaram.
+- 28 grupos de testes de lógica em Node com DOM simulado. Incluem colisões, recuperação, baús, poderes, progresso e replays. Testes adicionais confirmaram migração de save simulado antigo, preços, estoque, ganhos e deslizamento na banana.
+- Sem validação de GPU física, celular real, login Discord, resgate em produção ou publicação no GitHub Pages.
+
+## Conferência local
+
+1. Sirva a pasta com `python3 -m http.server 8000 --bind 127.0.0.1` e abra http://127.0.0.1:8000.
+2. Escolha Expresso Urbano em Mapas. Selecione uma resolução fixa e ligue Mostrar FPS. Compare Batata, Médio e Alto Plus com o mesmo limite de quadros.
+3. Abra as configurações durante o voo. Teste os reflexos em 0% e 100% no Alto, depois troque para Alto Plus. Recarregue fora da partida e confira os dois valores.
+4. Com animações reduzidas no sistema, confirme que os controles incompatíveis ficam desativados. Volte à configuração anterior e confira as preferências.
+5. Abra a coleção, a loja e o menu. Verifique as duas estrelas do mascote e a saída do menu durante uma reação.
+
+---
+
 # V4.4.4 · Hangar & Banana Spin
 
 - 28 grupos de regressão Node/VM aprovados (expectativas de preço e estrela ajustadas); 60/60 vetores antigos do Ninho idênticos; 24 e 25 voos de cofre v2/v3; testes de teto, FPS, segredos, baús e migração passaram.

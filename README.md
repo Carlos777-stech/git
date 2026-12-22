@@ -1,5 +1,23 @@
-# Orbital · Animals — V4.4.4
+# Orbital · Animals — V4.5.0
 Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 41 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## V4.5.0 · Luzes em órbita
+
+Escolha o perfil em **Configurações → Gráficos**. Em **Efeitos**, ajuste luzes, reflexos, partículas, rastro, animação do personagem, movimento de fundo e transições. As outras abas são Jogo, Controles, Áudio e Sobre. As preferências são salvas neste navegador.
+
+| Perfil | O que aparece no jogo |
+| --- | --- |
+| Batata | Cenários simples e textura do personagem dimensionada para o voo. Sem luzes extras, partículas, reflexos ou transições. |
+| Baixo | Iluminação suave, algumas animações e rastros curtos. |
+| Médio | Cenários mais detalhados e metade das partículas do Alto por evento na animação padrão. |
+| Alto | Mais profundidade, luz nos portais e reflexos inicialmente em 35%. |
+| Alto Plus | Detalhes mais distantes, brilhos extras e reflexos inicialmente em 65%. |
+
+Alto e Alto Plus guardam intensidades independentes, de 0 a 100%. Use zero para desligar os reflexos. Alguns controles ficam indisponíveis nos perfis mais leves. As escolhas voltam quando o perfil permite. A preferência de movimento reduzido do sistema desliga partículas, transições e animações decorativas.
+
+O modo Automático seleciona Baixo em telas de até 560 px ou com até quatro processadores lógicos informados pelo navegador. Nos demais casos, seleciona Médio. A resolução automática é 1280 × 720 ou 960 × 720 em retrato estreito, independentemente do perfil. A largura manual continua de 480 a 1920 px. O limite automático é 60 FPS e pode ser alterado separadamente. Em telas lentas, experimente Batata e use o contador de FPS para comparar.
+
+As duas estrelas perto do Senhor Cachecol escondem surpresas. Experimente clicar, tocar ou chegar até elas com Tab e usar Enter. Elas não afetam conquistas, moedas ou o save.
 
 ## Novidades da V4.4.4 · Hangar & Banana Spin
 
@@ -98,19 +116,19 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o patch V4.4.4 sobre a pasta do repositório V4.4.3, substituindo os arquivos correspondentes. Preserve os assets, o .git e os arquivos do bot.
+2. Extraia o patch V4.5.0 sobre a pasta do repositório V4.4.4, substituindo os arquivos correspondentes. Preserve os assets, o .git e os arquivos do bot.
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
-git add -- index.html style.css game.js assets/icons README.md TESTES.md AUDITORIA.md
+git add -- index.html style.css game.js settings-tabs.js segredos.js segredos.css README.md TESTES.md AUDITORIA.md
 git --no-pager diff --cached --stat
-git commit -m "Orbital Animals V4.4.4 - Hangar & Banana Spin"
+git commit -m "Orbital Animals V4.5.0 - Luzes em orbita"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. A V4.4.4 mantém o envelope, mas introduz o checkpoint economyStars; leia a compatibilidade antes de qualquer downgrade. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.
 
 ## Música local e tela cheia
-- Clique em Ouvir trilha ou interaja com o menu. Em Configurações selecione uma playlist, uma faixa fixa ou desativada; use Próxima faixa para avançar. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
+- Clique em Ativar música. Em Configurações → Áudio, selecione uma playlist, uma faixa fixa ou desativada; use Próxima faixa para avançar. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
 - F ou ⛶ abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário usa 4:3 em celular estreito na vertical e 16:9 nas demais telas, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
 - As dez músicas já vêm prontas em assets/music/oa0.mp3 a oa9.mp3. Não há dependência de streaming externo. O pacote total de áudio ocupa cerca de 21,7 MB, mas só a faixa escolhida é solicitada. Os arquivos opcionais antigos não são utilizados.
 - A política CSP continua permitindo somente mídia da própria origem. Links de créditos externos abrem por escolha do jogador.
@@ -146,7 +164,7 @@ Estrelas só rendem XP e tokens quando o portal foi completado; visitas a mapas 
 As imagens novas foram recriadas a partir das referências enviadas, recortadas em fundo transparente e salvas em WebP ou PNG. As imagens mais antigas e a fonte local permanecem.
 
 ## Compatibilidade
-Versão leve para navegador moderno; recomendado Econômico/30 FPS/640×360 em computadores de baixo desempenho. A simulação usa passo de física fixo, independente do FPS. Nenhum download externo é necessário.
+Use um navegador moderno. Comece com Baixo ou Batata em computadores mais antigos. A simulação usa passo de física fixo, independente do FPS. Nenhum download externo é necessário.
 
 ## Antes de publicar
 Revise AUDITORIA.md. O GitHub Pages gratuito usa repositório público; isso torna o código e os arquivos acessíveis. Confira também arquivos e histórico do seu repositório (não foram enviados para esta revisão), o e-mail de commit e a licença das imagens de memes. Ative HTTPS no GitHub Pages. O jogo não coleta dados pessoais nem faz chamadas de API; o próprio GitHub Pages registra IP por segurança. O botão Discord é um link externo deliberado.

@@ -1,3 +1,13 @@
+# V4.5.0 · Luzes em órbita
+
+- Base local V4.4.4. A atualização inclui index.html, game.js, style.css, settings-tabs.js, segredos.js, segredos.css e os três documentos README, TESTES e AUDITORIA. A pasta assets e os créditos musicais permanecem iguais.
+- O painel usa botões com foco de teclado, abas com setas e cancelamento da captura de teclas ao trocar de categoria. O jogo continua responsável por validar e salvar as preferências.
+- A renderização guarda uma camada de fundo por vez. A chave inclui mapa, proporções, resolução, perfil, iluminação e intensidade dos reflexos. Durante a troca de paleta, a cena é redesenhada. Reflexos são simulados no Canvas 2D. A textura de voo nos perfis leves conserva a proporção da skin.
+- Menos desenhos fora da tela, menos alocações de partículas, portais percorridos em ordem de profundidade e coleção montada ao abrir. As duas interações do menu são locais e cosméticas.
+- Mantidos o formato do progresso, os nomes das chaves locais e as regras de economia. A atualização não exige migração no bot e não adiciona chamadas externas. Consulte TESTES.md para as medições e limites da revisão.
+
+---
+
 # V4.4.4 · Hangar & Banana Spin
 
 - Atualização do jogo público: recompensa por estrela reduzida de 4 para 2 Tokens, compras de acordo com a nova tabela; XP, Cristais, Ovinhos e saldo anterior preservados. Checkpoint economyStars valida a transição. A nova validação de estoque considera a faixa de valores das duas épocas, sem repreçar itens existentes. Como antes, checksum local não constitui autenticação.

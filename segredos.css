@@ -1,0 +1,61 @@
+/* As estrelas mantêm a aparência do menu original, com área para o toque. */
+#orbital-aviary #oa-mascot-area button.oa-floating-star {
+  display:grid; place-items:center; width:44px; height:44px; min-height:44px;
+  padding:0; border:0; pointer-events:auto; background:transparent;
+  color:#f2edac; line-height:1; transition:none; touch-action:manipulation;
+}
+#orbital-aviary #oa-mascot-area button.oa-fs-one {font-size:30px}
+#orbital-aviary #oa-mascot-area button.oa-fs-two {font-size:40px}
+#orbital-aviary #oa-mascot-area button.oa-floating-star:is(:hover,:focus-visible,[aria-pressed=true]) {
+  color:#fffbe6; text-shadow:0 0 10px #ffdc80,0 0 22px #ffb962;
+}
+@media(max-width:560px){
+  #orbital-aviary #oa-mascot-area button.oa-fs-one {font-size:24px;left:1%}
+  #orbital-aviary #oa-mascot-area button.oa-fs-two {font-size:30px;right:1%}
+}
+#orbital-aviary .oa-shades {
+  position:absolute; inset:0; display:grid; place-items:center; container-type:size; pointer-events:none;
+}
+#orbital-aviary .oa-shades-frame {position:relative; width:min(100cqw,100cqh); aspect-ratio:1}
+#orbital-aviary .oa-lenses {
+  position:absolute; top:12%; left:35%; width:40%; height:12%; transform:rotate(-3deg);
+  background:linear-gradient(transparent 12%,#100e23 13% 29%,transparent 30%);
+}
+#orbital-aviary .oa-lenses::before,#orbital-aviary .oa-lenses::after {
+  content:""; position:absolute; inset:0 auto 0 0; width:49%; box-sizing:border-box;
+  border:clamp(2px,1cqh,4px) solid #18132c; border-top-color:#362544;
+  border-radius:15% 15% 42% 42% / 15% 15% 65% 65%;
+  background:linear-gradient(129deg,transparent 27%,#fff6 28% 34%,transparent 35% 40%,#fff5 41% 44%,transparent 45%),
+             linear-gradient(#121229,#462761 59%,#b7669b);
+  box-shadow:0 2px 1px #44312266;
+}
+#orbital-aviary .oa-lenses::after {left:auto; right:0; width:41%;height:95%}
+#orbital-aviary .sleeping .oa-shades {transform:translateY(20%)}
+#orbital-aviary .sleeping .oa-shades-frame {transform:rotate(-78deg) scale(.68)}
+#orbital-aviary .oa-mascot-track:is(.spin,.dance,.bow,.encore,.dizzy,.patted,.surprised) .oa-shades {visibility:hidden}
+#orbital-aviary .oa-parade {
+  position:absolute; inset:auto 0 1%; z-index:3; display:flex; align-items:flex-end;
+  justify-content:center; gap:1%; pointer-events:none;
+}
+#orbital-aviary .oa-parade img {width:11%; height:auto; transform-origin:50% 95%}
+#orbital-aviary .oa-parade img:first-child {width:9%}
+#orbital-aviary .oa-parade img:last-child {width:13%}
+@media (prefers-reduced-motion:no-preference) {
+  #orbital-aviary:not([data-animation="0"]) .oa-lenses {animation:oaShades .56s ease-out both}
+  #orbital-aviary:not([data-animation="0"]) .oa-parade {animation:oaMarch 4.7s linear both}
+  #orbital-aviary:not([data-animation="0"]) .oa-parade img {animation:oaWaddle .45s ease-in-out 11 both}
+  #orbital-aviary:not([data-animation="0"]) .oa-parade img:nth-child(2) {animation-delay:-.13s}
+  #orbital-aviary:not([data-animation="0"]) .oa-parade img:last-child {animation-delay:-.26s}
+}
+@keyframes oaShades {
+  0% {transform:translateY(-200%) rotate(-15deg); opacity:0}
+  60% {transform:translateY(10%) rotate(1deg); opacity:1}
+  80% {transform:translateY(-6%) rotate(-5deg)}
+  100% {transform:rotate(-3deg)}
+}
+@keyframes oaMarch {from {transform:translateX(-71%)} to {transform:translateX(71%)}}
+@keyframes oaWaddle {
+  0%,100% {transform:rotate(-9deg)}
+  25%,75% {transform:translateY(-8%)}
+  50% {transform:rotate(9deg)}
+}
