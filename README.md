@@ -1,5 +1,15 @@
-# Orbital · Animals — V4.5.0
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 41 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+# Orbital · Animals — V4.5.1
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 43 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## V4.5.1 · Jazz Night
+
+No menu, pressione **J** ou toque na esfera e escolha **Jazz Night**. Para sair, use a mesma tecla, Esc ou o botão **Encerrar**. Entrar na coleção ou iniciar uma partida também encerra o show. O Senhor Cachecol toca saxofone com o Bolotinha ao piano e três convidados na plateia. Os dois segredos novos do jogo público ficam por sua conta!
+
+A apresentação usa **Sax and Piano**, de Maarten Schellekens, que já acompanha o jogo. A rádio, inclusive a playlist local, aguarda na posição anterior e retoma quando o show termina. Se estava desligada, continua desligada. Escolher outra faixa em Áudio substitui o show. O volume da música precisa estar acima de zero. Ocultar a aba ou zerar o volume pausa a apresentação.
+
+Cada conquista nova recebe um aviso de quatro segundos. Avisos simultâneos entram em fila. Em telas pequenas, avisos durante o voo aguardam uma pausa ou o fim da partida. É possível desligar o toque em **Configurações → Áudio → Som das conquistas**. O volume e a chave geral de efeitos continuam valendo.
+
+A edição pública passa a ter 32 conquistas comuns e 11 secretas. Os oito segredos originais continuam sendo o requisito do troféu Mestre da Órbita. A edição privada autenticada mantém as 41 conquistas de antes para preservar o contrato com o servidor.
 
 ## V4.5.0 · Luzes em órbita
 
@@ -116,13 +126,13 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o patch V4.5.0 sobre a pasta do repositório V4.4.4, substituindo os arquivos correspondentes. Preserve os assets, o .git e os arquivos do bot.
+2. Extraia o patch V4.5.1 sobre a pasta do repositório V4.5.0, substituindo os arquivos correspondentes. Preserve os assets, o .git e os arquivos do bot.
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
-git add -- index.html style.css game.js settings-tabs.js segredos.js segredos.css README.md TESTES.md AUDITORIA.md
+git add -- index.html game.js jazz.css README.md TESTES.md AUDITORIA.md
 git --no-pager diff --cached --stat
-git commit -m "Orbital Animals V4.5.0 - Luzes em orbita"
+git commit -m "Orbital Animals V4.5.1 - Jazz Night"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. A V4.4.4 mantém o envelope, mas introduz o checkpoint economyStars; leia a compatibilidade antes de qualquer downgrade. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.

@@ -1,3 +1,17 @@
+# V4.5.1 · Jazz Night
+
+Testes automatizados no Chromium e em Node. O navegador foi executado sem interface e sem aceleração de GPU. A posição de reprodução e o estado dos players foram verificados por software. A qualidade sonora em alto-falantes e o desempenho em aparelhos físicos não foram avaliados.
+
+- Show de aproximadamente 94 segundos até o evento natural de fim. Rádio parada em 1,01 s e retomada em 1,31 s na leitura 300 ms depois. Conquista registrada e preservada após recarregar.
+- 24 alternâncias rápidas, rádio inicialmente na mesma faixa, playlist local, troca de seleção, volume zero e restauração, rádio desligada, mudança simulada de visibilidade, saída para o jogo, Esc e erro de rede induzido. Sem reprodução simultânea detectada.
+- Duas conquistas na mesma atualização de teste, com aviso comum seguido pelo secreto. Recarga sem repetição, preferência de som preservada e Mestre da Órbita obtido com os oito requisitos antigos. Testes usaram perfis descartáveis.
+- Toques simulados em 320 × 580, 390 × 844 e 844 × 390. Esfera, início, reação do saxofonista, encerramento, movimento reduzido e preferência de som. Conferência visual no desktop e em retrato.
+- Regressão de 28 grupos de lógica e das 60 combinações de perfil e mapa. Sem publicação, teste do login real ou resgate externo.
+
+Para repetir manualmente, inicie uma faixa, pressione J e aguarde o final. Confirme o retorno à faixa anterior, recarregue e confira a aba de conquistas. Repita saindo com J antes do fim em um perfil novo. O show interrompido não deve contar como completo.
+
+---
+
 # V4.5.0 · Revisão integrada
 
 ## Desempenho do Expresso Urbano

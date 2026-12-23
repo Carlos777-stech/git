@@ -25,11 +25,12 @@
   <meta name="twitter:description" content="Jogo arcade de voo com mapas, skins e conquistas.">
   <meta name="twitter:image" content="https://carlos777-stech.github.io/git/assets/og-image.jpg">
   <link rel="icon" href="assets/mascote.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=4.5.0">
-  <link rel="stylesheet" href="segredos.css?v=4.5.0">
-  <script src="game.js?v=4.5.0" defer></script>
-  <script src="settings-tabs.js?v=4.5.0" defer></script>
-  <script src="segredos.js?v=4.5.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=4.5.1">
+  <link rel="stylesheet" href="segredos.css?v=4.5.1">
+  <link rel="stylesheet" href="jazz.css?v=4.5.1">
+  <script src="game.js?v=4.5.1" defer></script>
+  <script src="settings-tabs.js?v=4.5.1" defer></script>
+  <script src="segredos.js?v=4.5.1" defer></script>
 </head>
 <body>
   <main class="game-shell">
@@ -55,7 +56,73 @@
         <button type="button" class="oa-planet" id="oa-planet-help" title="Descubra o Senhor Cachecol" aria-label="Dicas do Senhor Cachecol" aria-expanded="false" aria-controls="oa-mascot-help"></button><span class="oa-floating-star oa-fs-one" aria-hidden="true">✦</span><span class="oa-floating-star oa-fs-two" aria-hidden="true">✧</span>
         <div class="oa-mascot-shadow" aria-hidden="true"></div><div id="oa-mascot-bed" class="oa-mascot-bed" aria-hidden="true" hidden></div>
         <div class="oa-mascot-track" id="oa-mascot-track" tabindex="0" role="button" aria-label="Senhor Cachecol"><img id="oa-mascot" src="assets/mascote.webp" alt="Pássaro amarelo de nariz humano e cachecol cinza, mascote do jogo" draggable="false"><div id="oa-dizzy" class="oa-dizzy" hidden aria-hidden="true"><span>🐤</span><span>🐦</span><span>🐥</span></div><img id="oa-anger" class="oa-anger" src="assets/icons/anger.webp" alt="" aria-hidden="true" draggable="false" hidden><div id="oa-pat-hearts" class="oa-pat-hearts" hidden aria-hidden="true"><span>♡</span><span>💛</span><span>♡</span></div><div id="oa-mascot-spark" class="oa-mascot-spark" hidden aria-hidden="true">✦ ✧ ✦</div><div id="oa-mascot-zzz" class="oa-mascot-zzz" hidden aria-hidden="true">z Z Z</div></div>
-        <div class="oa-mascot-help" id="oa-mascot-help" hidden><div class="oa-help-head"><strong>Senhor Cachecol</strong><button type="button" id="oa-help-close" aria-label="Fechar dicas">✕</button></div><p>Arraste ou clique nele. Passe o mouse para usar as teclas:</p><div class="oa-help-grid"><button type="button" id="oa-help-pat"><kbd>P</kbd> Carinho</button><button type="button" id="oa-help-nap"><kbd>C</kbd> Cochilo</button><button type="button" id="oa-help-dance"><kbd>D</kbd> Dança</button><button type="button" id="oa-help-spin"><kbd>G</kbd> Giro</button><button type="button" id="oa-help-bow"><kbd>B</kbd> Reverência</button></div><small>Toque nele para acordar.</small></div>
+        <div id="oa-jazz" hidden>
+          <svg viewBox="0 0 600 400" role="group" aria-label="Jazz Night. Senhor Cachecol no saxofone, Bolotinha ao piano e três mini Cachecóis na plateia.">
+            <defs>
+              <linearGradient id="jnGold" x2=".8" y2=".3"><stop stop-color="#9d5427"/><stop offset=".19" stop-color="#ffdf79"/><stop offset=".4" stop-color="#fff6bc"/><stop offset=".6" stop-color="#e7a43c"/><stop offset=".84" stop-color="#9d5320"/><stop offset="1" stop-color="#f4bc51"/></linearGradient>
+              <linearGradient id="jnBlack" x2=".25" y2="1"><stop stop-color="#624465"/><stop offset=".32" stop-color="#33253e"/><stop offset="1" stop-color="#110e20"/></linearGradient>
+              <linearGradient id="jnBeam" x2="0" y2="1"><stop stop-color="#fff0b0" stop-opacity=".33"/><stop offset="1" stop-color="#ffb37e" stop-opacity=".02"/></linearGradient>
+              <radialGradient id="jnFloor"><stop stop-color="#99637a"/><stop offset="1" stop-color="#46283f"/></radialGradient>
+              <pattern id="jnKeys" width="49" height="21" patternUnits="userSpaceOnUse" x="340" y="210">
+                <rect width="49" height="21" fill="#fff2c6"/>
+                <path d="M0 0v21M7 0v21M14 0v21M21 0v21M28 0v21M35 0v21M42 0v21" stroke="#726170" stroke-width=".8"/>
+                <path d="M7 0v12M14 0v12M28 0v12M35 0v12M42 0v12" stroke="#201829" stroke-width="4"/>
+              </pattern>
+              <g id="jnKid"><image href="assets/mascote.webp" width="70" height="70"/></g>
+            </defs>
+            <g class="jn-glow"><path d="M130 0H166L286 277H14Z M437 0h34l119 277H298Z" fill="url(#jnBeam)"/></g>
+            <text x="300" y="46" text-anchor="middle" class="jn-title">Jazz Night</text>
+            <path d="M44 279V298A256 47 0 0 0 556 298V279" fill="#21192f" stroke="#d49a53" stroke-width="2"/>
+            <ellipse cx="300" cy="279" rx="256" ry="48" fill="url(#jnFloor)" stroke="#ffcd81" stroke-width="3"/>
+            <ellipse cx="300" cy="277" rx="246" ry="41" fill="none" stroke="#ffdfa74a" stroke-width="2"/>
+            <g class="jn-glow" fill="#ffd796" opacity=".21"><ellipse cx="166" cy="278" rx="95" ry="21"/><ellipse cx="439" cy="275" rx="103" ry="20"/></g>
+            <ellipse cx="162" cy="282" rx="69" ry="10" fill="#190d2380"/>
+            <g id="oa-jazz-sax" role="button" aria-label="Chamar a atenção do saxofonista" tabindex="0">
+              <g class="jn-sway">
+                <image href="assets/mascote.webp" x="38" y="41" width="248" height="248"/>
+                <g transform="rotate(4 175 85)" fill="url(#jnBlack)" stroke="#140e21" stroke-width="4">
+                  <path d="M128 73H177Q178 108 146 102Q126 98 128 73 M191 73H228Q227 105 205 102Q190 100 191 73 M177 80Q184 77 191 80"/>
+                  <path d="M136 94l15-17m-9 20 18-20m38 18 15-18" fill="none" stroke="#e4c1ff" opacity=".4"/>
+                </g>
+                <g class="jn-horn">
+                  <path d="M189 133l23-8q18-6 21 16l9 95q4 36 30 15q10-10 6-40" stroke="#503025" fill="none" stroke-width="25" stroke-linecap="round"/>
+                  <path d="M188 133l24-8q18-6 21 16l9 95q4 36 30 15q10-10 6-40" stroke="url(#jnGold)" fill="none" stroke-width="21" stroke-linecap="round"/>
+                  <path d="M174 133l27-12 6 15-28 3Z" fill="#271d2a"/>
+                  <path d="M268 225q1-26-18-43l66-10q-30 23-24 53Z" fill="url(#jnGold)" stroke="#673922" stroke-width="2"/>
+                  <ellipse cx="282" cy="177" rx="35" ry="11" transform="rotate(-9 282 177)" stroke="#ffde83" stroke-width="5" fill="#713519"/>
+                  <path d="M228 151l9 84" stroke="#ffe992" stroke-width="4"/>
+                  <g fill="#fff1ae" stroke="#8c4618" stroke-width="2">
+                    <circle cx="237" cy="157" r="5"/><circle cx="239" cy="171" r="5"/><circle cx="240" cy="185" r="5"/><circle cx="242" cy="207" r="6"/><circle cx="244" cy="222" r="6"/><circle cx="245" cy="237" r="6"/>
+                  </g>
+                </g>
+                <image class="jn-anger" href="assets/icons/anger.webp" x="83" y="48" width="47" height="47"/>
+              </g>
+            </g>
+            <path d="M395 270v-54h80v54" fill="none" stroke="#23192e" stroke-width="9"/>
+            <rect x="378" y="204" width="114" height="17" rx="8" fill="#76374a"/>
+            <g class="jn-bop">
+              <svg x="366" y="86" width="135" height="135" viewBox="320 0 320 320" overflow="hidden"><image href="assets/personagens-1.webp" width="640" height="640"/></svg>
+            </g>
+            <g stroke="#110f20" stroke-width="2" fill="url(#jnBlack)">
+              <path d="M337 215h15l-5 66h-8zm179 0h15l-1 66h-8z"/>
+              <path d="M328 207l12-27h186l14 27v33H328Z"/>
+              <rect x="326" y="180" width="214" height="28" rx="5"/>
+              <path d="M340 210h186l6 21H335Z" fill="url(#jnKeys)"/>
+            </g>
+            <path d="M327 182H539M329 237H539M338 279h11m172 0h10" stroke="#eeb976" stroke-width="3"/>
+            <text x="433" y="199" text-anchor="middle" fill="#ffd694" font-size="11" letter-spacing="4">NINHO</text>
+            <g class="jn-fingers" fill="#d8c9c0" stroke="#877579" stroke-width="2">
+              <path d="M379 160q-16 25 8 49l10-5q-6-16-4-35m92-9q18 26-12 49l-9-6q9-16 6-33" fill="#82797c" stroke="#65586a"/><ellipse cx="390" cy="207" rx="13" ry="7"/><ellipse cx="470" cy="207" rx="13" ry="7"/></g>
+            <g class="jn-notes" fill="#ffe39a" font-size="31"><text x="284" y="150">♪</text><text x="328" y="157">♫</text><text x="503" y="134">♪</text><text x="81" y="156">♫</text></g>
+            <g class="jn-crowd">
+              <g transform="translate(238 318) scale(-.87 .87)"><use href="#jnKid"/></g>
+              <g transform="translate(265 324)"><use href="#jnKid"/></g>
+              <g transform="translate(364 314) scale(.92)"><use href="#jnKid"/></g>
+            </g>
+          </svg>
+        </div>
+        <span id="oa-jazz-status" role="status"></span>
+        <div class="oa-mascot-help" id="oa-mascot-help" hidden><div class="oa-help-head"><strong>Senhor Cachecol</strong><button type="button" id="oa-help-close" aria-label="Fechar dicas">✕</button></div><p>Arraste ou clique nele. Passe o mouse para usar as teclas:</p><div class="oa-help-grid"><button type="button" id="oa-help-pat"><kbd>P</kbd> Carinho</button><button type="button" id="oa-help-nap"><kbd>C</kbd> Cochilo</button><button type="button" id="oa-help-dance"><kbd>D</kbd> Dança</button><button type="button" id="oa-help-spin"><kbd>G</kbd> Giro</button><button type="button" id="oa-help-bow"><kbd>B</kbd> Reverência</button><button type="button" id="oa-help-jazz"><kbd>J</kbd> <span id="oa-jazz-label">Jazz Night</span></button></div><small>Use J para sair do show. Toque nele para acordar.</small></div>
       </div>
     </div>
     <div class="account4"><a hidden id="login4" href="/login">Entrar com Discord</a><div id="mission4" role="status"></div><span id="sync4"></span><details hidden id="user4"><summary id="name4">Meu perfil</summary><img hidden id="avatar4" width="48" height="48" alt=""><p id="balance4"></p><button id="exit4">Sair da conta</button></details></div>
@@ -89,6 +156,10 @@
 <p id="oa-vault-message" role="status"></p><div class="oa-vault-history" id="oa-vault-last">Nenhum resgate exibido nesta consulta.</div>
 </div>
   </section>
+  <aside id="oa-award" hidden role="status" aria-live="polite" aria-atomic="true">
+    <span id="oa-award-icon" aria-hidden="true"></span>
+    <div><small id="oa-award-kind"></small><strong id="oa-award-title"></strong><span id="oa-award-info"></span></div>
+  </aside>
   <dialog id="oa-settings" class="oa-settings" aria-labelledby="oa-settings-title">
     <div class="oa-settings-header"><h2 id="oa-settings-title">Configurações</h2><button id="oa-settings-close" aria-label="Fechar configurações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="prefs-tabs" role="tablist" aria-label="Categorias">
@@ -159,12 +230,13 @@
 <input id="local-files" type="file" accept="audio/mpeg,audio/ogg,audio/wav,audio/mp4,audio/flac,audio/webm,.m4a,.mp3" multiple aria-label="Escolher músicas do aparelho">
 <p id="local-info" role="status"></p><button type="button" id="local-clear" hidden>Remover playlist</button></details>
       <div class="prefs-group">
-        <label class="oa-option oa-switch"><span><b>Efeitos sonoros</b><small>Sons de voo e conquistas.</small></span><input type="checkbox" id="oa-setting-sound"></label>
+        <label class="oa-option oa-switch"><span><b>Som das conquistas</b><small>Toque especial ao desbloquear um troféu. Requer efeitos sonoros.</small></span><input type="checkbox" id="oa-award-sound"></label>
+        <label class="oa-option oa-switch"><span><b>Efeitos sonoros</b><small>Controle geral dos efeitos do jogo.</small></span><input type="checkbox" id="oa-setting-sound"></label>
         <label class="oa-option"><span><b>Volume dos efeitos</b><small id="oa-volume-label">70%</small></span><input type="range" id="oa-volume" min="0" max="100" value="70" step="5"></label>
       </div>
     </section>
     <section role="tabpanel" id="prefs-about" aria-labelledby="prefs-tab-about" hidden>
-      <div class="prefs-about"><img src="assets/mascote.webp" alt="" width="84" height="84"><div><h3>Orbital <span>· Animals</span></h3><p>V4.5.0 · Carlos777-stech</p></div></div>
+      <div class="prefs-about"><img src="assets/mascote.webp" alt="" width="84" height="84"><div><h3>Orbital <span>· Animals</span></h3><p>V4.5.1 · Carlos777-stech</p></div></div>
       <p class="oa-privacy-note">O progresso fica neste navegador. O GitHub Pages registra o endereço IP por segurança. Os links do Discord abrem um serviço externo.</p>
       <details class="oa-mixer"><summary>Créditos e licenças</summary><p>Os efeitos do jogo são sintetizados. As músicas são de artistas independentes, obtidas no Free Music Archive.</p><p>Faixas dedicadas ao domínio público em <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>. Conversão para MP3 compacto, nivelamento de volume, fades no player e reprodução contínua. Sem endosso dos artistas.</p><ul class="oa-music-credits"><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/single/nouvelle-vague/">nouvelle vague.</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/quiet-music/esperanza-linda-aflicao/">(esperanza) linda aflição.</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/sax-and-piano-free-track/">Sax and Piano (free track)</a> — Maarten Schellekens</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/2-jazz/">2 (jazz)</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/art-flower/all-that-jazz/art-flower-find-yours-dreams/">Art Flower - Find Yours Dreams</a> — Art Flower</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/nightowl/in-the-morning/">in the morning</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/rock-montage/classic/">Classic</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/night-driving/">Night Driving</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/dream-pop/">Dream Pop</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/bassic/make-funk/">Make Funk</a> — HoliznaCC0</li></ul>Fontes Nunito e Caveat · SIL OFL. Licenças na pasta assets/fonts.</details>
     </section>

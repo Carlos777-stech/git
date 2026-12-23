@@ -1,3 +1,12 @@
+# V4.5.1 · Jazz Night
+
+- Base local V4.5.0. O patch modifica index.html, game.js, README.md, TESTES.md e AUDITORIA.md e adiciona jazz.css. Nenhuma faixa ou imagem externa foi adicionada. O palco usa SVG, CSS e os arquivos originais do jogo.
+- A reprodução do show só começa por ação do jogador. O áudio da rádio permanece pausado, sem trocar a fonte. Ao sair, o áudio temporário é liberado. Eventos de sessões encerradas são ignorados.
+- O aviso vem da lista de conquistas novas depois de salvar. O catálogo é reconstruído ao carregar sem enviar avisos retroativos. As duas conquistas novas são locais da edição pública. O jogo continua usando as mesmas chaves de armazenamento. Voltar à V4.5.0 pode descartar os dois segredos novos quando o progresso for salvo naquela versão.
+- Os efeitos usam a preferência de movimento reduzido e os controles de animação, luz e partículas. Nenhuma alteração na física, no bot, na economia ou na validação do Cofre.
+
+---
+
 # V4.5.0 · Luzes em órbita
 
 - Base local V4.4.4. A atualização inclui index.html, game.js, style.css, settings-tabs.js, segredos.js, segredos.css e os três documentos README, TESTES e AUDITORIA. A pasta assets e os créditos musicais permanecem iguais.

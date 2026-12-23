@@ -1,0 +1,81 @@
+/* Jazz Night • the stage stays inside the existing mascot area. */
+#orbital-aviary #oa-mascot-help {top:50%;transform:translateY(-50%);max-height:96%}
+#orbital-aviary .oa-help-grid #oa-help-bow {grid-column:auto}
+#orbital-aviary #oa-mascot-help #oa-help-jazz {background:#ffe4a3;color:#352033;border-color:#f7c672}
+#orbital-aviary #oa-help-jazz kbd {color:#914424}
+#orbital-aviary.jazz-on #oa-main-menu {
+ background:radial-gradient(ellipse at 74% 41%,#65375c 0%,#352343 31%,transparent 63%),#131527;
+}
+#orbital-aviary.jazz-on :is(#oa-mascot-track,.oa-orbit,.oa-mascot-shadow,.oa-parade,.oa-floating-star) {visibility:hidden}
+#orbital-aviary.jazz-on #oa-planet-help {width:clamp(40px,5vw,60px);top:1%;right:1%}
+#oa-jazz {position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;user-select:none}
+#oa-jazz svg {width:100%;height:100%;overflow:visible}
+#oa-jazz>svg {position:absolute;inset:0}
+#oa-jazz svg svg {width:135px;height:135px;overflow:hidden}
+#oa-jazz-status:not(:empty) {position:absolute;bottom:2%;text-align:center;background:#1e172d;color:#ffedb7;border-radius:14px;padding:7px 12px;z-index:5;font-size:13px}
+#oa-jazz .jn-title {font:700 48px Caveat,cursive;fill:#ffe4a4}
+#oa-jazz-sax {cursor:grab;pointer-events:auto;touch-action:none}
+#oa-jazz-sax:focus-visible {outline:2px solid #ffe7a1}
+#oa-jazz .jn-anger {display:none}
+.jazz-mad #oa-jazz .jn-anger {display:block}
+.jazz-mad #oa-jazz .jn-horn {transform-origin:187px 133px;transform:translateY(20px) rotate(13deg)}
+#orbital-aviary:is([data-quality=batata],[data-quality=low]) .jn-notes,
+#orbital-aviary:not([data-jazz-light=on]) .jn-glow,
+#orbital-aviary[data-jazz-notes=off] .jn-notes {display:none}
+#orbital-aviary[data-quality=medium] .jn-notes text:nth-child(even) {display:none}
+#orbital-aviary[data-quality=plus] .jn-title {filter:drop-shadow(0 0 9px #ffb48691)}
+/* The recording's pulse is approximately 102 bpm. */
+@media(prefers-reduced-motion:no-preference){
+ #orbital-aviary:not([data-animation="0"]) #oa-jazz {
+  .jn-sway {transform-origin:163px 283px;animation:jnSwing 2.353s ease-in-out infinite}
+  .jn-bop {transform-origin:434px 190px;animation:jnBop .588s ease-out infinite}
+  .jn-fingers {animation:jnKeys .588s ease-in-out infinite alternate;transform-origin:430px 205px}
+  .jn-notes text {animation:jnFloat 2.353s ease-out infinite}
+  .jn-notes text:nth-child(2){animation-delay:-.588s}
+  .jn-notes text:nth-child(3){animation-delay:-1.176s}
+  .jn-notes text:last-child{animation-delay:-1.764s}
+  .jn-crowd use {animation:jnBop .588s ease-in-out infinite;transform-origin:35px 68px}
+  .jn-crowd g:nth-child(2) use{animation-delay:-.294s}
+ }
+}
+#orbital-aviary:not(.jazz-live) #oa-jazz *,
+#orbital-aviary.jazz-mad #oa-jazz .jn-sway,
+#orbital-aviary[data-quality=batata] #oa-jazz .jn-crowd use {animation-play-state:paused!important}
+#orbital-aviary.jazz-mad .jn-notes text:nth-child(-n+2) {visibility:hidden}
+@keyframes jnSwing {0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes jnBop {0%,100%{transform:translateY(1px)}45%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes jnKeys {from{transform:rotate(6deg) translateX(-7px)}to{transform:rotate(-6deg) translateX(7px)}}
+@keyframes jnFloat {0%{transform:translateY(0);opacity:0}20%{opacity:.95}100%{transform:translate(16px,-65px) rotate(3deg);opacity:0}}
+/* Awards are separate from the HUD text used by chest and map notices. */
+#orbital-aviary #oa-award {
+ position:fixed;z-index:100;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+ width:min(330px,calc(100vw - 28px));padding:14px;display:flex;align-items:center;gap:12px;
+ background:linear-gradient(112deg,#323548,#1a2335);border:1px solid #9cebd7;
+ border-radius:17px;color:#fff8ea;pointer-events:none;box-shadow:0 8px 25px #080c1838;
+ --medal:#90e9d3;line-height:1.3;
+}
+#orbital-aviary #oa-award[hidden],#orbital-aviary #oa-jazz[hidden]{display:none}
+#orbital-aviary #oa-award.is-secret{--medal:#ffdf94;border-color:var(--medal);background:linear-gradient(115deg,#503046,#251932)}
+#oa-award-icon{font-size:26px;flex:none;width:46px;height:46px;display:grid;place-items:center;background:#ffffff10;border-radius:50%}
+#oa-award-kind{display:block;font-size:11px;font-weight:bold;color:var(--medal);letter-spacing:.3px}
+#oa-award-title{display:block;font-size:17px;margin:2px 0}
+#oa-award-info{display:block;font-size:12px;color:#e4ddeb}
+#orbital-aviary[data-screen=game] #oa-award {bottom:auto;top:8px;left:10px;right:auto;padding:8px 12px}
+@media(prefers-reduced-motion:no-preference){
+ #orbital-aviary:not([data-animation="0"]) #oa-award {animation:jnIn .25s ease-out;transition:opacity .22s}
+ #orbital-aviary #oa-award.leaving {opacity:0}
+}
+@keyframes jnIn {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:720px),(max-height:520px){
+ #orbital-aviary[data-screen=menu] #oa-award {bottom:auto;top:max(8px,env(safe-area-inset-top))}
+}
+#orbital-aviary #oa-jazz-sax:focus:not(:focus-visible){outline:none}
+#orbital-aviary #oa-award-icon img {width:33px;height:33px}
+#orbital-aviary[data-quality=batata] .jn-title,
+#orbital-aviary[data-jazz-light=off] .jn-title {filter:none}
+@media(max-width:560px){
+ #orbital-aviary #oa-mascot-help {padding:9px 12px;font-size:12px}
+ #orbital-aviary #oa-mascot-help p {display:none}
+ #orbital-aviary #oa-mascot-help .oa-help-grid {margin:6px 0}
+ #orbital-aviary.jazz-on #oa-radio {font-size:12px;padding-inline:9px}
+}

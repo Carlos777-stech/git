@@ -126,7 +126,7 @@ const allowed=k=>typeof k==='string'&&/^(Key[A-Z]|Digit[0-9]|Space)$/.test(k);
 const validKeys=obj=>obj&&typeof obj==='object'&&Object.keys(obj).length===Object.keys(defaults).length&&Object.keys(defaults).every(k=>allowed(obj[k]))&&new Set(Object.values(obj)).size===Object.keys(defaults).length;
 const keyLabel=k=>k==='Space'?'Espaço':k.replace(/^(Key|Digit)/,'');
 
-const settingsDefaults={keys:{...defaults},difficulty:'classic',quality:'auto',lights:true,ambient:true,transition:true,reflectionHigh:35,reflectionPlus:65,sound:true,volume:60,musicVolume:35,track:"auto",musicEdition:0,musicResume:"auto",particles:true,guide:true,tracking:true,animation:2,resolution:'auto',customWidth:960,windowWidth:'auto',fpsLimit:'auto',showFPS:false,wasd:true,touchPad:false,showHitbox:false,tutorialDone:false,theme:'orbital',tapFly:false,trail:'map'};
+const settingsDefaults={keys:{...defaults},difficulty:'classic',quality:'auto',awardSound:true,lights:true,ambient:true,transition:true,reflectionHigh:35,reflectionPlus:65,sound:true,volume:60,musicVolume:35,track:"auto",musicEdition:0,musicResume:"auto",particles:true,guide:true,tracking:true,animation:2,resolution:'auto',customWidth:960,windowWidth:'auto',fpsLimit:'auto',showFPS:false,wasd:true,touchPad:false,showHitbox:false,tutorialDone:false,theme:'orbital',tapFly:false,trail:'map'};
 const secretList=[
  ['encore','Só mais uma!','Faça o Senhor Cachecol dançar, girar e agradecer.','🎩'],
  ['dream','Cinco minutinhos','Deixe o mascote dormir por 5 minutos com o menu visível.','🌙'],
@@ -136,8 +136,13 @@ const secretList=[
  ['century','Gravidade? Que gravidade?','Passe 100 portais sem usar poderes.','🪽'],
  ['ice','Pista de patinação','Passe pelos 6 portais dos Picos de Gelo com o Ganso Radical.','⛸️'],
  ['echo','Sinal do espaço','Pegue as 3 estrelas de uma passagem pela Órbita Estelar.','🪐'],
- ['master','Mestre da Órbita','Descubra os outros 8 segredos.','👑']
+ ...(account?[]:[
+  ['jazz','Jazz no Ninho','Assista ao show inteiro de Sax and Piano.','🎷'],
+  ['solo','No meio do solo?!','Cutuque o Senhor Cachecol durante o show.','🎹']
+ ]),
+ ['master','Mestre da Órbita','Descubra os 8 segredos originais.','👑']
 ];
+const originalSecrets=secretList.slice(0,8).map(([id])=>id);
 const freshProfile=()=>({...(newEconomy?{economyStars:0}:{}),eggs:0,dry:0,secrets:[],best:0,classicBest:0,turboBest:0,stars:0,runs:0,total:0,visited:[],ach:[],skin:0,map:-1,tokens:0,tokensEarned:0,oldTotal:0,oldStars:0,inventory:{rage:0,speed:0,mini:0,slow:0},broken:0,purchases:0,powersUsed:0,assistedBest:0,lastRewardLevel:1,rewardDebt:0,spent:0});
 const scope=(typeof location==='undefined'?'/':location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'));
 if(account&&root.dataset.cloud){const raw=root.dataset.cloud;memory4.set('orbital-animals-save-v3.1:'+scope+account,raw);memory4.set('orbital-animals-save-v3.1:'+scope+account+':backup',raw)}
@@ -195,7 +200,7 @@ function cleanProfile(raw,legacy=false){
  if(own(raw,'eggs')&&!int(raw.eggs)||own(raw,'dry')&&!int(raw.dry,2))return null;
  p.eggs=raw.eggs??0;p.dry=raw.dry??0;
  p.secrets=secretList.slice(0,-1).map(s=>s[0]).filter(id=>Array.isArray(raw.secrets)&&raw.secrets.includes(id));
- if(p.secrets.length===secretList.length-1)p.secrets.push('master');
+ if(originalSecrets.every(id=>p.secrets.includes(id)))p.secrets.push('master');
  {const sk=own(skinAlias,raw.skin)?skinAlias[raw.skin]:raw.skin,t=int(sk,30)?skins.find(x=>x.i===sk):null;p.skin=t&&t.req(p)?sk:0;}
  p.map=Number.isInteger(raw.map)&&raw.map>=-1&&raw.map<maps.length?raw.map:-1;
  return p;
@@ -252,7 +257,7 @@ function normalizeSettings(){
  for(const k of ['reflectionHigh','reflectionPlus']){
   settings[k]=Number.isFinite(settings[k])?Math.round(Math.max(0,Math.min(100,settings[k]))/5)*5:settingsDefaults[k];
  }
- for(const k of ['lights','ambient','transition','tapFly','sound','particles','guide','tracking','showFPS','wasd','touchPad','showHitbox','tutorialDone'])if(typeof settings[k]!=='boolean')settings[k]=settingsDefaults[k];
+ for(const k of ['awardSound','lights','ambient','transition','tapFly','sound','particles','guide','tracking','showFPS','wasd','touchPad','showHitbox','tutorialDone'])if(typeof settings[k]!=='boolean')settings[k]=settingsDefaults[k];
 }
 normalizeSettings();
 const modes={practice:{name:'TREINO',speed:5.25,max:7.0,acc:.075,extraGap:.9,spacing:15.0,gravity:8.5,flap:4.0},classic:{name:'CLÁSSICO',speed:6.4,max:8.85,acc:.09,extraGap:0,spacing:14,gravity:9.45,flap:4.35},turbo:{name:'TURBO',speed:7.65,max:10.35,acc:.12,extraGap:-.18,spacing:14,gravity:9.45,flap:4.35}};
@@ -308,7 +313,7 @@ let lineCount=0,slips=0,sectorStars=0,runEggs=0,combo='',napTime=0;
 function reveal(id){
  if(profile.secrets.includes(id)||!canWrite())return;
  profile.secrets.push(id);
- if(profile.secrets.length===secretList.length-1)profile.secrets.push('master');
+ if(!profile.secrets.includes('master')&&originalSecrets.every(key=>profile.secrets.includes(key)))profile.secrets.push('master');
  checkAchievements();
  if(root.dataset.screen==='menu'){
   $('oa-planet-help').classList.add('discovery');
@@ -420,24 +425,112 @@ const musicGroups={
 const music=typeof window.Audio==='function'?new window.Audio():null;
 let unlocked=false,selected=-1,musicMode='',mix=0,failed=false,loadTimer=0,pendingSrc='',musicSerial=0,playPending=false;
 const playedMusic=new Set();
+// A separate, temporary player leaves even a local file at its exact position.
+// Only the current session may resume the radio or award the full performance.
+let concert=null, scoldUntil=0;
+function jazzLabel(){
+ const text=concert?'Encerrar show':'Jazz Night';
+ $('oa-jazz-label').textContent=text;
+ if(!concert)return;
+ $('oa-now').textContent='Jazz Night · Sax and Piano · Maarten Schellekens';
+ const b=$('oa-radio');
+ b.textContent='♫ Sax and Piano · Encerrar';
+ b.title='Encerrar o show e voltar à rádio';
+ b.setAttribute('aria-label',b.title);
+ $('oa-next-menu').disabled=$('oa-next-track').disabled=true;
+}
+function endConcert(complete=false,resume=true){
+ const s=concert;if(!s)return;
+ concert=null;s.serial++;
+ s.player.pause();
+ s.player.removeAttribute('src');s.player.load();
+ $('oa-jazz').hidden=true;
+ root.classList.remove('jazz-on','jazz-live','jazz-mad');
+ scoldUntil=0;mascotHover=false;
+ $('oa-jazz-status').textContent='';
+ jazzLabel();musicLabel();
+ if(resume)playMusic();
+ if(complete&&!account)reveal('jazz');
+}
+function showJazzError(){
+ endConcert();
+ $('oa-jazz-status').textContent='Não foi possível iniciar o show. Tente de novo.';
+}
+function playConcert(){
+ const s=concert;if(!s)return;
+ const a=s.player;
+ a.volume=settings.musicVolume/100;
+ if(document.hidden||!settings.musicVolume){
+  s.serial++;s.pending=false;a.pause();
+  if(!settings.musicVolume)$('oa-jazz-status').textContent='Show pausado · volume em zero';
+  return;
+ }
+ if(!a.paused||s.pending||a.ended)return;
+ $('oa-jazz-status').textContent='Afinando os instrumentos…';
+ s.pending=true;
+ const id=++s.serial;
+ a.play().then(()=>{if(id===s.serial)s.pending=false},()=>{
+  if(concert===s&&id===s.serial)showJazzError();
+ });
+}
+function toggleJazz(){
+ if(concert){endConcert();return}
+ if(root.dataset.screen!=='menu'||$('oa-settings').open)return;
+ setMascotHelp(false);
+ if(!music||!settings.musicVolume){
+  $('oa-jazz-status').textContent=music?'Aumente o volume da música em Áudio para começar.':'Áudio indisponível.';return;
+ }
+ endDrag();wakeMascot();clearMascotReaction();resetMascot();combo='';
+ const a=new window.Audio(),s={player:a,serial:0,pending:false};
+ concert=s;unlocked=true;
+ playMusic();
+ $('oa-jazz-status').textContent='Afinando os instrumentos…';
+ root.classList.add('jazz-on');
+ $('oa-jazz').hidden=false;
+ jazzLabel();
+ a.addEventListener('playing',()=>{
+  if(concert!==s)return;
+  root.classList.add('jazz-live');$('oa-jazz-status').textContent='';
+ });
+ for(const ev of ['waiting','pause'])a.addEventListener(ev,()=>{if(concert===s)root.classList.remove('jazz-live')});
+ a.addEventListener('ended',()=>{if(concert===s&&a.ended)endConcert(true)});
+ a.addEventListener('error',()=>{if(concert===s)showJazzError()});
+ a.src='assets/music/oa2.mp3?v=4.4.1';
+ playConcert();
+}
+function botherJazz(){
+ if(!concert||concert.player.paused||performance.now()<scoldUntil)return;
+ scoldUntil=performance.now()+1650;
+ root.classList.add('jazz-mad');
+ if(!account)reveal('solo');
+}
+$('oa-jazz-sax').addEventListener('pointerdown',e=>{e.preventDefault();botherJazz()});
+$('oa-jazz-sax').addEventListener('keydown',e=>{
+ if(e.code==='Space'||e.code==='Enter'){e.preventDefault();e.stopPropagation();if(!e.repeat)botherJazz()}
+});
+$('oa-jazz-sax').addEventListener('click',botherJazz);
+$('oa-help-jazz').addEventListener('click',()=>{toggleJazz();$('oa-planet-help').focus({preventScroll:true})});
+document.addEventListener('visibilitychange',playConcert);
+
 if(music){
  music.loop=false;music.preload='none';
  music.addEventListener('error',()=>{if(music.getAttribute('src')){failed=true;playPending=false;musicLabel()}});
  music.addEventListener('ended',()=>{
-  if(!music.loop&&settings.track!=='off'&&settings.musicVolume>0&&!failed&&!pendingSrc)advanceMusic();
+  if(!concert&&!music.loop&&settings.track!=='off'&&settings.musicVolume>0&&!failed&&!pendingSrc)advanceMusic();
  });
 }
 function fixedTrack(t){return /^(?:[0-9])$/.test(t)}
 function localTitle(){return localFiles[localIndex]?.name.replace(/\.[^.]+$/,'')||'Minha playlist'}
 function trackLabel(n){if(n===-2)return localTitle();return musicTracks[n]?musicTracks[n][0]+' · '+musicTracks[n][1]:'Selecione uma trilha'}
 function musicLabel(){
+ if(concert){jazzLabel();return}
  const t=settings.track, enabled=unlocked&&t!=='off'&&settings.musicVolume>0;
  $('oa-now').textContent=t==='off'?'Música desligada':failed?'Áudio indisponível · tente outra faixa':trackLabel(selected);
  const b=$('oa-radio');b.textContent=t==='off'?'♫ Ativar música':!enabled?'♫ Ouvir trilha':failed?'♫ Tentar novamente':'♫ '+(selected===-2?localTitle():musicTracks[selected]?.[0]||'Trilha')+' · Pausar';
  b.title=trackLabel(selected);b.setAttribute('aria-label',enabled&&!failed?'Pausar música — '+trackLabel(selected):'Ativar música');
  $('oa-next-menu').disabled=t==='off';$('oa-next-track').disabled=t==='off';
 }
-function canPlayMusic(){return !!music&&unlocked&&!document.hidden&&settings.track!=='off'&&settings.musicVolume>0;}
+function canPlayMusic(){return !concert&&!!music&&unlocked&&!document.hidden&&settings.track!=='off'&&settings.musicVolume>0;}
 function playMusic(){
  if(!canPlayMusic()){window.clearTimeout(loadTimer);loadTimer=0;if(playPending){musicSerial++;playPending=false;}music?.pause();return}
  if(!music||failed)return;
@@ -487,6 +580,7 @@ function chooseMusic(t){
 }
 function selectMusic(n){setMusic(n);playedMusic.add(n);if(music)music.loop=fixedTrack(settings.track);musicLabel();playMusic();}
 function soundtrack(){
+ if(concert){jazzLabel();playConcert();return}
  const t=settings.track;
  if(t==='off'){musicLabel();playMusic();return}
  settings.musicResume=t;
@@ -500,6 +594,7 @@ function soundtrack(){
  }else{if(music)music.loop=fixedTrack(t);musicLabel();playMusic();}
 }
 function advanceMusic(){
+ if(concert)return;
  if(settings.track==='off')return;
  if(settings.track==='local'&&localFiles.length){localIndex=(localIndex+1)%localFiles.length;selectMusic(-2);return}
  if(fixedTrack(settings.track)){
@@ -518,6 +613,7 @@ document.addEventListener('pointerdown',unlock);
 document.addEventListener('keydown',unlock);
 document.addEventListener('visibilitychange',playMusic);
 $('oa-radio').addEventListener('click',()=>{
+ if(concert){endConcert();return}
  const wasEnabled=unlocked&&settings.track!=='off'&&settings.musicVolume>0;
  unlocked=true;
  if(failed&&settings.track!=='off'){if(!settings.musicVolume)settings.musicVolume=35;setMusic(selected);applySettings();return}
@@ -527,6 +623,7 @@ $('oa-radio').addEventListener('click',()=>{
 });
 for(const id of ['oa-next-menu','oa-next-track'])$(id).addEventListener('click',()=>{unlocked=true;advanceMusic()});
 $('oa-track').addEventListener('change',e=>{
+ endConcert(false,false);
  if(e.target.value==='local'&&settings.track!=='local'&&settings.track!=='off')localResume=settings.track;
  settings.track=e.target.value;applySettings()
 });
@@ -536,6 +633,7 @@ $('local-files').addEventListener('change',e=>{
  if(!files.length)return;
  const valid=files.filter(f=>f.size>0&&f.size<=60*1024*1024&&/\.(mp3|m4a|ogg|oga|wav|flac|webm)$/i.test(f.name)&&(!f.type||f.type.startsWith('audio/'))).slice(0,30);
  if(!valid.length){$('local-info').textContent='Escolha um áudio compatível de até 60 MB.';return}
+ endConcert(false,false);
  if(!['local','off'].includes(settings.track))localResume=settings.track;
  localFiles=valid;localIndex=0;musicMode='';unlocked=true;
  $('local-mode').disabled=false;$('local-clear').hidden=false;
@@ -543,6 +641,7 @@ $('local-files').addEventListener('change',e=>{
  settings.track='local';applySettings();
 });
 $('local-clear').addEventListener('click',()=>{
+ endConcert(false,false);
  const muted=settings.track==='off';
  if(settings.track==='local'||muted&&settings.musicResume==='local'){settings.track=localResume;settings.musicResume=localResume;}
  if(muted){settings.track='off';if(selected===-2){setMusic(0);musicMode=''}}
@@ -550,13 +649,13 @@ $('local-clear').addEventListener('click',()=>{
  $('local-mode').disabled=true;$('local-clear').hidden=true;$('local-info').textContent='';
  applySettings()
 });
-$('oa-mv').addEventListener('input',e=>{settings.musicVolume=Number(e.target.value);$('oa-mv-label').textContent=settings.musicVolume+'%';musicLabel();playMusic();saveSettings()});
+$('oa-mv').addEventListener('input',e=>{settings.musicVolume=Number(e.target.value);$('oa-mv-label').textContent=settings.musicVolume+'%';musicLabel();playMusic();playConcert();saveSettings()});
 function beep(freq,d=.09,type='sine',gain=.07){
  if(!sound||settings.volume<=0||document.hidden)return;
  try{
   audio=audio||new (window.AudioContext||window.webkitAudioContext)();
   if(audio.state==='suspended')audio.resume();
-  const phrases={425:[330],630:[392,523,784],780:[660,880],1120:[987,1318,1661],740:[660,831,988],270:[392,311,247],155:[330,247,165],900:[523,659,784,1046],1050:[587,740,880,1175],890:[294,440,587,880],170:[150,85]};
+  const phrases={1319:[659,830,988,1319],425:[330],630:[392,523,784],780:[660,880],1120:[987,1318,1661],740:[660,831,988],270:[392,311,247],155:[330,247,165],900:[523,659,784,1046],1050:[587,740,880,1175],890:[294,440,587,880],170:[150,85]};
   const notes=phrases[freq]||[freq];
   notes.forEach((hz,i)=>{
    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*(freq===155?.10:freq===780?.038:.063);
@@ -593,11 +692,45 @@ function iconText(node,value){
 }
 function notify(t){iconText($('oa-toast'),t);$('oa-toast').classList.add('show');toastUntil=performance.now()+2700;}
 function earn(n){profile.tokens+=n;profile.tokensEarned+=n;}
+// New achievements only. Pause the queue while a dialog or a narrow playfield
+// would cover the message, and never intercept game controls.
+const compactAwards=matchMedia('(max-width: 720px), (max-height: 520px)');
+const awardQueue=[];
+let awardLeft=0;
+function tickAwards(dt){
+ if(!awardLeft&&!awardQueue.length)return;
+ const node=$('oa-award');
+ if(document.hidden||$('oa-settings').open||
+   status==='recovering'||(status==='playing'&&compactAwards.matches)){
+  if(!node.hidden)node.hidden=true;return;
+ }
+ if(!awardLeft){
+  const item=awardQueue.shift();
+  node.classList.toggle('is-secret',!!item.secret);
+  $('oa-award-kind').textContent=item.secret?'Conquista secreta desbloqueada!':'Conquista desbloqueada!';
+  const icon=$('oa-award-icon');
+  if(item.icon==='🏆')icon.replaceChildren(uiIcon('🏆'));
+  else icon.textContent=item.icon||'✦';
+  $('oa-award-title').textContent=item.n;
+  $('oa-award-info').textContent=item.desc;
+  awardLeft=4;
+  if(settings.awardSound)beep(1319,.19,'sine',.047);
+ }
+ if(node.hidden)node.hidden=false;
+ awardLeft=Math.max(0,awardLeft-dt);
+ node.classList.toggle('leaving',awardLeft<.26);
+ if(!awardLeft)node.hidden=true;
+}
+
  function checkAchievements(){let newOne=[];if(!saveBlocked&&getLevel(profile)>profile.lastRewardLevel){
  const old=profile.lastRewardLevel,checkpoint=getLevel(profile),count=levelInfo((checkpoint-1)*15).level-levelInfo((old-1)*15).level;
  profile.lastRewardLevel=checkpoint;profile.rewardDebt+=(checkpoint-old-count)*5;
  if(count){earn(count*5);notify('⬆ Nível '+level()+'! +'+(count*5)+' tokens');}
- }for(const a of achievements)if(a.ok(profile)&&!profile.ach.includes(a.id)){profile.ach.push(a.id);newOne.push(a.n)}let n=skins.filter(s=>s.req(profile)).length;if(n>recentSkinCount){recentSkinCount=n;notify('🔓 Skin desbloqueada!');beep(1050,.18,'triangle')}else if(newOne.length){notify('🏆 '+newOne.join(' · '));beep(900,.17,'triangle')}const saved=save();refreshMeta();return saved;}
+ }for(const a of achievements)if(a.ok(profile)&&!profile.ach.includes(a.id)){profile.ach.push(a.id);newOne.push(a)}let n=skins.filter(s=>s.req(profile)).length;if(n>recentSkinCount){recentSkinCount=n;notify('🔓 Skin desbloqueada!');beep(1050,.18,'triangle')}
+ const saved=save();
+ if(saved&&newOne.length)awardQueue.push(...newOne);
+ refreshMeta();return saved;
+}
 const spriteBounds=new Map();
 function getSpriteBounds(s,im){
  if(spriteBounds.has(s.i))return spriteBounds.get(s.i);
@@ -663,6 +796,7 @@ function selectTab(tab){if(status==='playing'||status==='recovering')pause();roo
  for(const k of Object.keys(powers))$('oa-use-'+k).addEventListener('click',()=>activatePower(k));
 $('oa-random-map').addEventListener('click',()=>{if(!canWrite())return;profile.map=-1;save();renderMaps();if(status==='menu'){curMap=Math.floor(Math.random()*maps.length);preview();refreshMeta()}else notify('O mapa inicial será aleatório.');});
 function setScreen(next){
+ if(next!=='menu'){endConcert();$('oa-jazz-status').textContent=''}
  root.dataset.screen=next;if(next==='game')window.scrollTo?.(0,0);
  $('oa-main-menu').hidden=next!=='menu';
  $('oa-game-view').hidden=next==='menu';
@@ -694,7 +828,8 @@ function applyEffects(){
  slider.disabled=!canReflect;slider.value=intensity;
  $('oa-reflections-label').textContent=canReflect?intensity+'%':'Alto ou superior';
  $('trail-choice').disabled=!fx.particles||!settings.animation;
- $('trail-hint').textContent=profile.secrets.length+'/9 secretas · '+(reducedMotion.matches?'Movimento reduzido no sistema.':!enabled?'O Batata desativa os efeitos de movimento.':!fx.particles||!settings.animation?'Ative partículas e animação para ver o rastro.':'O rastro aparece a cada impulso.');
+ $('trail-hint').textContent=profile.secrets.length+'/'+secretList.length+' secretas · '+(reducedMotion.matches?'Movimento reduzido no sistema.':!enabled?'O Batata desativa os efeitos de movimento.':!fx.particles||!settings.animation?'Ative partículas e animação para ver o rastro.':'O rastro aparece a cada impulso.');
+ root.dataset.jazzLight=fx.lights?'on':'off';root.dataset.jazzNotes=fx.particles?'on':'off';
  slider.setAttribute('aria-valuetext',canReflect?intensity+'%':'Desativado neste perfil');
 }
 reducedMotion.addEventListener?.('change',()=>{applyEffects();if(root.dataset.screen==='game')render()});
@@ -735,6 +870,7 @@ function applySettings(){
  $('oa-quality').value=settings.quality;$('oa-theme').value=settings.theme;root.dataset.theme=settings.theme;
  $('oa-mv').value=settings.musicVolume;$('oa-mv-label').textContent=settings.musicVolume+'%';$('oa-track').value=settings.track;soundtrack();
  $('oa-setting-sound').checked=settings.sound;
+ $('oa-award-sound').checked=settings.awardSound;
  $('oa-volume').value=settings.volume;
  $('oa-volume-label').textContent=settings.volume+'%';
 
@@ -754,6 +890,7 @@ function applySettings(){
 }
 $('trail-choice').addEventListener('change',e=>{settings.trail=e.target.value;applySettings()});
 function openSettings(){
+ $('oa-jazz-status').textContent='';
  if(status==='playing'||status==='recovering')pause();
  applySettings();
  if(!$('oa-settings').open)$('oa-settings').showModal();
@@ -763,7 +900,7 @@ $('oa-menu-settings').addEventListener('click',openSettings);
 $('oa-game-settings').addEventListener('click',openSettings);
 $('oa-settings-close').addEventListener('click',closeSettings);
 $('oa-settings-done').addEventListener('click',closeSettings);
-$('oa-settings-defaults').addEventListener('click',()=>{settings={...settingsDefaults,tutorialDone:settings.tutorialDone};applySettings();});
+$('oa-settings-defaults').addEventListener('click',()=>{endConcert(false,false);settings={...settingsDefaults,tutorialDone:settings.tutorialDone};applySettings();});
 $('oa-difficulty').addEventListener('change',e=>{settings.difficulty=e.target.value;applySettings()});
 $('oa-quality').addEventListener('change',e=>{settings.quality=e.target.value;applySettings()});
 $('oa-theme').addEventListener('change',e=>{settings.theme=e.target.value;applySettings()});
@@ -773,7 +910,7 @@ $('oa-reflections').addEventListener('input',e=>{
  applyEffects();saveSettings();
  if(root.dataset.screen==='game')render();
 });
-for(const [id,key] of [['oa-lights','lights'],['oa-ambient','ambient'],['oa-transition','transition'],['oa-setting-sound','sound'],['oa-particles','particles'],['oa-guide','guide'],['oa-tracking','tracking'],['oa-show-fps','showFPS'],['oa-wasd','wasd'],['tap-fly','tapFly'],['oa-touch-pad','touchPad'],['oa-show-hitbox','showHitbox']]){
+for(const [id,key] of [['oa-lights','lights'],['oa-ambient','ambient'],['oa-transition','transition'],['oa-award-sound','awardSound'],['oa-setting-sound','sound'],['oa-particles','particles'],['oa-guide','guide'],['oa-tracking','tracking'],['oa-show-fps','showFPS'],['oa-wasd','wasd'],['tap-fly','tapFly'],['oa-touch-pad','touchPad'],['oa-show-hitbox','showHitbox']]){
  $(id).addEventListener('change',e=>{settings[key]=e.target.checked;applySettings();if(key==='sound'&&settings.sound)beep(550,.12,'triangle')});
 }
 $('oa-volume').addEventListener('input',e=>{settings.volume=Number(e.target.value);$('oa-volume-label').textContent=settings.volume+'%';saveSettings()});
@@ -797,7 +934,7 @@ for(const [id,key] of [['oa-resolution','resolution'],['oa-window','windowWidth'
  mascotReactionUntil=performance.now()+1250;mascot.classList.add(kind);$('oa-mascot-spark').hidden=false;beep(kind==='surprised'?465:720,.12,'triangle',.045);}
  function endDrag(e){if(!drag||e&&e.pointerId!==undefined&&e.pointerId!==drag.id)return;const id=drag.id,moved=drag.moved,thrown=moved&&performance.now()-drag.motionAt<150&&drag.motionSpeed>1.05;drag=null;mascot.classList.remove('dragging');if(mascot.hasPointerCapture?.(id))mascot.releasePointerCapture(id);resetMascot();if(e?.type==='pointerup'&&!mascotSleeping){if(thrown)mascotReact(true);else if(!moved)mascotFun('surprised');}}
  mascot.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();mascotPat();}else if(['KeyC','KeyD','KeyG','KeyB','KeyP'].includes(e.code)){e.preventDefault();e.stopPropagation();mascotKey(e.code);}});
- function mascotKey(code){if(code==='KeyC')sleepMascot();else if(code==='KeyP')mascotPat();else if(code==='KeyD')mascotFun('dance');else if(code==='KeyG')mascotFun('spin');else if(code==='KeyB')mascotFun('bow');}
+ function mascotKey(code){if(concert)endConcert();if(code==='KeyC')sleepMascot();else if(code==='KeyP')mascotPat();else if(code==='KeyD')mascotFun('dance');else if(code==='KeyG')mascotFun('spin');else if(code==='KeyB')mascotFun('bow');}
  for(const [id,code] of [['oa-help-pat','KeyP'],['oa-help-nap','KeyC'],['oa-help-dance','KeyD'],['oa-help-spin','KeyG'],['oa-help-bow','KeyB']])$(id).addEventListener('click',()=>mascotKey(code));
  $('oa-help-close').addEventListener('click',()=>setMascotHelp(false));
  mascot.addEventListener('pointerenter',()=>mascotHover=true);mascot.addEventListener('pointerleave',()=>mascotHover=false);
@@ -813,7 +950,7 @@ for(const [id,key] of [['oa-resolution','resolution'],['oa-window','windowWidth'
  });
  window.addEventListener?.('blur',()=>{endDrag();heldKeys.clear();mascotHover=false;});
 function trackMascot(e){
- if(drag||mascotSleeping||!settings.animation||!settings.tracking||root.dataset.screen!=='menu'||e.pointerType==='touch'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+ if(concert||drag||mascotSleeping||!settings.animation||!settings.tracking||root.dataset.screen!=='menu'||e.pointerType==='touch'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
  const r=$('oa-main-menu').getBoundingClientRect(),x=clamp((e.clientX-r.left-r.width/2)/(r.width/2),-1,1),yy=clamp((e.clientY-r.top-r.height/2)/(r.height/2),-1,1);
  const a=settings.animation/2;moveMascot(x*31*a,yy*21*a,x*7*a);
 }
@@ -1164,6 +1301,10 @@ document.addEventListener('keydown',e=>{
   settings.keys=next;listening='';applySettings();return;
  }
  if(e.repeat||['input','select','textarea'].includes(e.target?.tagName?.toLowerCase()))return;
+ if(root.dataset.screen==='menu'&&code==='KeyJ'){
+  e.preventDefault();toggleJazz();return;
+ }
+ if(concert&&code==='Escape'){e.preventDefault();endConcert();return}
  const k=settings.keys;
  if(root.dataset.screen==='menu'&&mascotHover&&['KeyP','KeyC','KeyD','KeyG','KeyB'].includes(code)){e.preventDefault();mascotKey(code);return}
  if(code===k.voice){e.preventDefault();voice(profile.skin);return}
@@ -1666,6 +1807,8 @@ function render(){ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);let m
 function tick(now){
  if(!last)last=now;
  const elapsed=Math.max(0,now-last),dt=Math.min(.12,elapsed/1000);last=now;fade(dt);
+ tickAwards(dt);
+ if(scoldUntil&&now>=scoldUntil){scoldUntil=0;root.classList.remove('jazz-mad')}
  if(status==='playing'){
   accumulator+=dt;
   const fixed=1/120;
