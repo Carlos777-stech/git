@@ -1,3 +1,10 @@
+# V4.7.0 · Plantão no Ninho
+
+- A base é a V4.6.1, incluindo a arte de troféu desse patch. Os assets novos são locais. A imagem da Galinha Batman e os clipes vieram do material enviado. A nova skin usa um recorte do cão com a banana completada. O boné foi redesenhado em SVG sobre o mascote.
+- O perfil público ganha o identificador estável 31 para Salsicha Split e o segredo vigia. A edição autenticada mantém seu contrato anterior. Os identificadores antigos, as regras do Cofre, a economia, as chaves de armazenamento, as colisões e a física do voo continuam iguais.
+- Um diálogo nativo isola o teclado e impede cliques no menu enquanto a cena está aberta. A vigia usa um reprodutor temporário e as regras de pausa da rádio e do show. O contador de aura dura só enquanto a cena está aberta. A fila de conquistas aguarda o fechamento.
+- Os clipes H.264 são carregados um por vez e sem faixa de áudio. A vinheta e o retrato também só são solicitados sob demanda. O navegador precisa ter suporte a MP4/H.264. O servidor deve entregar os novos arquivos junto com o HTML e o JavaScript.
+
 # V4.6.0 · Natal no Ninho
 
 - Base V4.5.1. Alterações em index.html, style.css, game.js e jazz.css, mais cofre.css e assets/natal.svg. Os arquivos do bot, o cálculo das recompensas, as faixas musicais e a simulação do voo foram preservados.

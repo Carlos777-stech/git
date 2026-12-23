@@ -28,8 +28,10 @@
   <link rel="stylesheet" href="style.css?v=4.6.0">
   <link rel="stylesheet" href="segredos.css?v=4.6.0">
   <link rel="stylesheet" href="jazz.css?v=4.6.0">
+  <link rel="stylesheet" href="carinho.css?v=4.7.0">
   <link rel="stylesheet" href="cofre.css?v=4.6.0">
-  <script src="game.js?v=4.6.1" defer></script>
+  <link rel="stylesheet" href="noite.css?v=4.7.0">
+  <script src="game.js?v=4.7.0" defer></script>
   <script src="settings-tabs.js?v=4.6.0" defer></script>
   <script src="segredos.js?v=4.6.0" defer></script>
 </head>
@@ -42,7 +44,7 @@
     <div class="oa-main-layout">
       <div class="oa-main-copy">
         <div class="oa-titleblock">
-          <h1>Orbital <span class="oa-logo-dot">·</span><span class="oa-animals">Animals</span></h1>
+          <h1 id="oa-logo-secret" role="button" tabindex="0" aria-label="Orbital Animals. Toque três vezes para uma surpresa.">Orbital <span class="oa-logo-dot">·</span><span class="oa-animals">Animals</span></h1>
           <p class="oa-tagline">A gravidade é coisa séria. Os bichos, nem tanto.</p>
         </div>
         <nav class="oa-main-actions" aria-label="Ações principais">
@@ -53,10 +55,76 @@
         </nav>
       </div>
       <div class="oa-mascot-area" id="oa-mascot-area">
+        <button type="button" id="oa-moon" aria-label="Investigar a lua">
+          <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="currentColor" d="M27 5a19.5 19.5 0 1 0 16 25A16 16 0 0 1 27 5Z"/>
+            <path fill="#fff6cb" d="m36 5 2 7 6 2-6 2-2 7-2-7-6-2 6-2Z"/>
+          </svg>
+        </button>
         <div class="oa-orbit" aria-hidden="true"></div><div class="oa-orbit oa-orbit-second" aria-hidden="true"></div>
         <button type="button" class="oa-planet" id="oa-planet-help" title="Descubra o Senhor Cachecol" aria-label="Dicas do Senhor Cachecol" aria-expanded="false" aria-controls="oa-mascot-help"></button><span class="oa-floating-star oa-fs-one" aria-hidden="true">✦</span><span class="oa-floating-star oa-fs-two" aria-hidden="true">✧</span>
         <div class="oa-mascot-shadow" aria-hidden="true"></div><div id="oa-mascot-bed" class="oa-mascot-bed" aria-hidden="true" hidden></div>
-        <div class="oa-mascot-track" id="oa-mascot-track" tabindex="0" role="button" aria-label="Senhor Cachecol"><img id="oa-mascot" src="assets/mascote.webp" alt="Pássaro amarelo de nariz humano e cachecol cinza, mascote do jogo" draggable="false"><div id="oa-dizzy" class="oa-dizzy" hidden aria-hidden="true"><span>🐤</span><span>🐦</span><span>🐥</span></div><img id="oa-anger" class="oa-anger" src="assets/icons/anger.webp" alt="" aria-hidden="true" draggable="false" hidden><div id="oa-pat-hearts" class="oa-pat-hearts" hidden aria-hidden="true"><span>♡</span><span>💛</span><span>♡</span></div><div id="oa-mascot-spark" class="oa-mascot-spark" hidden aria-hidden="true">✦ ✧ ✦</div><div id="oa-mascot-zzz" class="oa-mascot-zzz" hidden aria-hidden="true">z Z Z</div></div>
+        <div class="oa-mascot-track" id="oa-mascot-track" tabindex="0" role="button" aria-label="Senhor Cachecol">
+        <div class="oa-pat-model">
+          <img id="oa-mascot" src="assets/mascote.webp" alt="Pássaro amarelo de nariz humano e cachecol cinza, mascote do jogo" draggable="false">
+          <svg class="oa-pat-look" display="none" viewBox="0 0 760 760" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="patFaceBounds"><path d="M278 65H504Q526 102 525 139Q542 192 517 240L470 305H411L274 198Z"/></clipPath>
+              <radialGradient id="patFace">
+                <stop offset=".56" stop-color="#edd388"/><stop offset="1" stop-color="#e3bf72" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="patCheek">
+                <stop stop-color="#ff7373" stop-opacity=".84"/><stop offset="1" stop-color="#fb7c7d" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="patCrown" x2=".32" y2="1">
+                <stop stop-color="#ffed77"/><stop offset=".42" stop-color="#ffcc31"/><stop offset="1" stop-color="#db870f"/>
+              </linearGradient>
+              <radialGradient id="patBlue" cx=".76" cy=".18" r=".95">
+                <stop stop-color="#537aff"/><stop offset=".58" stop-color="#2846c4"/><stop offset="1" stop-color="#15175d"/>
+              </radialGradient>
+              <radialGradient id="patRed" cx=".42" cy=".34" r=".78">
+                <stop stop-color="#ff775c"/><stop offset=".45" stop-color="#fa3b42"/><stop offset="1" stop-color="#ac1427"/>
+              </radialGradient>
+              <linearGradient id="patBill" x2=".12" y2="1">
+                <stop stop-color="#114c41"/><stop offset=".48" stop-color="#23845a"/><stop offset="1" stop-color="#38b471"/>
+              </linearGradient>
+            </defs>
+            <!-- O enquadramento quadrado acompanha a foto mesmo quando o menu muda de proporção. -->
+            <g class="oa-pat-face" clip-path="url(#patFaceBounds)">
+              <ellipse cx="359" cy="131" rx="80" ry="49" fill="url(#patFace)"/>
+              <ellipse cx="495" cy="129" rx="52" ry="43" fill="url(#patFace)"/>
+              <ellipse cx="332" cy="172" rx="57" ry="30" fill="url(#patCheek)"/>
+              <ellipse cx="505" cy="168" rx="29" ry="23" fill="url(#patCheek)"/>
+              <path d="M331 136Q355 103 386 135M477 133Q496 102 511 132" fill="none" stroke="#3e221f" stroke-linecap="round" stroke-width="10"/>
+              <path d="M315 167l-5 11m21-12-6 12m21-12-6 11m159-13-4 9m15-10-3 9" stroke="#ffe8bc" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="oa-pat-cap" transform="rotate(-4 396 46)">
+              <path d="M267 73Q353 125 521 88L517 54Z" fill="#7d471e" opacity=".27"/>
+              <path d="M253 77Q251-62 379-73Q503-72 525 54Q420 106 253 77Z" fill="url(#patBlue)"/>
+              <path d="M308 85Q316-28 379-73Q461-42 459 77Q376 93 308 85Z" fill="url(#patCrown)"/>
+              <path d="M379-73Q476-71 527 56Q511 68 457 80Q457-24 379-73Z" fill="url(#patRed)"/>
+              <path d="M264 24Q300-53 379-73Q310-69 275-20Z" fill="url(#patRed)"/>
+              <path d="M309 83Q317-28 379-72Q456-26 457 78" fill="none" stroke="#873730" stroke-opacity=".54" stroke-width="3"/>
+              <path d="M260 68Q382 88 520 49M315 81Q324-29 379-67Q447-21 451 79" fill="none" stroke="#fff8c4" stroke-width="2.5" stroke-dasharray="6 5" opacity=".55"/>
+              <path d="M307 85Q421 92 525 54Q579 58 574 80Q568 105 488 107Q380 110 307 85Z" fill="#134132"/>
+              <path d="M307 84Q429 86 525 53Q580 56 574 75C565 105 390 111 307 84Z" fill="url(#patBill)"/>
+              <path d="M340 87Q470 108 554 79Q572 72 554 64" stroke="#abf7a0" stroke-width="2" stroke-dasharray="6 4" opacity=".65" fill="none"/>
+              <path d="M379-75V-110" stroke="#573624" stroke-width="6"/>
+              <path d="M378-76V-107" stroke="#ffee9c" stroke-width="2.5"/>
+              <ellipse cx="379" cy="-74" rx="11" ry="7" fill="url(#patBlue)"/>
+              <circle cx="379" cy="-88" r="6" fill="url(#patCrown)"/>
+              <g transform="translate(379 -104) rotate(-5) scale(1 .29)">
+                <g class="oa-pat-rotor">
+                  <path d="M0 0C-38-5-77-45-103-10C-114 18-51 26 0 0Z" fill="#394ed4" stroke="#8295ff" stroke-width="2"/>
+                  <path d="M0 0C38 5 77 45 103 10C114-18 51-26 0 0Z" fill="#425dff"/>
+                  <path d="M40-9Q80-22 100 2" fill="none" stroke="#98c6ff" stroke-width="6" stroke-linecap="round"/>
+                </g>
+              </g>
+              <circle cx="379" cy="-110" r="7" fill="url(#patCrown)"/>
+            </g>
+          </svg>
+        </div>
+        <div id="oa-dizzy" class="oa-dizzy" hidden aria-hidden="true"><span>🐤</span><span>🐦</span><span>🐥</span></div><img id="oa-anger" class="oa-anger" src="assets/icons/anger.webp" alt="" aria-hidden="true" draggable="false" hidden><div id="oa-pat-hearts" class="oa-pat-hearts" hidden aria-hidden="true"><span>♡</span><span>💛</span><span>♡</span></div><div id="oa-mascot-spark" class="oa-mascot-spark" hidden aria-hidden="true">✦ ✧ ✦</div><div id="oa-mascot-zzz" class="oa-mascot-zzz" hidden aria-hidden="true">z Z Z</div></div>
         <div id="oa-jazz" hidden>
           <svg viewBox="0 0 600 400" role="group" aria-label="Jazz Night. Senhor Cachecol no saxofone, Bolotinha ao piano e três mini Cachecóis na plateia.">
             <defs>
@@ -166,7 +234,7 @@
 <div class="oa-quick-actions"><button id="oa-radio" type="button">♫ Ativar música</button><button id="oa-next-menu" type="button" title="Próxima faixa" aria-label="Próxima faixa"><svg class="oa-menu-glyph" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5v14l11-7zM16 5h3v14h-3z"/></svg></button><button id="oa-menu-vault" type="button"><img src="assets/icons/egg.webp" class="oa-ui-icon oa-icon-egg" alt="" draggable="false"> Cofre</button><button type="button" id="oa-natal-shortcut" title="Tema de Natal · disponível até 6 de janeiro" aria-pressed="false" hidden><svg aria-hidden="true" width="18" height="20" viewBox="0 0 20 22"><path fill="#ffd880" d="M8 16h4v5H8zM10 0l1 2h2l-1.6 1.5L12 6l-2-1-2 1 .6-2.5L7 2h2z"/><path fill="#89e5bd" d="M10 4l6 7h-2l5 7H1l5-7H4z"/><path stroke="#fff5d7" d="m6 11 7-2m-9 7 11-3"/></svg><span id="oa-natal-label">Natal</span></button></div><div class="oa-lobby-stats">
       <div><span>Recorde</span><strong id="oa-menu-best">0</strong></div>
       <div><span>Estrelas</span><strong id="oa-menu-stars">0</strong></div>
-      <div><span>Skins</span><strong id="oa-menu-skins">5/30</strong></div>
+      <div><span>Skins</span><strong id="oa-menu-skins">5/31</strong></div>
       <div><span>Tokens ✦</span><strong id="oa-menu-tokens">0</strong></div><div class="oa-level"><span id="oa-level-label">Nível 1</span><div class="oa-level-track"><div id="oa-level-fill"></div></div><small id="oa-level-detail">0/45 XP</small></div>
     </div>
   </section>
@@ -262,6 +330,26 @@
   </section>
 </div>
   </section>
+  <dialog id="oa-night" aria-labelledby="oa-watch-name">
+    <button id="oa-night-close" type="button" aria-label="Voltar ao menu" autofocus>×</button>
+    <section id="oa-watch" hidden>
+      <img id="oa-watch-art" width="707" height="1000" alt="Galinha de vigia sob um facho de luz com o sinal do galinheiro">
+      <button id="oa-signal" type="button" aria-label="Acender o sinal e ganhar aura"></button>
+      <div class="vigia-caption">
+        <span id="oa-aura" aria-live="polite">Toque no sinal</span>
+        <h2 id="oa-watch-name">Galinha Batman</h2>
+        <p id="oa-watch-line">O crime não dorme. Ela também não.</p>
+      </div>
+    </section>
+    <section id="oa-cinema" hidden>
+      <header aria-live="polite"><span id="oa-film-number"></span><h2 id="oa-film-title"></h2></header>
+      <video id="oa-film" muted playsinline preload="none" controls></video>
+      <footer><button type="button" id="oa-film-prev" aria-label="Vídeo anterior">←</button>
+      <button type="button" id="oa-film-replay">Rever</button>
+      <button type="button" id="oa-film-next" aria-label="Próximo vídeo">→</button></footer>
+    </section>
+  </dialog>
+
   <aside id="oa-award" hidden role="status" aria-live="polite" aria-atomic="true">
     <span id="oa-award-icon" aria-hidden="true"></span>
     <div><small id="oa-award-kind"></small><strong id="oa-award-title"></strong><span id="oa-award-info"></span></div>
@@ -342,7 +430,7 @@
       </div>
     </section>
     <section role="tabpanel" id="prefs-about" aria-labelledby="prefs-tab-about" hidden>
-      <div class="prefs-about"><img src="assets/mascote.webp" alt="" width="84" height="84"><div><h3>Orbital <span>· Animals</span></h3><p>V4.6.1 · Carlos777-stech</p></div></div>
+      <div class="prefs-about"><img src="assets/mascote.webp" alt="" width="84" height="84"><div><h3>Orbital <span>· Animals</span></h3><p>V4.7.1 · Carlos777-stech</p></div></div>
       <p class="oa-privacy-note">O progresso fica neste navegador. O GitHub Pages registra o endereço IP por segurança. Os links do Discord abrem um serviço externo.</p>
       <details class="oa-mixer"><summary>Créditos e licenças</summary><p>Os efeitos do jogo são sintetizados. As músicas são de artistas independentes, obtidas no Free Music Archive.</p><p>Faixas dedicadas ao domínio público em <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>. Conversão para MP3 compacto, nivelamento de volume, fades no player e reprodução contínua. Sem endosso dos artistas.</p><ul class="oa-music-credits"><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/single/nouvelle-vague/">nouvelle vague.</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/quiet-music/esperanza-linda-aflicao/">(esperanza) linda aflição.</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/sax-and-piano-free-track/">Sax and Piano (free track)</a> — Maarten Schellekens</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/2-jazz/">2 (jazz)</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/art-flower/all-that-jazz/art-flower-find-yours-dreams/">Art Flower - Find Yours Dreams</a> — Art Flower</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/nightowl/in-the-morning/">in the morning</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/rock-montage/classic/">Classic</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/night-driving/">Night Driving</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/dream-pop/">Dream Pop</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/bassic/make-funk/">Make Funk</a> — HoliznaCC0</li></ul>Fontes Nunito e Caveat · SIL OFL. Licenças na pasta assets/fonts.</details>
     </section>

@@ -1,0 +1,59 @@
+/* Pequenas pistas no céu e no ponto do logotipo. */
+#orbital-aviary #oa-moon {
+ position:absolute;z-index:5;top:1%;left:1%;width:44px;height:44px;display:grid;place-items:center;
+ color:#ffe49f;background:transparent;border:0;padding:0;box-shadow:none;border-radius:50%;
+}
+#orbital-aviary #oa-moon svg {filter:drop-shadow(0 0 6px #ffe49f77);pointer-events:none}
+#orbital-aviary #oa-moon:is(:hover,:focus-visible){background:#92c8ff1f;color:#c3edff}
+#orbital-aviary #oa-logo-secret {cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;width:fit-content}
+#oa-logo-secret[data-taps] .oa-logo-dot {color:#ffd785;text-shadow:0 0 12px #ffc57b}
+#oa-logo-secret[data-taps="2"] .oa-logo-dot {color:#ffaddc;text-shadow:0 0 18px #ff78dd}
+#orbital-aviary #oa-night {
+ position:fixed;inset:0;margin:auto;border:1px solid #98d2ff44;border-radius:22px;
+ padding:0;background:#090f1b;color:#f1fbff;width:fit-content;max-width:96vw;max-height:96vh;
+ max-height:96dvh;box-shadow:0 22px 80px #0009;overscroll-behavior:contain;
+}
+#oa-night::backdrop {background:radial-gradient(ellipse at 46% 29%,#143151d9,#030512f7 82%)}
+#orbital-aviary #oa-night-close {
+ position:absolute;z-index:3;top:10px;right:10px;display:grid;place-items:center;
+ width:44px;height:44px;border-radius:50%;padding:0;background:#080f1dbc;color:#fff;
+ border:1px solid #d6ebff5c;font:400 26px/1 system-ui;
+}
+#orbital-aviary #oa-night-close:hover {background:#315170}
+#oa-watch {position:relative;width:min(90vw,63vh,480px);width:min(90vw,63dvh,480px);container-type:inline-size}
+#oa-watch-art {width:100%;height:auto;display:block;aspect-ratio:707/1000}
+#orbital-aviary #oa-signal {
+ position:absolute;top:25%;left:18%;transform:translate(-50%,-50%);width:28%;aspect-ratio:1;
+ min-width:44px;min-height:44px;border:1px solid #dffbffa6;
+ box-shadow:0 0 15px 3px #beedff88;border-radius:50%;background:transparent;padding:0;
+}
+#orbital-aviary #oa-signal:active {box-shadow:0 0 42px 14px #beedffde;background:#ebfaff5c}
+#orbital-aviary #oa-signal:focus-visible {outline:3px solid #fff;outline-offset:5px}
+#oa-watch .vigia-caption {
+ position:absolute;inset:auto 0 0;text-align:center;padding:10% 0 6%;background:linear-gradient(transparent,#020610e8 66%);
+ font:700 clamp(11px,3.6cqw,16px)/1.25 Nunito,system-ui,sans-serif;color:#bfdaed;pointer-events:none;
+}
+#orbital-aviary #oa-watch-name {margin:1.5% 0;font:700 13cqw/1 Caveat,cursive;color:#f4fbff;letter-spacing:-.03em}
+#oa-watch p {margin:0}
+#oa-aura, #oa-film-number {font:800 .82em/1.3 Nunito,system-ui,sans-serif;color:#a5edff;text-transform:uppercase;letter-spacing:.16em}
+#oa-cinema {width:min(92vw,510px);background:linear-gradient(140deg,#22283f,#121829)}
+#oa-cinema header {padding:16px 62px 12px 20px;font-size:14px}
+#orbital-aviary #oa-film-title {font:800 clamp(18px,5vw,24px)/1.15 Nunito,system-ui,sans-serif;color:white;margin:4px 0 0}
+#oa-film {display:block;width:100%;height:min(100vw,510px,64vh);height:min(100vw,510px,64dvh);object-fit:contain;background:#000}
+#oa-cinema footer {padding:12px;display:flex;gap:10px;justify-content:center}
+#orbital-aviary #oa-cinema button {min-width:48px;min-height:44px;padding:5px 14px;font-size:18px}
+#orbital-aviary #oa-film-replay {font-size:15px;background:#bee8fe;color:#111c34}
+@media(max-height:480px){
+ #oa-film {height:calc(94dvh - 145px)}
+ #oa-cinema header {padding-top:10px}
+ #oa-cinema footer {padding:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #orbital-aviary:not([data-animation="0"],[data-quality=batata]) #oa-night[open],
+ #orbital-aviary:not([data-animation="0"],[data-quality=batata]) #oa-night[open]::backdrop {animation:oa-dusk .42s ease-out both}
+ #orbital-aviary:not([data-animation="0"],[data-quality=batata]) #oa-signal::before {
+  content:"";position:absolute;inset:0;border:1px solid #dcfaff;border-radius:50%;animation:oa-ping 2.6s ease-out infinite
+ }
+}
+@keyframes oa-dusk {from{opacity:0}to{opacity:1}}
+@keyframes oa-ping {from{transform:scale(1);opacity:.95}to{transform:scale(1.45);opacity:0}}

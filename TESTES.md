@@ -1,3 +1,14 @@
+# V4.7.0 · Plantão no Ninho
+
+A base foi a V4.6.1. Testes locais em Chromium sem GPU, com teclado, mouse e toque emulado. Não houve publicação nem teste em aparelho físico.
+
+- Abertura, foco, fechamento e tamanho das cenas em 1366 × 738, 390 × 844, 320 × 580 e 844 × 390. Nenhum clipe, imagem da vigia ou vinheta foi requisitado antes da interação correspondente.
+- Carinho, comandos pela esfera, boné, giro, cochilo, Jazz Night, óculos, animações desativadas e perfil Batata. Verificação do enquadramento em seis tamanhos.
+- Rádio fixa, música local e Jazz Night pausam durante a vigia. Testes com rádio desligada, aba oculta simulada, fim natural da vinheta, repetição pelo sinal e 12 aberturas e fechamentos rápidos. Nenhuma sobreposição de faixas. A conquista apareceu na saída e foi mantida uma única vez após recarregar.
+- O cinema abriu por toque e teclado. Todos os clipes reproduziram com a música anterior. A pausa manual continuou após a troca de aba simulada. A saída removeu a fonte do vídeo.
+- O Salsicha Split ficou bloqueado com 47 portais e disponível com 48. Seleção persistente, som, voo em Batata e Alto Plus, compatibilidade com o ID antigo da Galinha Banana, coleção histórica e versão autenticada simulada.
+- 28 grupos de regressão em Node com DOM simulado, incluindo trajetória das 31 skins. Conferência de migração de saldo, cristais e inventário. Os 12 grupos do Cofre passaram com dados simulados e os 74 exemplos de voo deram resultados iguais em JS e Python. Os 12 mapas foram exercitados nos cinco perfis gráficos. Nenhuma interação com o Discord real.
+
 # V4.6.0 · Natal no Ninho
 
 Verificações locais sobre a base V4.5.1. Chromium sem GPU, com janelas de desktop e emulação de toque. Os testes de lógica usam Node com DOM simulado e o motor Python do Cofre com armazenamento, relógio e configuração simulados. Nenhum crédito foi enviado ao Discord. Não houve medição de FPS em aparelho físico.

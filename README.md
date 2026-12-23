@@ -1,5 +1,14 @@
-# Orbital · Animals — V4.6.0
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 43 conquistas e loja de poderes e rastros. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+# Orbital · Animals — V4.7.1
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 31 skins, 12 mapas, 44 conquistas e loja de poderes e rastros. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## V4.7.1 · Plantão no Ninho
+
+- **Carinho.** Passe o mouse sobre o Senhor Cachecol e pressione P. No celular, abra a esfera e toque em Carinho. O Senhor Cachecol mantém a boca original, fecha os olhos e ganha bochechas rosadas e um boné de hélice por 2,4 segundos. A esfera fecha ao escolher uma reação.
+- **Salsicha Split.** Passe por 48 portais no total e selecione a skin na coleção. O progresso anterior conta. O tamanho visual foi ajustado e a área de colisão é a mesma dos demais bichos.
+- **A guardiã do Ninho.** Toque na lua à esquerda do mascote. O menu escurece e a Galinha Batman aparece. Toque no sinal da galinha para ganhar aura e veja o que acontece a cada cinco toques. A aura some ao fechar e não vale moeda. A galinha aparece só nessa cena. A conquista secreta entra na fila de avisos na primeira ativação.
+- **Trilha da vigia.** A cena pausa a rádio ou o Jazz Night e toca uma vinheta autoral quando o volume permite. Depois que a vinheta acabar, toque no sinal para repeti-la. Ao sair, a música anterior continua do mesmo ponto. Desligar a rádio mantém a cena silenciosa, exceto durante um show iniciado manualmente.
+- **Cine Ninho.** Toque três vezes em Orbital Animals em até 2,2 segundos. Com o título em foco, Enter ou Espaço também funcionam. As setas trocam o curta. Os vídeos não têm áudio e preservam a música que estiver tocando. Feche as cenas com × ou Esc.
+- A edição pública tem 32 conquistas comuns e 12 secretas. Mestre da Órbita continua exigindo os oito segredos originais. A versão autenticada mantém a lista de skins e conquistas compatível com o serviço privado. Preserve a pasta e o endereço do site para manter o progresso do visitante.
 
 ## V4.6.0 · Natal no Ninho
 
@@ -140,13 +149,13 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o patch V4.6.0 sobre a pasta do repositório V4.5.1. Mescle a pasta assets e preserve o restante do projeto, incluindo .git e os arquivos do bot. Confira alterações locais antes de substituir arquivos.
-3. Teste localmente e, se tudo estiver certo:
+2. Extraia o patch V4.7.1 sobre a pasta do repositório V4.6.1 ou V4.7.0. Mescle a pasta assets e preserve o restante do projeto, incluindo .git e os arquivos do bot. Confira alterações locais antes de substituir arquivos.
+3. Teste localmente. Confira a lista antes de fazer o commit.
 ```bash
 git status
-git add -- index.html game.js style.css jazz.css cofre.css assets/natal.svg README.md TESTES.md AUDITORIA.md
+git add -- index.html game.js carinho.css noite.css assets/galinha-batman.webp assets/personagens-10.webp assets/music/vigia.mp3 assets/cinema/gato.mp4 assets/cinema/treino.mp4 assets/cinema/banho.mp4 README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
 git --no-pager diff --cached --stat
-git commit -m "Orbital Animals V4.6.0 - Natal no Ninho"
+git commit -m "Orbital Animals V4.7.1 - Plantão no Ninho"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Antes de reverter, leia a seção de compatibilidade do progresso e preserve os backups. A V4.4.4 mantém o envelope, mas introduz o checkpoint economyStars; leia a compatibilidade antes de qualquer downgrade. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.

@@ -1,4 +1,4 @@
-# Orbital · Animals — música e efeitos (V4.4.1)
+# Orbital · Animals — música e efeitos (V4.7.0)
 
 A Rádio Orbital usa dez gravações independentes obtidas nas páginas individuais do Free Music Archive em 19/12/2026. Todas as páginas consultadas identificavam a gravação como **CC0 1.0 Universal (dedicação ao domínio público)**. Consulte a [licença CC0](https://creativecommons.org/publicdomain/zero/1.0/). Créditos são mantidos voluntariamente no jogo, neste arquivo e nos metadados dos MP3. Não há endosso dos artistas. A indicação de CC0 não assegura que direitos de terceiros inexistam nem garante ausência de reivindicações automáticas.
 
@@ -14,6 +14,10 @@ A Rádio Orbital usa dez gravações independentes obtidas nas páginas individu
 | oa7.mp3 | Night Driving | HoliznaCC0 | Lo-fi | [Página da gravação](https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/night-driving/) |
 | oa8.mp3 | Dream Pop | HoliznaCC0 | Lo-fi | [Página da gravação](https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/dream-pop/) |
 | oa9.mp3 | Make Funk | HoliznaCC0 | Jazz funk | [Página da gravação](https://freemusicarchive.org/music/holiznacc0/bassic/make-funk/) |
+
+## Plantão no Ninho · V4.7.0
+
+A vinheta instrumental de suspense em `assets/music/vigia.mp3` foi gerada com IA para esta cena, com edição de entrada, final e ambiência. É uma composição separada da rádio. Não usa gravações de filmes. A descrição CC0 das dez faixas da rádio aplica-se apenas às faixas da tabela. Os três clipes enviados pelo responsável do projeto foram exportados sem áudio.
 
 ## Alterações de áudio
 
