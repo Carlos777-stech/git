@@ -126,7 +126,7 @@ const allowed=k=>typeof k==='string'&&/^(Key[A-Z]|Digit[0-9]|Space)$/.test(k);
 const validKeys=obj=>obj&&typeof obj==='object'&&Object.keys(obj).length===Object.keys(defaults).length&&Object.keys(defaults).every(k=>allowed(obj[k]))&&new Set(Object.values(obj)).size===Object.keys(defaults).length;
 const keyLabel=k=>k==='Space'?'Espaço':k.replace(/^(Key|Digit)/,'');
 
-const settingsDefaults={keys:{...defaults},difficulty:'classic',quality:'auto',awardSound:true,lights:true,ambient:true,transition:true,reflectionHigh:35,reflectionPlus:65,sound:true,volume:60,musicVolume:35,track:"auto",musicEdition:0,musicResume:"auto",particles:true,guide:true,tracking:true,animation:2,resolution:'auto',customWidth:960,windowWidth:'auto',fpsLimit:'auto',showFPS:false,wasd:true,touchPad:false,showHitbox:false,tutorialDone:false,theme:'orbital',tapFly:false,trail:'map'};
+const settingsDefaults={keys:{...defaults},difficulty:'classic',quality:'auto',awardSound:true,lights:true,ambient:true,transition:true,reflectionHigh:35,reflectionPlus:65,sound:true,volume:60,musicVolume:35,track:"auto",musicEdition:0,musicResume:"auto",particles:true,guide:true,tracking:true,animation:2,resolution:'auto',customWidth:960,windowWidth:'auto',fpsLimit:'auto',showFPS:false,wasd:true,touchPad:false,showHitbox:false,tutorialDone:false,theme:'orbital',previousTheme:'orbital',tapFly:false,trail:'map'};
 const secretList=[
  ['encore','Só mais uma!','Faça o Senhor Cachecol dançar, girar e agradecer.','🎩'],
  ['dream','Cinco minutinhos','Deixe o mascote dormir por 5 minutos com o menu visível.','🌙'],
@@ -151,6 +151,13 @@ const legacyKey='bichos-orbita-v1',legacySettingsKey='orbital-animals-settings-v
 const isRecord=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=(v,max=1000000000)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+// Purchase prices are also used when verifying the persisted expense ledger.
+const trailCatalog={
+ bubble:{name:'Bolhas',price:90,colors:['#7decff','#bdafea','#9affe3'],bg:'#174157'},
+ love:{name:'Carinho',price:130,colors:['#ff809e','#ffb0e8','#ffceaf'],bg:'#663250'},
+ notes:{name:'Jazz',price:180,colors:['#ffdb89','#faac65','#fff0ba'],bg:'#603950'},
+ comet:{name:'Cometa',price:240,colors:['#ad93ff','#8ce9ff','#fff3a5'],bg:'#443377'}
+};
 const previousPrices={rage:30,speed:18,mini:45,slow:26};
 const prices=newEconomy?{rage:58,speed:24,mini:48,slow:34}:previousPrices;
 const starTokenReward=newEconomy?2:4;
@@ -194,7 +201,15 @@ function cleanProfile(raw,legacy=false){
  // Prior purchases may coexist with the new price table; old stock is not repriced.
  const minStockCost=Object.keys(previousPrices).reduce((a,k)=>a+previousPrices[k]*p.inventory[k],0);
  const maxStockCost=Object.keys(prices).reduce((a,k)=>a+(hasEconomy?prices[k]:previousPrices[k])*p.inventory[k],0);
- if(p.purchases!==p.powersUsed+stock||p.broken>p.powersUsed*5||p.spent<minStockCost+18*p.powersUsed||p.spent>maxStockCost+(hasEconomy?Math.max(...Object.values(prices)):45)*p.powersUsed)return null;
+ let powerSpent=p.spent;
+ if(newEconomy&&own(raw,'trails')){
+  const ids=raw.trails;
+  if(!hasEconomy||!Array.isArray(ids)||ids.length>Object.keys(trailCatalog).length||
+     new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!own(trailCatalog,id)))return null;
+  p.trails=ids.slice();
+  for(const id of ids)powerSpent-=trailCatalog[id].price;
+ }
+ if(p.purchases!==p.powersUsed+stock||p.broken>p.powersUsed*5||powerSpent<minStockCost+18*p.powersUsed||powerSpent>maxStockCost+(hasEconomy?Math.max(...Object.values(prices)):45)*p.powersUsed)return null;
  p.visited=Array.isArray(raw.visited)?[...new Set(raw.visited.slice(0,64).filter(i=>int(i,maps.length-1)))]:[];
  p.ach=Array.isArray(raw.ach)?[...new Set(raw.ach.slice(0,64).filter(x=>typeof x==='string'&&x.length<=32))]:[];
  if(own(raw,'eggs')&&!int(raw.eggs)||own(raw,'dry')&&!int(raw.dry,2))return null;
@@ -240,10 +255,28 @@ try{
  if(isRecord(cfg))for(const k of Object.keys(settingsDefaults))if(own(cfg,k))settings[k]=cfg[k];
 }catch(e){}
 let localFiles=[],localURL='',localIndex=-1,localResume='auto';
-function trailAllowed(t){return t==='map'||t==='gold'&&profile.secrets.length>=6||t==='aurora'&&profile.secrets.length>=2}
+function trailAllowed(t){return !!profile.trails?.includes(t)||t==='map'||t==='gold'&&profile.secrets.length>=6||t==='aurora'&&profile.secrets.length>=2}
+// A one-off season, using Brasília time even on devices in other zones.
+const standardThemes=['orbital','oceano','floresta','sorvete','noturno','solar'];
+const adventStart=Date.UTC(2026,11,23,3),adventEnd=Date.UTC(2027,0,7,3);
+function christmasOpen(now=Date.now()){return now>=adventStart&&now<adventEnd}
+function chooseTheme(name){
+ if(name==='natal'&&settings.theme!=='natal')settings.previousTheme=settings.theme;
+ settings.theme=name;
+ applySettings();
+}
+function updateSeason(){
+ const open=christmasOpen(),active=settings.theme==='natal';
+ $('oa-natal-option').disabled=$('oa-natal-option').hidden=!open;
+ $('oa-natal-shortcut').hidden=!open;
+ $('oa-natal-shortcut').setAttribute('aria-pressed',String(active));
+ $('oa-natal-label').textContent=active?'Sair do Natal':'Natal';
+}
 function normalizeSettings(){
+ if(!standardThemes.includes(settings.previousTheme))settings.previousTheme='orbital';
+ if(settings.theme==='natal'&&!christmasOpen())settings.theme=settings.previousTheme;
  if(!validKeys(settings.keys))settings.keys={...defaults};
- for(const [k,values] of Object.entries({theme:['orbital','oceano','floresta','sorvete','noturno','solar'],difficulty:['practice','classic','turbo'],quality:['auto','batata','low','medium','high','plus'],resolution:['auto','640','960','1280','1600','1920','custom'],windowWidth:['auto','640','800','960','1280','1440'],fpsLimit:['auto','30','60','120']}))if(!values.includes(settings[k]))settings[k]=settingsDefaults[k];
+ for(const [k,values] of Object.entries({theme:[...standardThemes,'natal'],difficulty:['practice','classic','turbo'],quality:['auto','batata','low','medium','high','plus'],resolution:['auto','640','960','1280','1600','1920','custom'],windowWidth:['auto','640','800','960','1280','1440'],fpsLimit:['auto','30','60','120']}))if(!values.includes(settings[k]))settings[k]=settingsDefaults[k];
  settings.animation=[0,1,2,3].includes(settings.animation)?settings.animation:2;
  settings.customWidth=Number.isFinite(settings.customWidth)?Math.max(480,Math.min(1920,Math.round(settings.customWidth/16)*16)):960;
  if(!trailAllowed(settings.trail))settings.trail='map';
@@ -302,10 +335,77 @@ function badge(n){
  if(typeof Path2D!=='undefined'){const p=new Path2D(paths4[n%8]);b.lineJoin='round';b.lineWidth=4;b.strokeStyle='#28183b';b.stroke(p);b.fillStyle=g;b.fill(p);b.lineWidth=1.25;b.strokeStyle='#fff8';b.stroke(p)}
  else {b.fillStyle=g;b.fillRect(10,10,28,28)}return c
 }
+// Silhueta e gravação em uma grade de 48 unidades. O ID mantém o desenho
+// estável ao filtrar, ordenar ou ocultar as conquistas do show.
+const medalArt={
+ first:['#ffad87','M6 27Q7 10 24 4Q41 10 42 27L35 23L30 28L24 23L18 28L12 23ZM5 31L12 28L18 33L24 28L30 33L36 28L43 31Q39 44 24 44Q9 44 5 31Z','M17 16v1M31 16v1M22 19l2 2 2-2'],
+ five:['#81eac5','M4 20L43 5L30 43L21 28L10 35L12 24Z','M12 24L35 12L21 28'],
+ ten:['#8cceff','M11 40A8 8 0 0 1 10 24Q11 13 22 15Q26 3 36 7Q43 10 40 22Q50 34 37 40Z','M16 30L25 21L34 30M25 22V36'],
+ fifteen:['#ffd16b','M4 13L15 21L24 5L33 21L44 13L39 39H9Z','M10 33H38M24 19L28 24L24 29L20 24Z'],
+ twenty:['#ff8ca4','M12 4L24 17L36 4H44L33 22A14 14 0 1 1 15 22L4 4Z','M16 21Q24 15 32 21M24 24L26 28L31 29L27 32L28 37L24 34L20 37L21 32L17 29L22 28Z'],
+ star:['#ffec78',paths4[6]],
+ star8:['#95edff','M17 11Q19 25 31 28Q19 30 17 44Q14 30 3 28Q14 25 17 11ZM33 3Q35 12 43 14Q35 16 33 25Q31 16 24 14Q31 12 33 3ZM38 30L43 36L38 42L33 36Z'],
+ star30:['#bfabff','M4 12L11 5L18 12L12 20ZM26 32L34 23L43 32L34 41ZM4 36L9 30L14 36L9 42ZM31 11L37 4L44 11L37 18Z M10 16L13 16L11 32L8 32ZM15 11H35V14H15ZM13 34L29 31V34L13 37ZM36 14H39L37 28H34Z'],
+ maps:['#84f0bb','M4 11L17 5L31 11L44 5V37L31 43L17 37L4 43Z','M17 6V36M31 12V41M8 24L13 17M21 21L27 27M35 23L40 15'],
+ tenruns:['#9bcafa','M34 13A15 15 0 0 0 9 22L3 21A21 21 0 0 1 38 8L43 4V21H26ZM14 35A15 15 0 0 0 39 26L45 27A21 21 0 0 1 10 40L5 44V27H22Z'],
+ total50:['#ffb3c9','M5 10H43V38H5Z','M6 12L24 27L42 12M6 36L18 23M42 36L30 23'],
+ allmaps:['#76e1cd','M4 24A20 20 0 1 0 44 24A20 20 0 1 0 4 24Z','M24 5C10 13 10 35 24 43C38 35 38 13 24 5ZM5 24H43M9 13Q24 17 39 13M9 35Q24 31 39 35'],
+ turbo10:['#ff915f','M5 27L12 17L20 17Q27 5 43 5Q43 21 31 28V36L21 43L19 33L15 29ZM4 44Q5 34 11 34Q15 42 4 44Z','M15 28L20 17M20 33L31 28M26 17A5 5 0 1 0 36 17A5 5 0 1 0 26 17Z'],
+ level5:['#b6b8ff','M3 18L24 6L45 18L38 22V35Q24 43 10 35V22Z','M10 22L24 29L38 22M43 20V33'],
+ total100:['#82d9ff','M37 14A16 16 0 1 1 11 34Q-5 39 9 24A16 16 0 0 1 37 14Q53 9 39 24Z','M9 25Q-1 42 33 23Q47 14 37 15M13 35Q29 32 39 24'],
+ token100:['#ffc663','M10 14Q10 5 24 5Q38 5 38 14V32Q38 42 24 42Q10 42 10 32Z','M11 14C11 23 37 23 37 14M11 21C11 30 37 30 37 21M11 28C11 37 37 37 37 28M20 13L25 11'],
+ shop:['#f9aece','M9 15H39L43 42H5ZM15 15V12A9 9 0 0 1 33 12V15H28V12A4 4 0 0 0 20 12V15Z','M16 21V22M32 21V22M18 29Q24 36 30 29'],
+ rage5:['#ff835d','M23 4Q37 12 33 22Q37 20 38 15Q54 42 24 44Q1 43 9 20Q11 24 16 24Q14 15 23 4Z','M16 41Q13 34 24 25Q34 34 31 41'],
+ powers10:['#ffe679','M28 3L10 27H21L17 45L38 17H27ZM4 8L12 13L9 17ZM36 35L41 31L44 41Z'],
+ level10:['#90e5d3','M24 4L42 10V23Q41 36 24 44Q7 36 6 23V10Z','M24 12L27 19L35 20L29 26L30 33L24 29L18 33L19 26L13 20L21 19Z'],
+ galaxy:['#cb9dff','M43 25Q30 49 12 39Q2 32 8 22Q6 34 17 32Q31 30 29 21Q27 16 21 18Q31 9 40 15Q46 20 43 25ZM5 19Q17 -1 36 8Q22 8 17 18Q13 27 22 27Q13 33 7 29Q2 26 5 19Z'],
+ collector100:['#83caff','M6 42L22 21L23 12L30 13L35 5L38 13L45 15L39 21L39 30L31 27L25 31Z M4 26L15 14L18 18ZM22 44L33 32L37 36Z','M22 21L31 27'],
+ collection:['#ff95b5','M9 34Q9 28 19 22Q24 18 29 22Q39 28 39 34Q38 43 29 40Q24 38 19 40Q10 43 9 34ZM12 10A5 7 0 1 0 22 10A5 7 0 1 0 12 10ZM26 10A5 7 0 1 0 36 10A5 7 0 1 0 26 10ZM3 21A4 6 0 1 0 11 21A4 6 0 1 0 3 21ZM37 21A4 6 0 1 0 45 21A4 6 0 1 0 37 21Z'],
+ skinbanana:['#ffed77','M5 29Q30 40 33 8L40 5L39 13Q48 44 19 42Q6 41 5 29Z','M11 35Q35 40 38 15M32 11L39 13'],
+ skingalo:['#b7e886','M23 12Q15 3 7 6Q10 15 19 15Q16 21 10 25Q-2 44 24 44Q48 44 38 25Q32 20 31 15Q30 12 27 12L32 5L27 3Z','M17 28v1M30 28v1M21 32l3 3 3-3'],
+ skincavalo:['#ffba70','M6 8L17 5L19 14Q8 34 24 34Q40 34 29 14L31 5L42 8L40 14Q52 44 24 44Q-4 44 8 14Z','M8 14L18 12M30 12L40 14M10 23V24M38 23V24M14 34L15 35M34 34L33 35'],
+ jet4:['#ff8c86','M4 34A21 21 0 1 1 44 34L36 33A13 13 0 1 0 12 33ZM19 35L35 19L28 38Q22 45 19 35Z','M24 9V14M10 16L14 20M38 16L34 20'],
+ bank4:['#fbd16d','M5 19Q5 8 16 8H32Q43 8 43 19V40H5Z','M6 23H19V31H29V23H42M19 24V20H29V24M13 17V10M35 17V10'],
+ rage4:['#ff945e','M9 17L21 5L43 25L30 38L22 30L10 43L4 37L17 24Z','M14 19L24 9M28 33L38 23'],
+ sky4:['#88e4d3','M4 22A19 19 0 0 1 42 22V35H26V44H18V35H4Z','M5 35V20Q14 1 23 20V35M8 24H18M28 25V12H38V18H28'],
+ nova4:['#ff9ccd','M24 3L28 15L42 6L34 20L45 24L34 28L42 42L28 33L24 45L20 33L6 42L14 28L3 24L14 20L6 6L20 15Z','M24 18L29 24L24 30L19 24Z'],
+ encore:['#bfacff','M8 7H40L35 31Q53 34 39 40Q24 44 9 40Q-5 34 13 31Z','M12 23Q24 27 36 23M13 31Q24 35 35 31'],
+ dream:['#93c2ff','M27 4C-4 4 -3 44 24 44Q39 44 44 28Q17 37 27 4ZM36 5L38 11L44 14L38 16L36 22L34 16L28 14L34 11Z'],
+ line:['#ff829d',paths4[4],'M7 22H16L21 16L26 30L30 22H41'],
+ cosmos:['#7ed6eb','M9 5H36Q40 5 40 9V39Q40 43 36 43H9Z','M14 7V41M19 34H35M19 20A8 8 0 1 0 35 20A8 8 0 1 0 19 20ZM19 20H35M27 12Q21 20 27 28Q33 20 27 12'],
+ banana5:['#ffda70','M21 7H28L27 18Q29 27 44 30Q40 39 26 30L21 43L13 39L20 29Q12 34 4 28Q16 26 21 17Z','M21 14H27M21 22L20 28M26 22V30'],
+ century:['#8fe5ef','M5 39Q23 3 43 4Q44 24 12 40L4 44Z','M8 40L35 12M20 27V18M26 21H35M17 30H24'],
+ ice:['#a0d6ff','M7 5H23L25 18Q27 22 38 22Q45 22 43 33H7ZM10 33H15V38H31V33H36V38L43 36Q43 43 34 43H6V38H10Z','M16 12H23M17 18H25M19 24H28'],
+ echo:['#a9e996','M5 15L33 39Q13 49 5 15ZM15 42L22 32L26 36L27 44H13ZM18 19L20 14L25 18L21 23ZM20 4Q41 4 44 26L39 26Q37 10 20 9ZM29 16Q35 19 35 26L30 27L26 20Z'],
+ jazz:['#ffc466','M16 7Q31 0 34 13L37 30Q40 44 23 44Q10 44 9 30L4 24L23 20L19 29Q19 36 24 35Q29 35 27 28L26 13L17 12Z','M10 30L19 28M28 17L34 16M29 23L35 22'],
+ solo:['#cebeff','M4 10H44V38H4Z','M14 11V37M24 11V37M34 11V37M12 11V24H16V11M32 11V24H36V11'],
+ master:['#ffd079','M24 2L30 9L40 8L39 18L46 24L39 30L40 40L30 39L24 46L18 39L8 40L9 30L2 24L9 18L8 8L18 9Z','M12 19L19 23L24 15L29 23L36 19L33 31H15Z']
+};
+function achievementIcon(a){
+ if(a.icon==='🏆')return uiIcon('🏆');
+ const art=medalArt[a.id];
+ if(!art||typeof Path2D==='undefined')return document.createTextNode(a.icon||'✦');
+ const [color,shape,detail]=art;
+ const c=document.createElement('canvas');
+ c.width=c.height=96;
+ c.style.width=c.style.height='34px';
+ c.style.display='block';
+ c.setAttribute('aria-hidden','true');
+ const ctx=c.getContext('2d'),outline=new Path2D(shape);
+ ctx.scale(2,2);
+ const glow=ctx.createLinearGradient(6,1,35,47);
+ glow.addColorStop(0,'#fffada');glow.addColorStop(.56,color);glow.addColorStop(1,'#8956bb');
+ ctx.lineJoin=ctx.lineCap='round';
+ ctx.lineWidth=4;ctx.strokeStyle='#28183b';ctx.stroke(outline);
+ ctx.fillStyle=glow;ctx.fill(outline);
+ ctx.lineWidth=1.15;ctx.strokeStyle='#fff9';ctx.stroke(outline);
+ if(detail){ctx.lineWidth=2.8;ctx.strokeStyle='#342246da';ctx.stroke(new Path2D(detail))}
+ return c;
+}
 for(const [id,n,label,key,goal] of [['skinbanana','Primeira bicada · Galinha Banana HD','portais atravessados','total',3],
- ['skingalo','Pera aí! · Galopera','estrelas coletadas','stars',8],
+ ['skingalo','Pera aí! · Galopêra','estrelas coletadas','stars',8],
  ['skincavalo','Galope nas nuvens · Cavalelha','mapas visitados','visited',5],
- ['jet4','Sem freio','portais no recorde Turbo','turboBest',18],['bank4','Tesouro da Lua','tokens acumulados','tokensEarned',500],['rage4','Desmonta-tudo','portais quebrados','broken',20],['sky4','Correio intergaláctico','portais atravessados','total',250],['nova4','Supernova','estrelas coletadas','stars',200]]){
+ ['jet4','Sem freio','portais no recorde Turbo','turboBest',18],['bank4','Tesouro da Lua','tokens acumulados','tokensEarned',500],['rage4','Desmonta-tudo','portais quebrados','broken',20],['sky4','Entrega expressa','portais atravessados','total',250],['nova4','Supernova','estrelas coletadas','stars',200]]){
  achievements.push({id,n,desc:goal+' '+label,key,goal,ok:p=>progress4(p,key)>=goal})
 }
 for(const [id,n,desc,icon] of secretList)achievements.push({id,n,desc,icon,secret:true,ok:p=>p.secrets.includes(id)});
@@ -709,8 +809,7 @@ function tickAwards(dt){
   node.classList.toggle('is-secret',!!item.secret);
   $('oa-award-kind').textContent=item.secret?'Conquista secreta desbloqueada!':'Conquista desbloqueada!';
   const icon=$('oa-award-icon');
-  if(item.icon==='🏆')icon.replaceChildren(uiIcon('🏆'));
-  else icon.textContent=item.icon||'✦';
+  icon.replaceChildren(achievementIcon(item));
   $('oa-award-title').textContent=item.n;
   $('oa-award-info').textContent=item.desc;
   awardLeft=4;
@@ -775,19 +874,144 @@ function refreshHud(){
  $('oa-ach-detail').textContent=profile.ach.length+' de '+achievements.length+' desbloqueados';
 }
 function refreshMeta(){refreshHud();if(root.dataset.screen!=='collection')return;renderSkins();renderAchievements();renderMaps();renderShop();renderPets();}
-function renderSkins(){const holder=$('oa-skins');holder.replaceChildren();skins.forEach(s=>{const i=s.i;let b=document.createElement('button');let unlocked=s.req(profile);b.className='oa-skin'+(i===profile.skin?' current':'')+(!unlocked?' locked':'');b.type='button';b.setAttribute('aria-label',s.n+' — '+(unlocked?'disponível':s.desc));b.setAttribute('aria-pressed',String(i===profile.skin));const c=document.createElement('canvas');c.width=110;c.height=100;let title=document.createElement('strong');title.textContent=s.n;let sm=document.createElement('small');sm.textContent=i===profile.skin?'EM USO':unlocked?'EQUIPAR':'🔒 '+s.desc;b.append(c,title,sm);holder.append(b);drawSkin(c.getContext('2d'),s,0,0,110,100);b.addEventListener('click',()=>{voice(i);if(status==='playing'||status==='recovering')pause();if(!unlocked){$('oa-skin-detail').textContent=s.n+' · desbloqueie: '+s.desc;return}if(!canWrite())return;profile.skin=i;save();$('oa-skin-detail').textContent=s.n+(sound&&settings.volume?' · selecionado':' · ative FX para ouvir');renderSkins();updateAvatar();holder.children[skins.findIndex(item=>item.i===i)]?.focus?.();});});}
+function renderSkins(){const holder=$('oa-skins');holder.replaceChildren();skins.forEach(s=>{const i=s.i;let b=document.createElement('button');let unlocked=s.req(profile);b.className='oa-skin'+(i===profile.skin?' current':'')+(!unlocked?' locked':'');b.type='button';b.setAttribute('aria-label',s.n+' — '+(unlocked?'disponível':s.desc));b.setAttribute('aria-pressed',String(i===profile.skin));const c=document.createElement('canvas');c.width=110;c.height=100;let title=document.createElement('strong');title.textContent=s.n;let sm=document.createElement('small');sm.textContent=i===profile.skin?'EM USO':unlocked?'EQUIPAR':'🔒 '+s.desc;b.append(c,title,sm);holder.append(b);drawSkin(c.getContext('2d'),s,0,0,110,100);b.addEventListener('click',()=>{voice(i);if(status==='playing'||status==='recovering')pause();if(!unlocked){$('oa-skin-detail').textContent=s.n+' · desbloqueie: '+s.desc;return}if(!canWrite())return;profile.skin=i;save();$('oa-skin-detail').textContent=s.n+(sound&&settings.volume?' · selecionado':' · ative FX para ouvir');renderSkins();renderTrailShop();updateAvatar();holder.children[skins.findIndex(item=>item.i===i)]?.focus?.();});});}
 const goals4={first:['runs',1],five:['best',5],ten:['best',10],fifteen:['best',15],twenty:['best',20],thirty:['best',30],star:['stars',1],star8:['stars',8],star30:['stars',30],maps:['visited',5],tenruns:['runs',10],total50:['total',50],allmaps:['visited',7],turbo10:['turboBest',10],level5:['level',5],total100:['total',100],token100:['tokensEarned',100],shop:['purchases',1],rage5:['broken',5],powers10:['powersUsed',10],level10:['level',10],galaxy:['visited',12],collector100:['stars',100],collection:['skins',skins.length]};
 let filter4='all';
 $('filter4').addEventListener('change',e=>{filter4=e.target.value;renderAchievements()});
-function renderAchievements(){const holder=$('oa-achievements');holder.replaceChildren();for(const a of [...achievements].sort((a,b)=>Number(profile.ach.includes(a.id))-Number(profile.ach.includes(b.id)))){
- if(filter4==='open'&&profile.ach.includes(a.id)||filter4==='done'&&!profile.ach.includes(a.id))continue;
- if(filter4==='secret'&&!a.secret)continue;
- if(a.secret){const done=profile.ach.includes(a.id),card=el4('div',null,'oa-ach mystery'+(done?' complete':'')),t=el4('div');t.append(el4('b',done?a.n+' ✓':'???'),el4('small',done?a.desc:'Conquista secreta'));card.append(el4('i',done?a.icon:'🔒'),t);holder.append(card);continue}
- let d=document.createElement('div');d.className='oa-ach'+(profile.ach.includes(a.id)?' complete':'');let i=document.createElement('i');i.append(a.icon==='🏆'?uiIcon('🏆'):badge(achievements.indexOf(a)+4));let t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');b.textContent=a.n+(profile.ach.includes(a.id)?' ✓':'');s.textContent=a.desc;t.append(b,s);const [key,goal]=goals4[a.id]||[a.key,a.goal];const val=key==='level'?level():key==='skins'?skins.filter(u=>u.req(profile)).length:progress4(profile,key);s.textContent=a.desc+' · '+Math.min(goal,val)+'/'+goal;t.append(meter4(val,goal));d.append(i,t);holder.append(d)}if(!holder.children.length)holder.append(el4('p',filter4==='done'?'Complete um voo para começar.':'Tudo desbloqueado!'))}
+function renderAchievements(){
+ const holder=$('oa-achievements'),earned=new Set(profile.ach);
+ const cards=document.createDocumentFragment();
+ const sorted=[...achievements].sort((a,b)=>Number(earned.has(a.id))-Number(earned.has(b.id)));
+ for(const a of sorted){
+  const done=earned.has(a.id);
+  if(filter4==='open'&&done||filter4==='done'&&!done||filter4==='secret'&&!a.secret)continue;
+  const hidden=a.secret&&!done;
+  const card=el4('div',null,'oa-ach'+(a.secret?' mystery':'')+(done?' complete':''));
+  const icon=el4('i'),text=el4('div');
+  icon.append(hidden?'🔒':achievementIcon(a));
+  const title=el4('b',hidden?'???':a.n+(done?' ✓':''));
+  const desc=el4('small',hidden?'Conquista secreta':a.desc);
+  text.append(title,desc);
+  if(!a.secret){
+   const [key,goal]=goals4[a.id]||[a.key,a.goal];
+   const val=key==='level'?level():key==='skins'?skins.filter(u=>u.req(profile)).length:progress4(profile,key);
+   desc.textContent+=' · '+Math.min(goal,val)+'/'+goal;
+   text.append(meter4(val,goal));
+  }
+  card.append(icon,text);
+  cards.append(card);
+ }
+ if(!cards.childElementCount)cards.append(el4('p',filter4==='done'?'Complete um voo para começar.':'Tudo desbloqueado!'));
+ holder.replaceChildren(cards);
+}
 function renderMaps(){const holder=$('oa-maps');holder.replaceChildren();maps.forEach((m,i)=>{let b=document.createElement('button');b.className='oa-map'+(profile.map===i?' selected':'');b.style.background='linear-gradient(145deg,'+m.sky[0]+','+m.dark+')';let e=document.createElement('em');e.textContent=m.emoji;let s=document.createElement('span');s.textContent=m.n;b.append(e,s);b.addEventListener('click',()=>{if(!canWrite())return;profile.map=i;save();renderMaps();if(status==='menu'){curMap=i;preview();refreshMeta();}else notify('Mapa inicial definido para a próxima partida.');});holder.append(b)});$('oa-random-map').style.borderColor=profile.map===-1?'var(--lime)':'var(--line)';}
 function selectTab(tab){if(status==='playing'||status==='recovering')pause();root.querySelectorAll('.oa-tab').forEach(x=>{x.classList.toggle('active',x.dataset.tab===tab);x.setAttribute('aria-selected',String(x.dataset.tab===tab))});['skins','pets','achievements','maps','shop','vault'].forEach(x=>$('oa-'+x+'-panel').hidden=x!==tab);if(tab==='pets')renderPets();if(tab==='vault')renderVault();}
  root.querySelectorAll('.oa-tab').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
- function renderShop(){$('oa-shop-rules').textContent='Ganhe 1 token por portal, '+starTokenReward+' por estrela confirmada e 5 por nível. Use os poderes durante o voo; não há compras com dinheiro real.';const holder=$('oa-shop-items');holder.replaceChildren();for(const [key,p] of Object.entries(powers).sort((a,b)=>a[1].price-b[1].price)){const card=document.createElement('div');card.className='oa-shop-card '+key;const icon=document.createElement('div');icon.className='oa-shop-icon';icon.append(badge(Object.keys(powers).indexOf(key)));const name=document.createElement('h3');name.textContent=p.name;const desc=document.createElement('p');desc.textContent=p.desc;const stock=document.createElement('small');stock.textContent='Na mochila · '+profile.inventory[key]+' / 99';const buy=document.createElement('button');buy.className='primary';buy.textContent=profile.inventory[key]>=99?'Mochila cheia':profile.tokens<p.price?'✦ '+p.price+' · Faltam '+(p.price-profile.tokens):'Comprar · ✦ '+p.price;buy.disabled=writerPending||saveBlocked||profile.tokens<p.price||profile.inventory[key]>=99;buy.addEventListener('click',()=>buyPower(key));card.append(icon,name,desc,stock,meter4(profile.tokens,p.price),buy);holder.append(card);}const link=el4('button','Meus pets do Discord →','petslink');link.addEventListener('click',()=>selectTab('pets'));holder.append(link);}
+// The same small vector stamps are used for the shop preview and the flight.
+// Keep this ledger separate from consumable counts and Discord rewards.
+function drawStamp(c,kind,i,x,y,size){
+ const colors=trailCatalog[kind].colors;
+ c.save();
+ c.translate(x,y);c.scale(size,size);
+ c.fillStyle=colors[i%colors.length];c.strokeStyle=c.fillStyle;
+ c.lineCap='round';c.lineWidth=.22;
+ c.beginPath();
+ switch(kind){
+  case 'bubble':
+   c.arc(0,0,.84,0,Math.PI*2);c.stroke();
+   c.beginPath();c.strokeStyle='#fff';c.arc(0,0,.48,3.55,4.5);c.stroke();break;
+  case 'love':
+   c.moveTo(0,.92);c.bezierCurveTo(-2,-.26,-.65,-1.56,0,-.54);
+   c.bezierCurveTo(.65,-1.56,2,-.26,0,.92);c.fill();break;
+  case 'notes':
+   c.rotate(i%2?.22:-.13);c.ellipse(-.3,.53,.48,.35,-.32,0,Math.PI*2);c.fill();
+   c.beginPath();c.moveTo(.06,.52);c.lineTo(.06,-1);c.quadraticCurveTo(.83,-.85,.73,-.32);c.stroke();break;
+  case 'comet':
+   for(let j=0;j<10;j++){
+    const a=Math.PI*j/5-1.57,r=j%2?.48:1.06;
+    c.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+   }
+   c.closePath();c.fill();break;
+ }
+ c.restore();
+}
+function previewTrail(id){
+ const preview=el4('canvas',null,'oa-trail-sample');preview.width=400;preview.height=132;
+ preview.setAttribute('aria-hidden','true');
+ const c=preview.getContext('2d');
+ const bg=c.createLinearGradient(0,0,400,132);
+ bg.addColorStop(0,'#121329');bg.addColorStop(1,trailCatalog[id].bg);
+ c.fillStyle=bg;c.fillRect(0,0,400,132);
+ for(let i=0;i<34;i++){
+  c.fillStyle=i%4?'#ffffff40':'#fff9';
+  c.fillRect((i*117.8)%400,(i*46.4)%132,2,2);
+ }
+ for(let i=0;i<10;i++){
+  c.globalAlpha=.33+i*.071;
+  drawStamp(c,id,i,23+i*29,72+Math.sin(i*.81)*21+(i%2?9:-9),5+i*1.1);
+ }
+ c.globalAlpha=1;drawSkin(c,skinNow(),285,14,104,104);
+ return preview;
+}
+function equipTrail(id,purchased=false){
+ if(!trailAllowed(id))return;
+ settings.trail=id;
+ applySettings();
+ if(purchased)renderShop();else renderTrailShop();
+ const name=id==='map'?'Rastro do mapa':trailCatalog[id].name;
+ $('oa-trail-message').textContent=name+(purchased?' comprado e equipado.':' equipado.');
+}
+function buyTrail(id){
+ if(!newEconomy||!own(trailCatalog,id)||!canWrite()||profile.trails?.includes(id))return;
+ const price=trailCatalog[id].price;
+ if(profile.tokens<price)return;
+ const before=profile;
+ try{
+  // A pre-purchase snapshot is useful if the player rolls back to 4.5.1.
+  const backup=saveKey+':pre-trails-v460';
+  if(!before.trails?.length&&!localStorage.getItem(backup)){
+   const current=expectedRaw.find(raw=>decodeSave(raw)?.rev===revision);
+   if(!current)throw new Error('Save indisponível');
+   localStorage.setItem(backup,current);
+  }
+ }catch{
+  $('oa-trail-message').textContent='Não foi possível salvar a cópia de segurança. A compra foi cancelada.';return;
+ }
+ profile={...before,tokens:before.tokens-price,spent:before.spent+price,trails:[...(before.trails||[]),id]};
+ if(!save()){
+  profile=before;
+  $('oa-trail-message').textContent='Não foi possível confirmar a compra. Recarregue para verificar o saldo.';
+  return;
+ }
+ equipTrail(id,true);beep(780,.11);
+}
+function renderTrailShop(){
+ $('oa-trail-store').hidden=!newEconomy;
+ if(!newEconomy)return;
+ $('oa-trail-message').textContent='';
+ const shelf=$('oa-trail-items');shelf.replaceChildren();
+ const balance=profile.tokens;
+ for(const [id,item] of Object.entries(trailCatalog)){
+  const owned=profile.trails?.includes(id),on=settings.trail===id;
+  const card=el4('section',null,'oa-trail-card'),button=el4('button');
+  const cost=item.price;
+  button.type='button';button.disabled=!owned&&(writerPending||saveBlocked||balance<cost);
+  button.className=owned?'':'primary';
+  button.textContent=on?'Em uso · Tirar':owned?'Equipar':balance<cost?'Faltam ✦ '+(cost-balance):'Comprar · ✦ '+cost;
+  button.setAttribute('aria-label',item.name+' · '+button.textContent);
+  button.addEventListener('click',()=>{
+   if(owned)equipTrail(on?'map':id);
+   else buyTrail(id);
+   $('oa-trail-buy-'+id)?.focus?.({preventScroll:true});
+  });
+  button.id='oa-trail-buy-'+id;
+  const head=el4('div',null,'oa-trail-head');
+  head.append(el4('b',item.name),el4('small',owned?(on?'Equipado':'Seu'):'✦ '+cost));
+  card.append(previewTrail(id),head,button);shelf.append(card);
+ }
+}
+
+ function renderShop(){renderTrailShop();$('oa-shop-rules').textContent='Ganhe 1 token por portal, '+starTokenReward+' por estrela confirmada e 5 por nível. Os poderes valem para o recorde assistido. Aguarde 3 s entre os efeitos.';const holder=$('oa-shop-items');holder.replaceChildren();for(const [key,p] of Object.entries(powers).sort((a,b)=>a[1].price-b[1].price)){const card=document.createElement('div');card.className='oa-shop-card '+key;const icon=document.createElement('div');icon.className='oa-shop-icon';icon.append(badge(Object.keys(powers).indexOf(key)));const name=document.createElement('h3');name.textContent=p.name;const desc=document.createElement('p');desc.textContent=p.desc;const stock=document.createElement('small');stock.textContent='Na mochila · '+profile.inventory[key]+' / 99';const buy=document.createElement('button');buy.className='primary';buy.textContent=profile.inventory[key]>=99?'Mochila cheia':profile.tokens<p.price?'✦ '+p.price+' · Faltam '+(p.price-profile.tokens):'Comprar · ✦ '+p.price;buy.disabled=writerPending||saveBlocked||profile.tokens<p.price||profile.inventory[key]>=99;buy.addEventListener('click',()=>buyPower(key));card.append(icon,name,desc,stock,meter4(profile.tokens,p.price),buy);holder.append(card);}const link=el4('button','Meus pets do Discord →','petslink');link.addEventListener('click',()=>selectTab('pets'));holder.append(link);}
  function buyPower(key){const p=own(powers,key)?powers[key]:null;if(!p||!canWrite()||profile.tokens<p.price||profile.inventory[key]>=99)return false;profile.tokens-=p.price;profile.spent+=p.price;profile.inventory[key]++;profile.purchases++;const saved=checkAchievements();$('oa-shop-message').textContent=saved?p.name+' comprado! Use durante a partida.':'Não foi possível confirmar a compra. Recarregue para verificar seu estoque.';return saved;}
  function ensureGates(count=5){const mode=modes[runMode];let pending=0;for(const g of gates)if(!g.passed&&!g.broken)pending++;while(pending++<count){let zz=gates.length?gates[gates.length-1].z+Math.max(runMode==='practice'?10.5:runMode==='turbo'?13.1:12.7,mode.spacing-idSeq*.025):16;gates.push(gate(zz,idSeq++));}}
  function activatePower(key){const p=own(powers,key)?powers[key]:null;if(!p||status!=='playing'||!ranked()||!canWrite()||activePower||powerCooldown>0||profile.inventory[key]<=0||$('oa-settings').open)return false;profile.inventory[key]--;profile.powersUsed++;runAssisted=true;activePower={key,remaining:p.duration,broken:0,dash:0};if(key==='rage'){ensureGates(5);const next=gates.filter(g=>!g.passed&&!g.broken).slice(0,5);activePower.dash=Math.max(modes[runMode].speed,(next[4].z+next[4].thick+.8)/2.78);}
@@ -828,6 +1052,10 @@ function applyEffects(){
  slider.disabled=!canReflect;slider.value=intensity;
  $('oa-reflections-label').textContent=canReflect?intensity+'%':'Alto ou superior';
  $('trail-choice').disabled=!fx.particles||!settings.animation;
+ $('oa-trail-note').textContent=reducedMotion.matches?'Os rastros ficam ocultos com movimento reduzido.':
+  !enabled?'O perfil Batata oculta os rastros. Escolha Baixo ou superior para vê-los.':
+  !fx.particles||!settings.animation?'Ative partículas e animações em Efeitos para ver o rastro durante o voo.':
+  'O rastro aparece a cada impulso.';
  $('trail-hint').textContent=profile.secrets.length+'/'+secretList.length+' secretas · '+(reducedMotion.matches?'Movimento reduzido no sistema.':!enabled?'O Batata desativa os efeitos de movimento.':!fx.particles||!settings.animation?'Ative partículas e animação para ver o rastro.':'O rastro aparece a cada impulso.');
  root.dataset.jazzLight=fx.lights?'on':'off';root.dataset.jazzNotes=fx.particles?'on':'off';
  slider.setAttribute('aria-valuetext',canReflect?intensity+'%':'Desativado neste perfil');
@@ -867,7 +1095,7 @@ function applySettings(){
  $('oa-sound').textContent=sound?'🔊 FX':'🔇 FX';
  $('oa-sound').setAttribute('aria-label',sound?'Desativar efeitos':'Ativar efeitos');
  $('oa-difficulty').value=settings.difficulty;
- $('oa-quality').value=settings.quality;$('oa-theme').value=settings.theme;root.dataset.theme=settings.theme;
+ $('oa-quality').value=settings.quality;$('oa-theme').value=settings.theme;root.dataset.theme=settings.theme;updateSeason();
  $('oa-mv').value=settings.musicVolume;$('oa-mv-label').textContent=settings.musicVolume+'%';$('oa-track').value=settings.track;soundtrack();
  $('oa-setting-sound').checked=settings.sound;
  $('oa-award-sound').checked=settings.awardSound;
@@ -876,6 +1104,10 @@ function applySettings(){
 
  $('oa-guide').checked=settings.guide;
  $('tap-fly').checked=settings.tapFly;
+ for(const id of Object.keys(trailCatalog)){
+  const opt=$('trail-'+id);
+  opt.hidden=opt.disabled=!profile.trails?.includes(id);
+ }
  $('trail-choice').value=settings.trail;
  $('trail-1').disabled=!trailAllowed('aurora');$('trail-2').disabled=!trailAllowed('gold');
 
@@ -888,7 +1120,7 @@ function applySettings(){
  if(status==='menu')runMode=saveBlocked?'practice':settings.difficulty;
  refreshHud();saveSettings();
 }
-$('trail-choice').addEventListener('change',e=>{settings.trail=e.target.value;applySettings()});
+$('trail-choice').addEventListener('change',e=>{settings.trail=e.target.value;applySettings();if(root.dataset.screen==='collection')renderTrailShop()});
 function openSettings(){
  $('oa-jazz-status').textContent='';
  if(status==='playing'||status==='recovering')pause();
@@ -900,10 +1132,23 @@ $('oa-menu-settings').addEventListener('click',openSettings);
 $('oa-game-settings').addEventListener('click',openSettings);
 $('oa-settings-close').addEventListener('click',closeSettings);
 $('oa-settings-done').addEventListener('click',closeSettings);
-$('oa-settings-defaults').addEventListener('click',()=>{endConcert(false,false);settings={...settingsDefaults,tutorialDone:settings.tutorialDone};applySettings();});
+$('oa-settings-defaults').addEventListener('click',()=>{endConcert(false,false);settings={...settingsDefaults,tutorialDone:settings.tutorialDone};applySettings();if(root.dataset.screen==='collection')renderTrailShop();});
 $('oa-difficulty').addEventListener('change',e=>{settings.difficulty=e.target.value;applySettings()});
 $('oa-quality').addEventListener('change',e=>{settings.quality=e.target.value;applySettings()});
-$('oa-theme').addEventListener('change',e=>{settings.theme=e.target.value;applySettings()});
+$('oa-theme').addEventListener('change',e=>chooseTheme(e.target.value));
+$('oa-natal-shortcut').addEventListener('click',()=>chooseTheme(settings.theme==='natal'?settings.previousTheme:'natal'));
+function checkSeason(){
+ if(!christmasOpen()&&settings.theme==='natal')chooseTheme(settings.previousTheme);
+ else updateSeason();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSeason()});
+function scheduleSeason(){
+ const now=Date.now();
+ if(now>=adventEnd)return;
+ const boundary=now<adventStart?adventStart:adventEnd;
+ window.setTimeout(()=>{checkSeason();scheduleSeason()},Math.min(2147483647,boundary-now+50));
+}
+scheduleSeason();
 $('oa-reflections').addEventListener('input',e=>{
  if(fx.rank<3)return;
  settings[reflectionKey()]=Number(e.target.value);
@@ -974,36 +1219,60 @@ const vaultFull=()=>!!vaultLink&&vaultLink.bank>=vaultBankLimit;
 function invalidateVaultCode(message=''){
  $('oa-vault-code').value='';$('oa-vault-copy').disabled=true;$('oa-vault-message').textContent=message;
 }
+// The two portraits share the skin atlas with the collection.
+for(const id of [27,28]){
+ const skin=skins.find(s=>s.i===id);
+ const img=atlasImages[skin.atlas];
+ const paint=()=>drawSkin($('vault-skin-'+id).getContext('2d'),skin,0,0,112,112);
+ if(img.complete)paint();else img.addEventListener?.('load',paint,{once:true});
+}
 function renderVault(){
  const eggs=profile.eggs;
- $('egg-count').textContent='💎 '+eggs+(eggs===1?' Cristal Orbital':' Cristais Orbitais');
- $('egg-meter').value=Math.min(60,eggs);
- $('egg-tip').textContent=(eggs<12?'Capinauta · '+eggs+'/12':eggs<60?'Croissangato · '+eggs+'/60':'As duas skins foram liberadas!')+' · Baús com 40% de chance. Após dois sem Cristais, o próximo é garantido.';
- $('egg-rules').textContent=(vaultLink?.version===3?'Cada portal dá um baú automático de 1 a 8 Ovinhos. ':'Mire nos baús do Voo do Cofre. ')+'Conclua os 6 portais e envie o código ao bot. Até 48 por dia; cofre de 192.';
+ $('egg-count').textContent=eggs+(eggs===1?' Cristal Orbital':' Cristais Orbitais');
+ for(const [id,limit,meter] of [[27,12,'vault-meter-27'],[28,60,'egg-meter']]){
+  $(meter).value=Math.min(limit,eggs);
+  $('vault-goal-'+id).textContent=eggs>=limit?'✓ Liberada':eggs+' / '+limit;
+ }
+ $('egg-tip').textContent=profile.dry===2?'O próximo baú do Clássico ou Turbo tem Cristais garantidos!':'Cada baú tem 40% de chance de dar Cristais. Depois de dois sem Cristais, o próximo é garantido.';
 
  const total=vaultLink?vaultLink.bank+vaultEarned:0;
  const minimum=vaultProof?Math.max(0,total-vaultBankLimit):1;
- $('oa-vault-cap').textContent=vaultLink?(vaultFull()?'Cofre cheio · retire antes de voar':vaultLink.bank+' / '+vaultBankLimit+' guardados'):'Limite de 192 guardados';
+ const canFly=!!vaultLink&&vaultLink.available&&!vaultProof&&!vaultFull();
+ $('vault-guide').hidden=!!vaultLink;
+ $('vault-connected').hidden=!vaultLink;
+ $('vault-actions').hidden=total<=0;
+ $('vault-flight').hidden=!canFly;
+ $('egg-rules').textContent=(vaultLink?.version===3?'Cada portal dá de 1 a 8 Ovinhos. ':'Mire nos baús. ')+'Complete os 6 portais para gerar o código. Até '+vaultLimit+' Ovinhos por dia.';
+ $('oa-vault-cap').textContent=vaultFull()?'Cofre cheio':'de '+vaultBankLimit;
  $('oa-vault-meter').value=vaultLink?Math.min(vaultBankLimit,vaultLink.bank):0;
  $('oa-vault-meter').hidden=!vaultLink;
  $('oa-vault-bank').textContent=vaultLink?String(vaultLink.bank):'—';
  $('oa-vault-pending').textContent=String(vaultEarned);
  $('oa-vault-redeemed').textContent=vaultLink?String(vaultLink.redeemed):'—';
- iconText($('oa-vault-last'),vaultLink&&vaultLink.last?'Último resgate confirmado: '+vaultLink.last+' 🥚':'Nenhum resgate exibido nesta consulta.');
- $('oa-vault-start').disabled=!vaultLink||!vaultLink.available||!!vaultProof||vaultFull();
+ $('oa-vault-last').hidden=!vaultLink?.last;
+ if(vaultLink?.last)iconText($('oa-vault-last'),'Último resgate confirmado · '+vaultLink.last+' 🥚');
+ $('oa-vault-start').disabled=!canFly;
  $('oa-vault-code-all').disabled=!vaultLink||total<=0;
  $('oa-vault-code-part').disabled=!vaultLink||total<=0;
  $('oa-vault-code-store').disabled=!vaultLink||!vaultProof||minimum>0;
- $('oa-vault-quantity').min=String(Math.max(1,minimum));
- $('oa-vault-quantity').max=String(Math.max(1,Math.min(vaultMaxLegacyWithdrawal,total)));
- if(total>0){const q=Number($('oa-vault-quantity').value);if(!Number.isSafeInteger(q)||q<Math.max(1,minimum)||q>total)$('oa-vault-quantity').value=String(Math.max(1,minimum));}
- $('oa-vault-quantity').disabled=!vaultLink||total<=0;
- $('oa-vault-note').textContent=vaultLink?'Saldo da última consulta do bot. Após enviar um código, abra o novo link recebido para atualizar.':'Use /ovo orbitalcofre no Discord para receber seu link pessoal. O saldo é confirmado pelo bot.';
- if(vaultFull())$('oa-vault-note').textContent+=' Cofre cheio: retire até ficar abaixo de 192 para liberar um novo voo. Seu saldo antigo fica preservado.';
- if(vaultProof&&minimum>0)$('oa-vault-note').textContent+=' Para validar o voo, retire pelo menos '+minimum+' Ovinhos neste mesmo código.';
- else if(vaultLink&&!vaultLink.available&&!vaultFull())$('oa-vault-note').textContent+=' O voo de hoje já foi contabilizado; você ainda pode resgatar o saldo guardado.';
+ $('oa-vault-code-store').hidden=$('oa-vault-code-store').disabled;
+ const input=$('oa-vault-quantity');
+ input.min=String(Math.max(1,minimum));
+ input.max=String(Math.max(1,Math.min(vaultMaxLegacyWithdrawal,total)));
+ if(total>0){const q=Number(input.value);if(!Number.isSafeInteger(q)||q<Number(input.min)||q>total)input.value=input.min;}
+ input.disabled=!vaultLink||total<=0;
+ $('vault-range').textContent=input.min===input.max?input.min:input.min+' a '+input.max;
+ let note='Saldo da última consulta ao bot.';
+ if(vaultProof){
+  note=minimum>0?'Resgate pelo menos '+minimum+(minimum===1?' Ovinho':' Ovinhos')+' neste código para validar o voo sem passar de '+vaultBankLimit+' guardados.':'Voo concluído! Gere o código para guardar ou resgatar os Ovinhos antes de fechar a página.';
+ }else if(vaultFull()){
+  note+=' Seu saldo está preservado. Deixe menos de '+vaultBankLimit+' no cofre para liberar espaço para o próximo voo.';
+ }else if(vaultLink&&!vaultLink.available){
+  note+=' Você já validou o voo de hoje.'+(total>0?' Ainda pode resgatar o saldo guardado.':' Volte amanhã com um novo link.');
+ }
+ $('oa-vault-note').textContent=note;
 }
-function openVault(){if(status!=='menu')home();setScreen('collection');selectTab('vault');renderVault();refreshMeta();}
+function openVault(){if(status!=='menu')home();setScreen('collection');selectTab('vault');refreshMeta();}
 function vaultCode(amount){
  if(!vaultLink)return;
  const total=vaultLink.bank+vaultEarned;
@@ -1011,17 +1280,58 @@ function vaultCode(amount){
  if(amount!=='t'&&(!Number.isSafeInteger(amount)||amount<0||amount>total||amount>vaultMaxLegacyWithdrawal||(!vaultProof&&!amount))){invalidateVaultCode('Escolha uma quantidade válida.');return;}
  if(vaultProof&&amount!=='t'&&total-amount>vaultBankLimit){invalidateVaultCode('Retire pelo menos '+(total-vaultBankLimit)+' Ovinhos para validar sem ultrapassar o limite do cofre.');return;}
  $('oa-vault-code').value='oc'+vaultLink.version+'.'+vaultLink.seed+'.'+(vaultProof||'-')+'.'+amount;
- $('oa-vault-message').textContent='Código gerado. Envie em /ovo orbitalcofre codigo. Só o bot confirma a operação; copie o novo link após o resgate.';
+ const take=amount==='t'?total:amount;
+ const action=take?'Resgatar '+take+(take===1?' Ovinho':' Ovinhos'):'Guardar os novos Ovinhos';
+ const input=$('oa-vault-quantity');
+ if(!Number.isSafeInteger(Number(input.value))||Number(input.value)<Number(input.min)||Number(input.value)>Number(input.max))input.value=input.min;
+ input.removeAttribute('aria-invalid');
+ $('oa-vault-message').textContent=action+' · Saldo no cofre após confirmação do bot será de '+(total-take)+'.';
  $('oa-vault-copy').disabled=false;
 }
 $('oa-menu-vault').addEventListener('click',openVault);
 $('oa-vault-review').addEventListener('click',openVault);
 $('oa-vault-start').addEventListener('click',()=>{if(!vaultLink?.available||vaultProof||vaultFull())return;vaultMode=true;mission=true;start();$('oa-vault-start').blur()});
 $('oa-vault-code-all').addEventListener('click',()=>vaultCode('t'));
-$('oa-vault-code-part').addEventListener('click',()=>vaultCode(Number($('oa-vault-quantity').value)));
- $('oa-vault-quantity').addEventListener('input',()=>invalidateVaultCode('Gere o código com a nova quantidade.'));
+$('oa-vault-code-part').addEventListener('click',()=>{
+ const input=$('oa-vault-quantity'),amount=Number(input.value);
+ // Zero is reserved for the explicit "store" action. An empty field also converts to zero.
+ if(!Number.isSafeInteger(amount)||amount<Number(input.min)||amount>Number(input.max)){
+  input.setAttribute('aria-invalid','true');
+  invalidateVaultCode('Informe uma quantidade inteira de '+input.min+' a '+input.max+'.');
+  input.focus?.();return;
+ }
+ vaultCode(amount);
+});
+$('oa-vault-quantity').addEventListener('input',()=>{
+ $('oa-vault-quantity').removeAttribute('aria-invalid');
+ invalidateVaultCode('Gere o código com a nova quantidade.');
+});
+$('oa-vault-quantity').addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.repeat){e.preventDefault();$('oa-vault-code-part').click();}
+});
 $('oa-vault-code-store').addEventListener('click',()=>vaultCode(0));
-$('oa-vault-copy').addEventListener('click',async()=>{const input=$('oa-vault-code');input.select();try{await navigator.clipboard.writeText(input.value);$('oa-vault-message').textContent='Copiado. Cole em /ovo orbitalcofre codigo.'}catch{$('oa-vault-message').textContent='Selecione e copie o código.'}});
+$('vault-copy-command').addEventListener('click',async()=>{
+ const text=$('vault-command-text'),msg=$('vault-command-status');
+ try{
+  await navigator.clipboard.writeText(text.textContent);
+  msg.textContent='Comando copiado. Cole no Discord.';
+ }catch{
+  window.getSelection()?.selectAllChildren(text);
+  msg.textContent='Copie o comando selecionado e cole no Discord.';
+ }
+});
+$('oa-vault-copy').addEventListener('click',async()=>{
+ const input=$('oa-vault-code'),code=input.value;
+ if(!code)return;
+ try{
+  await navigator.clipboard.writeText(code);
+  if(input.value===code)$('oa-vault-message').textContent='Código copiado. Envie só ao bot no Discord.';
+ }catch{
+  if(input.value!==code)return;
+  input.focus();input.select();
+  $('oa-vault-message').textContent='Copie o código selecionado e envie só ao bot no Discord.';
+ }
+});
 function vaultStart(){
  replay='';sub=px=safe=0;py=3500;vy=170;queued=down=false;vaultRunEggs=0;
  gates=Array.from({length:6},(_,i)=>{
@@ -1222,7 +1532,7 @@ function pause(){
 }
 function home(){clearRecovery();clearFlightInput();slipLeft=slipDirection=0;paid4=false;vaultMode=false;mission=false;tutorial=null;offerOpen=false;$('oa-coach').hidden=true;$('oa-claim').hidden=true;bonus=grace=0;activePower=null;powerCooldown=0;runAssisted=false;heldKeys.clear();playerX=sideV=0;status='menu';setScreen('menu');soundtrack();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});runMode=saveBlocked?'practice':settings.difficulty;score=0;runStars=0;curMap=profile.map<0?curMap:profile.map;preview();showOverlay('Voe sem cair!','Atravesse os portais, colete estrelas e descubra novos mundos.','▶ JOGAR');$('oa-pause').textContent='Ⅱ Pausa';refreshMeta()}
 function die(reason){if(status!=='playing')return;clearRecovery();clearFlightInput();status='over';slipLeft=slipDirection=0;tutorial=null;$('oa-coach').hidden=true;bonus=grace=0;lifeBar();activePower=null;powerCooldown=0;heldKeys.clear();if(ranked()){profile.runs++;if(runAssisted)profile.assistedBest=Math.max(profile.assistedBest,score);else profile.best=Math.max(profile.best,score);checkAchievements()}else refreshHud();updatePowerUI();beep(155,.28,'sawtooth',.06);if(settings.particles&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ $('oa-stage').classList.remove('oa-flash');void $('oa-stage').offsetWidth;$('oa-stage').classList.add('oa-flash');}showOverlay('Eita, caiu!',reason+' · '+score+' ponto'+(score===1?'':'s')+' · '+runStars+' estrela'+(runStars===1?'':'s')+(ranked()?' · +'+(profile.tokens-runTokens4)+' ✦':''),'↻ TENTAR DE NOVO',true);if(!mission)fillSummary();}
-function flap(){if($('oa-settings').open||root.dataset.screen==='collection')return;if(offerOpen){startTutorial();return}if(status==='menu'||status==='over'){start();return}if(status==='paused'){pause();return}if(status==='recovering'&&!resumeRecovery())return;if(status!=='playing')return;if(mission){queued=true;beep(425,.06,'triangle',.035);return}if(time-lastFlap<.11)return;lastFlap=time;v=modes[runMode].flap;beep(425,.065,'triangle',.035);if(tutorial)tutorialEvent('flap');if(fx.particles&&settings.animation)for(let i=0;i<Math.ceil(fx.trail*settings.animation/2);i++)parts.push({x:playerX+rand(-.25,.25),y:y+rand(-.15,.15),z:rand(-.1,.5),vx:rand(-.5,.5),vy:rand(-1.4,.2),vz:rand(1.3,3),life:rand(.25,.55),max:.55,color:settings.trail==='gold'?'#ffdb70':settings.trail==='aurora'?(i%2?'#7cffe8':'#e2a2ff'):maps[curMap].glow});}
+function flap(){if($('oa-settings').open||root.dataset.screen==='collection')return;if(offerOpen){startTutorial();return}if(status==='menu'||status==='over'){start();return}if(status==='paused'){pause();return}if(status==='recovering'&&!resumeRecovery())return;if(status!=='playing')return;if(mission){queued=true;beep(425,.06,'triangle',.035);return}if(time-lastFlap<.11)return;lastFlap=time;v=modes[runMode].flap;beep(425,.065,'triangle',.035);if(tutorial)tutorialEvent('flap');if(fx.particles&&settings.animation)for(let i=0;i<Math.ceil(fx.trail*settings.animation/2);i++)parts.push({x:playerX+rand(-.25,.25),y:y+rand(-.15,.15),z:rand(-.1,.5),vx:rand(-.5,.5),vy:rand(-1.4,.2),vz:rand(1.3,3),life:rand(.25,.55),max:.55,stamp:own(trailCatalog,settings.trail)?settings.trail:null,tint:i,color:settings.trail==='gold'?'#ffdb70':settings.trail==='aurora'?(i%2?'#7cffe8':'#e2a2ff'):maps[curMap].glow});}
 $('oa-play').addEventListener('click',()=>{if(status==='paused')pause();else if(offerOpen)startTutorial();else start();$('oa-play').blur();});$('oa-home').addEventListener('click',home);$('oa-pause').addEventListener('click',pause);flightClick('oa-flap',flap);$('oa-recovery-resume').addEventListener('click',()=>{flap();$('oa-recovery-resume').blur()});
 canvas.addEventListener('pointerdown',e=>{
  if(e.isPrimary===false||e.button>0||!['playing','recovering'].includes(status))return;
@@ -1782,7 +2092,8 @@ function drawFlightSkin(s,size){
  }
  ctx.drawImage(spriteCache.canvas,-size/2,-size/2,size,size);
 }
-function drawPlayer(){let anim=reducedMotion.matches?0:settings.animation/2,py=status==='menu'?y+Math.sin(clock*2)*.12*anim:y,p=proj(playerX,py,0);if(!p)return;let size=cam.f/p[2]*1.06*(activePower?.key==='mini'?.57:1);let shadow=proj(playerX,.025,0);if(shadow){ellipse(shadow[0],shadow[1],size*.44,size*.14,'#17304665')}for(const part of parts){let pp=proj(part.x,part.y,part.z);if(pp){ctx.globalAlpha=part.life/part.max;ellipse(pp[0],pp[1],2.5*cam.f/pp[2]/50,2.5*cam.f/pp[2]/50,part.color);ctx.globalAlpha=1}}
+function drawPlayer(){let anim=reducedMotion.matches?0:settings.animation/2,py=status==='menu'?y+Math.sin(clock*2)*.12*anim:y,p=proj(playerX,py,0);if(!p)return;let size=cam.f/p[2]*1.06*(activePower?.key==='mini'?.57:1);let shadow=proj(playerX,.025,0);if(shadow){ellipse(shadow[0],shadow[1],size*.44,size*.14,'#17304665')}for(const part of parts){let pp=proj(part.x,part.y,part.z);if(pp){ctx.globalAlpha=part.life/part.max;if(part.stamp)drawStamp(ctx,part.stamp,part.tint,pp[0],pp[1],.09*cam.f/pp[2]);
+ else ellipse(pp[0],pp[1],2.5*cam.f/pp[2]/50,2.5*cam.f/pp[2]/50,part.color);ctx.globalAlpha=1}}
 const pet=activeDiscordPet4();if(pet)paintDiscordPet4(ctx,pet,p[0]-size*.86,p[1]+size*(.3+.1*anim*Math.sin(clock*4)),size*.58);
 if(grace>0){ellipse(p[0],p[1],size*.67,size*.67,'#82ffeb77')}ctx.save();ctx.translate(p[0],p[1]);// The tumble is purely visual: collision radius, drift, gravity and replay are unchanged.
 const slipProgress=1-clamp(slipLeft/.7,0,1),slipSpin=slipLeft>0&&anim>0?slipDirection*Math.PI*2*slipProgress*slipProgress*(3-2*slipProgress):0;
@@ -1839,7 +2150,7 @@ atlasImages.forEach((im,index)=>{im.onload=()=>{
    if(tile){const c=tile.getContext('2d');c.clearRect(0,0,110,100);drawSkin(c,s,0,0,110,100)}
   });
  }
- if(skinNow().atlas===index)updateAvatar();
+ if(skinNow().atlas===index){updateAvatar();if(root.dataset.screen==='collection')renderTrailShop()}
 }});
 $('oa-skin-detail').textContent=skinNow().n+' · selecionado';preview();setScreen('menu');applySettings();showSaveNotice();checkAchievements();updateAvatar();renderVault();if(vaultLink)openVault();requestAnimationFrame(tick);
  // On HTTPS/localhost-capable browsers, reserve a single writer tab.

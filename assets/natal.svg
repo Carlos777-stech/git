@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400">
+ <defs>
+  <linearGradient id="snow" x2="0" y2="1">
+   <stop stop-color="#b2f0ea"/><stop offset="1" stop-color="#357e89"/>
+  </linearGradient>
+  <radialGradient id="glow">
+   <stop stop-color="#ffe6a4" stop-opacity=".65"/><stop offset="1" stop-color="#ffc559" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="branch" x2=".9" y2="1">
+   <stop stop-color="#5ad6b1"/><stop offset="1" stop-color="#07534f"/>
+  </linearGradient>
+  <g id="pine">
+   <path fill="#573836" d="M-7-30H7V5H-7z"/>
+   <path fill="url(#branch)" d="M0-143L-32-91l16-3-30 43 20-2-33 39Q0 3 59-14L25-53l20 2-29-43 16 3Z"/>
+   <path fill="#d8f6ee" d="M0-143l-22 36 11-3 6-7 7 6 6-2 14 6ZM-25-81l-13 19 15-3 11-8zm48-1 14 20-11-4-9-9zM-40-36l-12 15 16-4 14-11zm74 0 14 14-21-6-4-8z"/>
+  </g>
+  <g id="lit">
+   <circle r="19" fill="url(#glow)"/><circle r="4" fill="#ffdb88"/><circle r="2.5" fill="#fffce2"/>
+  </g>
+  <g id="ball"><circle r="6" fill="#d8334f"/><circle cx="-2" cy="-2" r="2" fill="#ffd4af"/></g>
+  <g id="gift">
+   <rect width="40" height="33" rx="3" fill="currentColor"/>
+   <path d="M0 3h40" stroke="#451931" stroke-opacity=".25" stroke-width="8"/>
+   <rect x="-2" y="-2" width="44" height="7" rx="2" fill="currentColor"/>
+   <path d="M17-2h6v35h-6z" fill="#ffdc86"/><path d="M20-2C-1-4 11-19 20-2c21-2 9-17 0 0" fill="none" stroke="#ffdc86" stroke-width="3"/>
+  </g>
+ </defs>
+ <path d="M39 15Q166 93 324 10Q420 71 542 14" fill="none" stroke="#709688" stroke-width="2"/>
+ <use href="#lit" x="52" y="23"/><use href="#ball" x="89" y="39"/><use href="#lit" x="127" y="50"/>
+ <use href="#lit" x="169" y="54"/><use href="#ball" x="210" y="53"/><use href="#lit" x="251" y="43"/>
+ <use href="#lit" x="290" y="27"/><use href="#ball" x="324" y="11"/><use href="#lit" x="360" y="29"/>
+ <use href="#lit" x="399" y="39"/><use href="#ball" x="444" y="42"/><use href="#lit" x="487" y="34"/><use href="#lit" x="531" y="19"/>
+ <g opacity=".54">
+  <use href="#pine" transform="translate(61 341) scale(.55)"/><use href="#pine" transform="translate(198 347) scale(.62)"/>
+  <use href="#pine" transform="translate(511 346) scale(.78)"/><use href="#pine" transform="translate(603 341) scale(.47)"/>
+ </g>
+ <path fill="#6ab9c3" d="M18 350Q77 310 210 335T461 335Q559 309 644 354Q352 397 18 350"/>
+ <path fill="url(#snow)" d="M18 350Q96 346 229 335T472 343Q554 339 644 354Q585 384 380 389T18 350"/>
+ <path fill="#ebfff5" d="M29 352Q291 316 470 344Q238 329 29 352"/>
+ <use href="#pine" transform="translate(124 348) scale(1.32)"/>
+ <use href="#pine" transform="translate(563 350) scale(.96)"/>
+ <g fill="none" stroke="#ffcf6c" stroke-width="2">
+  <path d="M91 244q38 3 61-17M77 282q45 13 92-20M59 322q71 16 118-22"/>
+ </g>
+ <use href="#lit" x="124" y="159" transform="translate(-248 -318) scale(3)"/>
+ <path d="M124 137l6 14 15 2-11 11 3 15-13-8-14 8 3-15-11-11 15-2Z" fill="#ffe39b"/>
+ <use href="#lit" x="103" y="244"/><use href="#lit" x="142" y="234"/><use href="#ball" x="125" y="218"/>
+ <use href="#lit" x="84" y="284"/><use href="#lit" x="126" y="284"/><use href="#lit" x="161" y="267"/>
+ <use href="#ball" x="117" y="263"/><use href="#ball" x="144" y="300"/><use href="#ball" x="94" y="307"/>
+ <use href="#lit" x="73" y="324"/><use href="#lit" x="112" y="325"/><use href="#lit" x="166" y="308"/>
+ <use href="#gift" x="146" y="327" color="#df4657"/><use href="#gift" transform="translate(115 339) scale(.7)" color="#9871b3"/>
+ <use href="#gift" x="509" y="325" color="#1c9392"/><use href="#gift" transform="translate(541 339) scale(.72)" color="#d6445d"/>
+</svg>

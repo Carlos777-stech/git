@@ -7,11 +7,16 @@
  background:radial-gradient(ellipse at 74% 41%,#65375c 0%,#352343 31%,transparent 63%),#131527;
 }
 #orbital-aviary.jazz-on :is(#oa-mascot-track,.oa-orbit,.oa-mascot-shadow,.oa-parade,.oa-floating-star) {visibility:hidden}
-#orbital-aviary.jazz-on #oa-planet-help {width:clamp(40px,5vw,60px);top:1%;right:1%}
+/* O halo e o foco da esfera precisam de espaço fora do palco. */
+@supports (overflow-clip-margin:18px) {
+ #orbital-aviary #oa-mascot-area {overflow:clip;overflow-clip-margin:18px}
+}
+#orbital-aviary.jazz-on #oa-mascot-area {overflow:visible}
+#orbital-aviary.jazz-on #oa-planet-help {width:clamp(44px,5vw,60px);top:2%;right:2%}
 #oa-jazz {position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;user-select:none}
 #oa-jazz svg {width:100%;height:100%;overflow:visible}
 #oa-jazz>svg {position:absolute;inset:0}
-#oa-jazz svg svg {width:135px;height:135px;overflow:hidden}
+#oa-jazz :is(.jn-accent-left,.jn-accent-right) {opacity:0}
 #oa-jazz-status:not(:empty) {position:absolute;bottom:2%;text-align:center;background:#1e172d;color:#ffedb7;border-radius:14px;padding:7px 12px;z-index:5;font-size:13px}
 #oa-jazz .jn-title {font:700 48px Caveat,cursive;fill:#ffe4a4}
 #oa-jazz-sax {cursor:grab;pointer-events:auto;touch-action:none}
@@ -29,7 +34,10 @@
  #orbital-aviary:not([data-animation="0"]) #oa-jazz {
   .jn-sway {transform-origin:163px 283px;animation:jnSwing 2.353s ease-in-out infinite}
   .jn-bop {transform-origin:434px 190px;animation:jnBop .588s ease-out infinite}
-  .jn-fingers {animation:jnKeys .588s ease-in-out infinite alternate;transform-origin:430px 205px}
+  .jn-wing-left {transform-origin:94px 82px;animation:jnLeft 1.176s ease-in-out infinite}
+  .jn-wing-right {transform-origin:216px 82px;animation:jnRight 1.176s -.588s ease-in-out infinite}
+  .jn-accent-left {animation:jnAccent 1.176s ease-out infinite}
+  .jn-accent-right {animation:jnAccent 1.176s -.588s ease-out infinite}
   .jn-notes text {animation:jnFloat 2.353s ease-out infinite}
   .jn-notes text:nth-child(2){animation-delay:-.588s}
   .jn-notes text:nth-child(3){animation-delay:-1.176s}
@@ -41,10 +49,13 @@
 #orbital-aviary:not(.jazz-live) #oa-jazz *,
 #orbital-aviary.jazz-mad #oa-jazz .jn-sway,
 #orbital-aviary[data-quality=batata] #oa-jazz .jn-crowd use {animation-play-state:paused!important}
+#orbital-aviary[data-quality=batata] #oa-jazz :is(.jn-wing-left,.jn-wing-right){animation:none}
 #orbital-aviary.jazz-mad .jn-notes text:nth-child(-n+2) {visibility:hidden}
 @keyframes jnSwing {0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes jnBop {0%,100%{transform:translateY(1px)}45%{transform:translateY(-5px) rotate(-3deg)}}
-@keyframes jnKeys {from{transform:rotate(6deg) translateX(-7px)}to{transform:rotate(-6deg) translateX(7px)}}
+@keyframes jnLeft {0%,100%{transform:rotate(0deg)}50%{transform:rotate(6deg)}}
+@keyframes jnRight {0%,100%{transform:rotate(0deg)}50%{transform:rotate(-6deg)}}
+@keyframes jnAccent {0%,45%,100%{opacity:0}8%{opacity:1}}
 @keyframes jnFloat {0%{transform:translateY(0);opacity:0}20%{opacity:.95}100%{transform:translate(16px,-65px) rotate(3deg);opacity:0}}
 /* Awards are separate from the HUD text used by chest and map notices. */
 #orbital-aviary #oa-award {

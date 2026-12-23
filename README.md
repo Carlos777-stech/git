@@ -1,5 +1,19 @@
-# Orbital · Animals — V4.5.1
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 43 conquistas e loja de poderes. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+# Orbital · Animals — V4.6.0
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 30 skins, 12 mapas, 43 conquistas e loja de poderes e rastros. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## V4.6.0 · Natal no Ninho
+
+- **Natal** aparece no menu e na lista de temas de 23/12/2026 a 06/01/2027, inclusive, pelo horário de Brasília. Escolha o tema para ver os pinheiros, as luzes e os presentes. A neve em movimento acompanha as opções de partículas e animação. Sair do Natal restaura o tema anterior. O jogo também faz isso no fim do evento.
+- **Jazz Night** continua na tecla J ou na esfera. O Bolotinha mexe as próprias asas atrás do piano. O palco ganha espaço para o brilho da esfera e substitui temporariamente a decoração natalina.
+- **Lojinha → Rastros de voo** permite comprar Bolhas (90 Tokens), Carinho (130), Jazz (180) e Cometa (240) na edição pública. A prévia usa a skin selecionada. O rastro fica no progresso local e entra em uso na hora. Para trocar, abra a loja ou Configurações → Efeitos. Os rastros funcionam do Baixo ao Alto Plus com animação e partículas ativas. Movimento reduzido e Batata ocultam o efeito.
+- **Conquistas** ganhou 43 símbolos distintos entre os avisos e a coleção. Os segredos continuam atrás de um cadeado até a descoberta.
+- **Cofre** separa os Cristais Orbitais das skins e os Ovinhos do Discord. Peça um link pessoal pelo comando `/ovo orbitalcofre`. Depois do voo, escolha guardar ou resgatar, copie o código e envie ao bot no campo de código do mesmo comando. Confira o saldo confirmado no novo link. O jogo mostra quando é preciso retirar parte para caber no limite de 192. O limite de voo continua em 48 por dia. Nunca publique o link ou o código.
+
+### Compatibilidade do progresso
+
+Mantenha o endereço e o caminho de publicação para preservar o progresso do navegador. O jogo aceita os saves da V4.5.1. Os rastros usam o campo opcional `trails` e têm custo separado do estoque de poderes. Mantenha os preços históricos ao alterar o catálogo. A edição privada conectada permanece com o contrato anterior, sem as compras de rastros.
+
+**Antes de voltar de versão**, considere que a V4.5.1 pode recusar um save com gastos em rastros. A V4.6.0 guarda uma cópia local do progresso antes da primeira compra na chave do save com sufixo `:pre-trails-v460`. Essa cópia não acompanha o progresso posterior. Prefira corrigir a versão atual. Se já voltou e apareceu um alerta, não reinicie o progresso nem limpe o navegador. Reinstale a V4.6.0 no mesmo endereço.
 
 ## V4.5.1 · Jazz Night
 
@@ -126,16 +140,16 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o patch V4.5.1 sobre a pasta do repositório V4.5.0, substituindo os arquivos correspondentes. Preserve os assets, o .git e os arquivos do bot.
+2. Extraia o patch V4.6.0 sobre a pasta do repositório V4.5.1. Mescle a pasta assets e preserve o restante do projeto, incluindo .git e os arquivos do bot. Confira alterações locais antes de substituir arquivos.
 3. Teste localmente e, se tudo estiver certo:
 ```bash
 git status
-git add -- index.html game.js jazz.css README.md TESTES.md AUDITORIA.md
+git add -- index.html game.js style.css jazz.css cofre.css assets/natal.svg README.md TESTES.md AUDITORIA.md
 git --no-pager diff --cached --stat
-git commit -m "Orbital Animals V4.5.1 - Jazz Night"
+git commit -m "Orbital Animals V4.6.0 - Natal no Ninho"
 git push
 ```
-O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Para reverter: `git revert <commit>`; mantenha o backup e não limpe os dados do navegador. A V4.4.4 mantém o envelope, mas introduz o checkpoint economyStars; leia a compatibilidade antes de qualquer downgrade. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.
+O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Antes de reverter, leia a seção de compatibilidade do progresso e preserve os backups. A V4.4.4 mantém o envelope, mas introduz o checkpoint economyStars; leia a compatibilidade antes de qualquer downgrade. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.
 
 ## Música local e tela cheia
 - Clique em Ativar música. Em Configurações → Áudio, selecione uma playlist, uma faixa fixa ou desativada; use Próxima faixa para avançar. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.

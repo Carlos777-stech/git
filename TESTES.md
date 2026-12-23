@@ -1,3 +1,16 @@
+# V4.6.0 · Natal no Ninho
+
+Verificações locais sobre a base V4.5.1. Chromium sem GPU, com janelas de desktop e emulação de toque. Os testes de lógica usam Node com DOM simulado e o motor Python do Cofre com armazenamento, relógio e configuração simulados. Nenhum crédito foi enviado ao Discord. Não houve medição de FPS em aparelho físico.
+
+- 28 grupos de regressão passaram, incluindo física, vidas, pausa, baús, recarga, skins, controles e Cofre. O DOM de teste ganhou suporte a fragmentos e nós de texto.
+- 12 grupos do motor do Cofre passaram. Os 74 exemplos de voo das versões 1, 2 e 3 deram os mesmos resultados em JS e Python. Foram verificados limite diário, concorrência, reuso, expiração, saldo antigo de 2.400, falha de gravação e bloqueio de depósito acima do teto.
+- Na interface do Cofre, testamos larguras de 320, 390, 560, 821 e 1275 px. Com 190 guardados e 20 pendentes o mínimo para resgate foi 18. Campo vazio, zero, negativos, frações e excesso de saldo foram rejeitados. Cópia, Enter, retirada total, parcial e depósito passaram.
+- Os 12 mapas abriram nos 5 perfis gráficos. Conferimos o palco do Jazz Night em cinco tamanhos e os controles por toque em 320 × 580, 390 × 844 e 844 × 390. Testamos rádio local, troca de aba, interrupção, faixa indisponível e fila de conquistas. As 43 artes são distintas e os 11 segredos mantêm o cadeado enquanto bloqueados.
+- Natal foi testado nos instantes antes e depois das duas viradas de data, ao alternar o tema, recarregar, abrir o show e restaurar o tema anterior. Menu e loja foram conferidos de 320 a 1366 px.
+- Compramos os quatro rastros por 640 Tokens no total. Testamos duplicata, saldo insuficiente, segunda aba, falha da cópia de segurança, compra de um poder na mesma sessão, recarga da página, prévias, impulso com Cometa e Batata. O cenário de migração preservou 774 estrelas, 287 Cristais, 30 skins e o estoque anterior.
+
+Para conferir depois da publicação, abra o jogo na mesma origem e confira o progresso. Faça um voo no Clássico e abra a Lojinha. Para testar o Discord de ponta a ponta, use um link novo de uma conta de teste e confira a confirmação do bot. Mantenha os códigos fora de capturas públicas.
+
 # V4.5.1 · Jazz Night
 
 Testes automatizados no Chromium e em Node. O navegador foi executado sem interface e sem aceleração de GPU. A posição de reprodução e o estado dos players foram verificados por software. A qualidade sonora em alto-falantes e o desempenho em aparelhos físicos não foram avaliados.

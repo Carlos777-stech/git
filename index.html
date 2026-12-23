@@ -25,12 +25,13 @@
   <meta name="twitter:description" content="Jogo arcade de voo com mapas, skins e conquistas.">
   <meta name="twitter:image" content="https://carlos777-stech.github.io/git/assets/og-image.jpg">
   <link rel="icon" href="assets/mascote.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=4.5.1">
-  <link rel="stylesheet" href="segredos.css?v=4.5.1">
-  <link rel="stylesheet" href="jazz.css?v=4.5.1">
-  <script src="game.js?v=4.5.1" defer></script>
-  <script src="settings-tabs.js?v=4.5.1" defer></script>
-  <script src="segredos.js?v=4.5.1" defer></script>
+  <link rel="stylesheet" href="style.css?v=4.6.0">
+  <link rel="stylesheet" href="segredos.css?v=4.6.0">
+  <link rel="stylesheet" href="jazz.css?v=4.6.0">
+  <link rel="stylesheet" href="cofre.css?v=4.6.0">
+  <script src="game.js?v=4.6.0" defer></script>
+  <script src="settings-tabs.js?v=4.6.0" defer></script>
+  <script src="segredos.js?v=4.6.0" defer></script>
 </head>
 <body>
   <main class="game-shell">
@@ -63,11 +64,34 @@
               <linearGradient id="jnBlack" x2=".25" y2="1"><stop stop-color="#624465"/><stop offset=".32" stop-color="#33253e"/><stop offset="1" stop-color="#110e20"/></linearGradient>
               <linearGradient id="jnBeam" x2="0" y2="1"><stop stop-color="#fff0b0" stop-opacity=".33"/><stop offset="1" stop-color="#ffb37e" stop-opacity=".02"/></linearGradient>
               <radialGradient id="jnFloor"><stop stop-color="#99637a"/><stop offset="1" stop-color="#46283f"/></radialGradient>
-              <pattern id="jnKeys" width="49" height="21" patternUnits="userSpaceOnUse" x="340" y="210">
-                <rect width="49" height="21" fill="#fff2c6"/>
-                <path d="M0 0v21M7 0v21M14 0v21M21 0v21M28 0v21M35 0v21M42 0v21" stroke="#726170" stroke-width=".8"/>
-                <path d="M7 0v12M14 0v12M28 0v12M35 0v12M42 0v12" stroke="#201829" stroke-width="4"/>
+              <linearGradient id="jnLacquer" x2="0" y2="1">
+                <stop stop-color="#60455e"/><stop offset=".18" stop-color="#302236"/>
+                <stop offset=".76" stop-color="#130f20"/><stop offset="1" stop-color="#291930"/>
+              </linearGradient>
+              <linearGradient id="jnRim" x2="1" y2="0">
+                <stop stop-color="#a86741"/><stop offset=".23" stop-color="#ffdda0"/>
+                <stop offset=".63" stop-color="#c78a56"/><stop offset=".86" stop-color="#ffeab6"/><stop offset="1" stop-color="#b67543"/>
+              </linearGradient>
+              <linearGradient id="jnIvory" x2="0" y2="1">
+                <stop stop-color="#b09580"/><stop offset=".35" stop-color="#ffeacb"/><stop offset="1" stop-color="#fffbe5"/>
+              </linearGradient>
+              <pattern id="jnKeys" width="49" height="23" patternUnits="userSpaceOnUse" x="337" y="201">
+                <rect width="49" height="23" fill="url(#jnIvory)"/>
+                <path d="M0 0v23M7 0v23M14 0v23M21 0v23M28 0v23M35 0v23M42 0v23" stroke="#554554" stroke-width=".85"/>
+                <path d="M7 0v14M14 0v14M28 0v14M35 0v14M42 0v14" stroke="#161120" stroke-width="4.5"/>
+                <path d="M5 13h4m3 0h4m10 0h4m3 0h4m3 0h4" stroke="#715263" stroke-width="1"/>
               </pattern>
+              <!-- Corpo e asas são recortes do mesmo Bolotinha na primeira folha de personagens. -->
+              <image id="jnBird" href="assets/personagens-1.webp" x="-320" width="640" height="640"/>
+              <clipPath id="jnChest"><path d="M88 78Q49 116 42 183V255H277V185Q273 124 223 76L208 50L185 20H116Z"/></clipPath>
+              <clipPath id="jnWingL"><path d="M101 66Q45 56 22 143V199H59Q60 135 103 88Z"/></clipPath>
+              <clipPath id="jnWingR"><path d="M208 66Q283 61 301 145V198H257Q252 128 210 83Z"/></clipPath>
+              <g id="jnLeg">
+                <path d="M-11 230H11L8 246L5 276H-5L-8 246Z" fill="url(#jnBlack)" stroke="#140e20" stroke-width="2"/>
+                <path d="M-6 242L-3 273" stroke="#976179" stroke-width="1.5"/>
+                <path d="M-9 242H9M-6 276H6" stroke="url(#jnRim)" stroke-width="4"/>
+                <circle cy="281" r="3.6" fill="#130f20" stroke="#d49453" stroke-width="1.5"/>
+              </g>
               <g id="jnKid"><image href="assets/mascote.webp" width="70" height="70"/></g>
             </defs>
             <g class="jn-glow"><path d="M130 0H166L286 277H14Z M437 0h34l119 277H298Z" fill="url(#jnBeam)"/></g>
@@ -98,21 +122,34 @@
                 <image class="jn-anger" href="assets/icons/anger.webp" x="83" y="48" width="47" height="47"/>
               </g>
             </g>
-            <path d="M395 270v-54h80v54" fill="none" stroke="#23192e" stroke-width="9"/>
-            <rect x="378" y="204" width="114" height="17" rx="8" fill="#76374a"/>
+            <ellipse cx="435" cy="283" rx="108" ry="9" fill="#160f23" opacity=".52"/>
             <g class="jn-bop">
-              <svg x="366" y="86" width="135" height="135" viewBox="320 0 320 320" overflow="hidden"><image href="assets/personagens-1.webp" width="640" height="640"/></svg>
+              <g transform="translate(347 67) scale(.55)">
+                <use href="#jnBird" clip-path="url(#jnChest)"/>
+                <g class="jn-wing-left"><use href="#jnBird" clip-path="url(#jnWingL)"/></g>
+                <g class="jn-wing-right"><use href="#jnBird" clip-path="url(#jnWingR)"/></g>
+              </g>
             </g>
-            <g stroke="#110f20" stroke-width="2" fill="url(#jnBlack)">
-              <path d="M337 215h15l-5 66h-8zm179 0h15l-1 66h-8z"/>
-              <path d="M328 207l12-27h186l14 27v33H328Z"/>
-              <rect x="326" y="180" width="214" height="28" rx="5"/>
-              <path d="M340 210h186l6 21H335Z" fill="url(#jnKeys)"/>
+            <g aria-hidden="true">
+              <use href="#jnLeg" x="348"/><use href="#jnLeg" x="522"/>
+              <path d="M415 232H455L450 271Q435 278 420 271Z" fill="url(#jnBlack)" stroke="#181020" stroke-width="2"/>
+              <path d="M422 243H448M422 267H448" stroke="url(#jnRim)" stroke-width="2"/>
+              <path d="M426 273l-3 6M435 273v7M444 273l3 6" stroke="url(#jnGold)" stroke-width="5" stroke-linecap="round"/>
+              <rect x="328" y="176" width="214" height="59" rx="6" fill="url(#jnLacquer)" stroke="#130f20" stroke-width="2"/>
+              <rect x="325" y="174" width="220" height="6" rx="3" fill="url(#jnLacquer)" stroke="#130f20" stroke-width="1.5"/>
+              <path d="M328 177H542M330 198H540" stroke="url(#jnRim)" stroke-width="1.8"/>
+              <path class="jn-glow" d="M347 180H369L355 197H333ZM375 180H386L372 197H361ZM496 180H521L507 197H482Z" fill="#dca2ce" opacity=".1"/>
+              <path d="M369 189H406M464 189H501" stroke="url(#jnRim)"/>
+              <text x="436" y="193" text-anchor="middle" fill="#ffe0a0" font-size="11" font-weight="700" letter-spacing="3">NINHO</text>
+              <path d="M328 200H542L548 227V233Q548 237 544 237H326Q322 237 322 233V227Z" fill="url(#jnLacquer)" stroke="#130f20" stroke-width="2"/>
+              <rect x="337" y="201" width="196" height="23" fill="url(#jnKeys)"/>
+              <path d="M337 225H533" stroke="#b49882" stroke-width="2"/>
+              <path d="M325 230H545M333 202L329 223M537 202L541 223" stroke="url(#jnRim)" stroke-width="2"/>
+              <g class="jn-glow" fill="#ffc053">
+                <path class="jn-accent-left" d="M379 215h7v9h-7zm21 0h7v9h-7z"/>
+                <path class="jn-accent-right" d="M463 215h7v9h-7zm14 0h7v9h-7z"/>
+              </g>
             </g>
-            <path d="M327 182H539M329 237H539M338 279h11m172 0h10" stroke="#eeb976" stroke-width="3"/>
-            <text x="433" y="199" text-anchor="middle" fill="#ffd694" font-size="11" letter-spacing="4">NINHO</text>
-            <g class="jn-fingers" fill="#d8c9c0" stroke="#877579" stroke-width="2">
-              <path d="M379 160q-16 25 8 49l10-5q-6-16-4-35m92-9q18 26-12 49l-9-6q9-16 6-33" fill="#82797c" stroke="#65586a"/><ellipse cx="390" cy="207" rx="13" ry="7"/><ellipse cx="470" cy="207" rx="13" ry="7"/></g>
             <g class="jn-notes" fill="#ffe39a" font-size="31"><text x="284" y="150">♪</text><text x="328" y="157">♫</text><text x="503" y="134">♪</text><text x="81" y="156">♫</text></g>
             <g class="jn-crowd">
               <g transform="translate(238 318) scale(-.87 .87)"><use href="#jnKid"/></g>
@@ -126,7 +163,7 @@
       </div>
     </div>
     <div class="account4"><a hidden id="login4" href="/login">Entrar com Discord</a><div id="mission4" role="status"></div><span id="sync4"></span><details hidden id="user4"><summary id="name4">Meu perfil</summary><img hidden id="avatar4" width="48" height="48" alt=""><p id="balance4"></p><button id="exit4">Sair da conta</button></details></div>
-<div class="oa-quick-actions"><button id="oa-radio" type="button">♫ Ativar música</button><button id="oa-next-menu" type="button" title="Próxima faixa" aria-label="Próxima faixa"><svg class="oa-menu-glyph" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5v14l11-7zM16 5h3v14h-3z"/></svg></button><button id="oa-menu-vault" type="button"><img src="assets/icons/egg.webp" class="oa-ui-icon oa-icon-egg" alt="" draggable="false"> Cofre</button></div><div class="oa-lobby-stats">
+<div class="oa-quick-actions"><button id="oa-radio" type="button">♫ Ativar música</button><button id="oa-next-menu" type="button" title="Próxima faixa" aria-label="Próxima faixa"><svg class="oa-menu-glyph" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5v14l11-7zM16 5h3v14h-3z"/></svg></button><button id="oa-menu-vault" type="button"><img src="assets/icons/egg.webp" class="oa-ui-icon oa-icon-egg" alt="" draggable="false"> Cofre</button><button type="button" id="oa-natal-shortcut" title="Tema de Natal · disponível até 6 de janeiro" aria-pressed="false" hidden><svg aria-hidden="true" width="18" height="20" viewBox="0 0 20 22"><path fill="#ffd880" d="M8 16h4v5H8zM10 0l1 2h2l-1.6 1.5L12 6l-2-1-2 1 .6-2.5L7 2h2z"/><path fill="#89e5bd" d="M10 4l6 7h-2l5 7H1l5-7H4z"/><path stroke="#fff5d7" d="m6 11 7-2m-9 7 11-3"/></svg><span id="oa-natal-label">Natal</span></button></div><div class="oa-lobby-stats">
       <div><span>Recorde</span><strong id="oa-menu-best">0</strong></div>
       <div><span>Estrelas</span><strong id="oa-menu-stars">0</strong></div>
       <div><span>Skins</span><strong id="oa-menu-skins">5/30</strong></div>
@@ -144,16 +181,85 @@
 <div class="oa-panel" id="oa-skins-panel" role="tabpanel"><div class="oa-panelheading"><b>Clique para ouvir e equipar</b><small id="oa-skin-detail">Laranjinha · selecionado</small></div><div class="oa-skins" id="oa-skins"></div></div>
 <div class="oa-panel" id="oa-achievements-panel" role="tabpanel" hidden><div class="oa-panelheading"><select id="filter4" aria-label="Filtrar conquistas"><option value="all">Todos os troféus</option><option value="secret">Secretas</option><option value="open">Em andamento</option><option value="done">Conquistados</option></select><small id="oa-ach-detail"></small></div><div class="oa-achievements" id="oa-achievements"></div></div>
 <div class="oa-panel" id="oa-pets-panel" role="tabpanel" hidden><div class="oa-panelheading"><b>Meu ninho</b><small>Companheiros de voo</small></div><p class="oa-shop-info">A coleção vem do Galopeirando. O pet equipado no Discord acompanha seu voo e rende metade do bônus habitual no resgate diário validado.</p><div id="oa-pets" class="oa-shop-items"></div></div>
-<div class="oa-panel" id="oa-shop-panel" role="tabpanel" hidden><div class="oa-panelheading"><b>Hangar de poderes</b><strong class="oa-token" id="oa-shop-tokens">✦ 0</strong></div><p class="oa-shop-info" id="oa-shop-rules">Ganhe 1 token por portal, 2 por estrela confirmada e 5 por nível. Use os poderes durante o voo; não há compras com dinheiro real.</p><div id="oa-shop-items" class="oa-shop-items"></div><p id="oa-shop-message" class="oa-shop-message" role="status"></p><div class="oa-assisted">Recorde com poderes: <b id="oa-assisted-best">0</b></div></div><div class="oa-panel" id="oa-maps-panel" role="tabpanel" hidden><div class="oa-panelheading"><b>Mapa inicial</b><button id="oa-random-map">🎲 Aleatório</button></div><div class="oa-maps" id="oa-maps"></div><p class="oa-mapnote">O cenário e os obstáculos mudam automaticamente a cada 6 portais. Escolha onde começar.</p></div>
+<div class="oa-panel" id="oa-shop-panel" role="tabpanel" hidden><div class="oa-panelheading"><b>Hangar de poderes</b><strong class="oa-token" id="oa-shop-tokens">✦ 0</strong></div><p class="oa-shop-info" id="oa-shop-rules">Ganhe 1 token por portal, 2 por estrela confirmada e 5 por nível. Use os poderes durante o voo; não há compras com dinheiro real.</p><div id="oa-shop-items" class="oa-shop-items"></div><p id="oa-shop-message" class="oa-shop-message" role="status"></p><section id="oa-trail-store" hidden>
+ <h3>Rastros de voo</h3>
+ <p class="oa-shop-info">Compre uma vez e troque quando quiser. <span id="oa-trail-note">O rastro aparece a cada impulso.</span></p>
+ <div id="oa-trail-items"></div>
+ <p id="oa-trail-message" role="status"></p>
+</section><div class="oa-assisted">Recorde com poderes: <b id="oa-assisted-best">0</b></div></div><div class="oa-panel" id="oa-maps-panel" role="tabpanel" hidden><div class="oa-panelheading"><b>Mapa inicial</b><button id="oa-random-map">🎲 Aleatório</button></div><div class="oa-maps" id="oa-maps"></div><p class="oa-mapnote">O cenário e os obstáculos mudam automaticamente a cada 6 portais. Escolha onde começar.</p></div>
 
-<div class="oa-panel oa-vault" id="oa-vault-panel" role="tabpanel" hidden>
-<div class="oa-panelheading"><b><img src="assets/icons/egg.webp" class="oa-ui-icon oa-icon-egg" alt="" draggable="false"> Cofre do Ninho</b><small>Resgates promocionais</small></div>
-<div class="egg-shelf"><b id="egg-count">💎 Cristais Orbitais</b><progress id="egg-meter" aria-label="Progresso de desbloqueio por Cristais Orbitais" max="60" value="0"></progress><small id="egg-tip"></small><small>Clássico e Turbo · Cristais desbloqueiam skins e não podem ser resgatados no Discord.</small></div><h3>Ovinhos do Discord</h3><div class="oa-vault-stats"><div><span>Guardados (bot)</span><strong id="oa-vault-bank">—</strong><progress id="oa-vault-meter" max="192" value="0" aria-label="Capacidade do cofre" hidden></progress><small id="oa-vault-cap">Limite de 192 guardados</small></div><div><span>A validar</span><strong id="oa-vault-pending">0</strong></div><div class="oa-vault-redeemed"><span>Resgatados</span><strong id="oa-vault-redeemed">—</strong></div></div>
-<p id="oa-vault-note" class="oa-shop-info"></p><button id="oa-vault-start" class="primary" type="button">▶ Voo do cofre · 6 portais</button>
-<p class="oa-shop-info"><span id="egg-rules">Complete os seis portais do Voo do Cofre para validar até 48 Ovinhos por dia. Guarde até 192.</span></p>
-<div class="oa-vault-withdraw"><button id="oa-vault-code-all" type="button">Gerar código · Tudo</button><label>Quantidade <input id="oa-vault-quantity" type="number" inputmode="numeric" min="1" max="2448" step="1" value="1"></label><button id="oa-vault-code-part" type="button">Gerar código · Parcial</button><button id="oa-vault-code-store" type="button">Só guardar os novos</button></div>
-<div class="oa-vault-code-row"><input readonly id="oa-vault-code" aria-label="Código pessoal de resgate" placeholder="Seu código aparecerá aqui"><button id="oa-vault-copy" type="button" disabled>Copiar</button></div>
-<p id="oa-vault-message" role="status"></p><div class="oa-vault-history" id="oa-vault-last">Nenhum resgate exibido nesta consulta.</div>
+<div class="oa-panel oa-vault" id="oa-vault-panel" role="tabpanel" aria-label="Cofre do Ninho" hidden>
+  <section class="vault-discord" aria-labelledby="vault-heading">
+    <div class="vault-title">
+      <img src="assets/icons/egg.webp" class="oa-ui-icon oa-icon-egg" alt="" draggable="false">
+      <div><small>Cofre do Ninho</small><h3 id="vault-heading">Ovinhos do Discord</h3></div>
+    </div>
+    <div id="vault-guide">
+      <p>Para consultar o saldo ou fazer o Voo do Cofre, peça seu link pessoal ao Galopeirando no Discord.</p>
+      <div class="vault-command">
+        <code id="vault-command-text">/ovo orbitalcofre</code>
+        <button id="vault-copy-command" type="button">Copiar comando</button>
+      </div>
+      <p id="vault-command-status" role="status"></p>
+      <ol>
+        <li>Envie o comando sem preencher <b>codigo</b> e abra o link que o bot enviar.</li>
+        <li>Complete os 6 portais do Voo do Cofre. Cada baú dá de 1 a 8 Ovinhos.</li>
+        <li>Escolha quanto guardar ou resgatar. Gere o código e cole no campo <b>codigo</b> do mesmo comando.</li>
+      </ol>
+      <small>Até 48 Ovinhos por dia e 192 guardados. Mantenha seu link e seu código em segredo.</small>
+    </div>
+    <div id="vault-connected" hidden>
+      <div class="oa-vault-stats">
+        <div><span>Guardados</span><strong id="oa-vault-bank">—</strong><progress id="oa-vault-meter" max="192" value="0" aria-label="Capacidade do cofre" hidden></progress><small id="oa-vault-cap"></small></div>
+        <div><span>A validar</span><strong id="oa-vault-pending">0</strong></div>
+        <div class="oa-vault-redeemed"><span>Resgatados</span><strong id="oa-vault-redeemed">—</strong></div>
+      </div>
+      <p id="oa-vault-note" class="oa-shop-info"></p>
+      <div id="vault-flight">
+        <button id="oa-vault-start" class="primary" type="button">▶ Voo do Cofre</button>
+        <small id="egg-rules"></small>
+      </div>
+      <div id="vault-actions">
+        <h4>Gerar código</h4>
+        <div class="oa-vault-withdraw">
+          <button id="oa-vault-code-all" type="button">Resgatar tudo</button>
+          <button id="oa-vault-code-store" type="button">Só guardar os novos</button>
+          <div class="vault-partial">
+            <label for="oa-vault-quantity">Quantidade <small id="vault-range"></small></label>
+            <input id="oa-vault-quantity" type="number" inputmode="numeric" min="1" max="2448" step="1" value="1" aria-describedby="oa-vault-message">
+            <button id="oa-vault-code-part" type="button">Resgatar parte</button>
+          </div>
+        </div>
+        <div class="oa-vault-code-row">
+          <input readonly id="oa-vault-code" aria-label="Código pessoal de resgate" placeholder="Código pessoal" autocomplete="off" spellcheck="false">
+          <button id="oa-vault-copy" type="button" disabled>Copiar</button>
+        </div>
+        <p id="oa-vault-message" role="status"></p>
+        <small>Cole o código em <b>/ovo orbitalcofre</b> no campo <b>codigo</b>. O bot confirma a operação e envia um novo link com o saldo atualizado.</small>
+      </div>
+      <div class="oa-vault-history" id="oa-vault-last"></div>
+    </div>
+  </section>
+  <section class="egg-shelf" aria-labelledby="egg-count">
+    <div class="vault-title">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <path fill="#87ccff" d="M3 15 12 5h16l9 10-17 21Z"/>
+        <path fill="#d9f9ff" d="m3 15 9-10 2 10Zm23 0-6-10h8Zm-12 0 6-10 6 10Z"/>
+        <path fill="#4d8aca" d="M3 15h11l6 21Z"/><path fill="#657be2" d="M26 15h11L20 36Z"/><path fill="#aaf3ff" d="M14 15h12l-6 21Z"/>
+      </svg>
+      <div><small>Coleção do jogo</small><h3 id="egg-count">Cristais Orbitais</h3></div>
+    </div>
+    <p>Os Cristais dos baús do Clássico e do Turbo desbloqueiam skins. Eles não viram Ovinhos no Discord.</p>
+    <div class="vault-skin">
+      <canvas id="vault-skin-27" width="112" height="112" aria-hidden="true"></canvas>
+      <div><b>Capinauta</b><small id="vault-goal-27"></small><progress id="vault-meter-27" aria-label="Cristais para Capinauta" max="12" value="0"></progress></div>
+    </div>
+    <div class="vault-skin">
+      <canvas id="vault-skin-28" width="112" height="112" aria-hidden="true"></canvas>
+      <div><b>Croissangato</b><small id="vault-goal-28"></small><progress id="egg-meter" aria-label="Cristais para Croissangato" max="60" value="0"></progress></div>
+    </div>
+    <small id="egg-tip"></small>
+  </section>
 </div>
   </section>
   <aside id="oa-award" hidden role="status" aria-live="polite" aria-atomic="true">
@@ -174,7 +280,7 @@
     <section role="tabpanel" id="prefs-game" aria-labelledby="prefs-tab-game">
       <div class="prefs-group">
         <label class="oa-option"><span><b>Dificuldade</b><small>Vale na próxima partida.</small></span><select id="oa-difficulty"><option value="practice">Treino (sem progresso)</option><option value="classic">Clássico</option><option value="turbo">Turbo</option></select></label>
-        <label class="oa-option"><span><b>Tema</b><small>Personaliza o menu, coleção e HUD.</small></span><select id="oa-theme"><option value="orbital">Nebulosa original</option><option value="oceano">Oceano</option><option value="floresta">Floresta</option><option value="sorvete">Sorvete de uva</option><option value="noturno">Meia-noite</option><option value="solar">Pôr do sol</option></select></label>
+        <label class="oa-option"><span><b>Tema</b><small>Personaliza o menu, coleção e HUD.</small></span><select id="oa-theme"><option value="orbital">Nebulosa original</option><option value="oceano">Oceano</option><option value="floresta">Floresta</option><option value="sorvete">Sorvete de uva</option><option value="noturno">Meia-noite</option><option value="solar">Pôr do sol</option><option id="oa-natal-option" value="natal" hidden disabled>Natal · até 06/01</option></select></label>
         <label class="oa-option oa-switch"><span><b>Mascote acompanha o cursor</b><small>Movimento do pássaro no menu.</small></span><input type="checkbox" id="oa-tracking"></label>
       </div>
       <div class="prefs-group">
@@ -203,7 +309,7 @@
       </div>
       <div class="prefs-group">
         <label class="oa-option oa-switch"><span><b>Partículas e rastro</b><small>Brilhos ao voar e coletar itens.</small></span><input type="checkbox" id="oa-particles"></label>
-        <label class="oa-option"><span><b>Rastro de voo</b><small id="trail-hint">Descubra conquistas secretas para liberar cores.</small></span><select id="trail-choice"><option value="map">Do mapa</option><option id="trail-1" value="aurora">Aurora · 2 secretas</option><option id="trail-2" value="gold">Estelar · 6 secretas</option></select></label>
+        <label class="oa-option"><span><b>Rastro de voo</b><small id="trail-hint">Descubra conquistas secretas para liberar cores.</small></span><select id="trail-choice"><option value="map">Do mapa</option><option id="trail-1" value="aurora">Aurora · 2 secretas</option><option id="trail-2" value="gold">Estelar · 6 secretas</option><option hidden disabled id="trail-bubble" value="bubble">Bolhas</option><option hidden disabled id="trail-love" value="love">Carinho</option><option hidden disabled id="trail-notes" value="notes">Jazz</option><option hidden disabled id="trail-comet" value="comet">Cometa</option></select></label>
       </div>
       <div class="prefs-group">
         <label class="oa-option"><span><b>Animação do personagem</b><small>Inclinação, impulso e reações.</small></span><select id="oa-animation"><option value="0">Desligada</option><option value="1">Baixa</option><option value="2">Média</option><option value="3">Máxima</option></select></label>
@@ -236,7 +342,7 @@
       </div>
     </section>
     <section role="tabpanel" id="prefs-about" aria-labelledby="prefs-tab-about" hidden>
-      <div class="prefs-about"><img src="assets/mascote.webp" alt="" width="84" height="84"><div><h3>Orbital <span>· Animals</span></h3><p>V4.5.1 · Carlos777-stech</p></div></div>
+      <div class="prefs-about"><img src="assets/mascote.webp" alt="" width="84" height="84"><div><h3>Orbital <span>· Animals</span></h3><p>V4.6.0 · Carlos777-stech</p></div></div>
       <p class="oa-privacy-note">O progresso fica neste navegador. O GitHub Pages registra o endereço IP por segurança. Os links do Discord abrem um serviço externo.</p>
       <details class="oa-mixer"><summary>Créditos e licenças</summary><p>Os efeitos do jogo são sintetizados. As músicas são de artistas independentes, obtidas no Free Music Archive.</p><p>Faixas dedicadas ao domínio público em <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>. Conversão para MP3 compacto, nivelamento de volume, fades no player e reprodução contínua. Sem endosso dos artistas.</p><ul class="oa-music-credits"><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/single/nouvelle-vague/">nouvelle vague.</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/quiet-music/esperanza-linda-aflicao/">(esperanza) linda aflição.</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/sax-and-piano-free-track/">Sax and Piano (free track)</a> — Maarten Schellekens</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/2-jazz/">2 (jazz)</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/art-flower/all-that-jazz/art-flower-find-yours-dreams/">Art Flower - Find Yours Dreams</a> — Art Flower</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/nightowl/in-the-morning/">in the morning</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/rock-montage/classic/">Classic</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/night-driving/">Night Driving</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/dream-pop/">Dream Pop</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/bassic/make-funk/">Make Funk</a> — HoliznaCC0</li></ul>Fontes Nunito e Caveat · SIL OFL. Licenças na pasta assets/fonts.</details>
     </section>

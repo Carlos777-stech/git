@@ -729,3 +729,32 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
 #orbital-aviary[data-quality=batata] #oa-mascot-track #oa-mascot {filter:none}
 #orbital-aviary[data-quality=batata] button.oa-planet {box-shadow:none}
 #orbital-aviary .oa-menu-glyph {vertical-align:middle;pointer-events:none}
+
+/* Rastros permanentes */
+#orbital-aviary #oa-trail-store{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+#orbital-aviary #oa-trail-store h3{margin:0;font-size:18px}
+#orbital-aviary #oa-trail-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#orbital-aviary .oa-trail-card{min-width:0;background:var(--theme-button,#352b4b);padding:10px;border:1px solid var(--line);border-radius:19px;display:grid;gap:10px}
+#orbital-aviary .oa-trail-sample{width:100%;height:auto;aspect-ratio:auto;touch-action:auto;border-radius:12px;display:block}
+#orbital-aviary .oa-trail-head{display:flex;gap:4px;align-items:center;justify-content:space-between;margin:0 4px;flex-wrap:wrap}
+#orbital-aviary .oa-trail-head small{color:var(--lime)}
+#orbital-aviary .oa-trail-card button{width:100%;font-size:13px;padding:6px}
+#orbital-aviary #oa-trail-message{min-height:1.4em;color:var(--teal);font-size:14px}
+@media(max-width:949px){#orbital-aviary #oa-trail-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:490px){#orbital-aviary .oa-trail-card{padding:7px;gap:7px;font-size:13px;grid-template-rows:auto 1fr auto}#orbital-aviary .oa-trail-card button{font-size:12px;padding:3px}}
+
+/* Natal no Ninho */
+#orbital-aviary #oa-natal-shortcut{display:inline-flex;align-items:center;gap:6px;color:#fff1c6;background:#153d3b;border:1px solid #ae9563;border-radius:24px;padding:6px 12px;font-size:13px}
+#orbital-aviary #oa-natal-shortcut[hidden]{display:none}
+#orbital-aviary #oa-natal-shortcut:hover{border-color:#ffe6ac}
+#orbital-aviary[data-theme=natal]{--bg:#073435;--panel:#113b3d;--line:#456c67;--ink:#fff7e6;--soft:#cfede3;--lime:#ffe09a;--teal:#8de6cf;--theme-glow:#26867982;--theme-deep:#081b29;--theme-button:#20494a}
+#orbital-aviary[data-theme=natal] .oa-main-menu #oa-menu-play{background:#b42941;color:#fff6d9;border-color:#ffadb0;box-shadow:0 4px #87233a}
+#orbital-aviary[data-theme=natal] .oa-main-menu #oa-menu-play span{color:#fff1b8}
+#orbital-aviary[data-theme=natal] .oa-main-menu #oa-menu-play:hover{background:#cc4053}
+#orbital-aviary[data-theme=natal]:not(.jazz-on) .oa-mascot-area::before{content:"";position:absolute;pointer-events:none;inset:0;background:url("assets/natal.svg") center/contain no-repeat;z-index:-1}
+#orbital-aviary[data-theme=natal]:not(.jazz-on) .oa-orbit{opacity:.23}
+@keyframes oaSnow{from{transform:translateY(-161px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ #orbital-aviary[data-theme=natal][data-jazz-notes=on]:not([data-animation="0"]):not(.jazz-on) .oa-menu-starry{overflow:hidden}
+ #orbital-aviary[data-theme=natal][data-jazz-notes=on]:not([data-animation="0"]):not(.jazz-on) .oa-menu-starry::after{content:"";position:absolute;inset:0 0 -161px;background:radial-gradient(circle at 12% 18%,#fff 1.7px,transparent 2.5px),radial-gradient(circle at 70% 79%,#fff 1px,transparent 2px),radial-gradient(circle at 86% 33%,#fff 2px,transparent 3px);background-size:183px 161px,126px 161px,267px 161px;animation:oaSnow 9s linear infinite}
+}

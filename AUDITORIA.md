@@ -1,3 +1,12 @@
+# V4.6.0 · Natal no Ninho
+
+- Base V4.5.1. Alterações em index.html, style.css, game.js e jazz.css, mais cofre.css e assets/natal.svg. Os arquivos do bot, o cálculo das recompensas, as faixas musicais e a simulação do voo foram preservados.
+- A área do mascote escondia o contorno e a sombra da esfera. No show ela permite o transbordamento. No menu comum há margem de recorte adicional onde o navegador oferece suporte.
+- Cada conquista usa uma arte ligada ao seu identificador. O troféu usa o arquivo do projeto. As demais artes usam curvas vetoriais e a mesma função na coleção e nos avisos. Dois nomes de conquistas se repetiam. O marco de 250 portais passou a se chamar Entrega expressa. O identificador continua sky4.
+- Os rastros usam as partículas do impulso. O número de partículas de cada perfil foi mantido. A compra exige saldo, autorização de escrita local e um ID disponível. O validador recusa IDs duplicados ou desconhecidos e desconta o custo dos rastros ao verificar as despesas com poderes. A cópia anterior à compra não substitui os dois registros ativos.
+- O evento depende do relógio local. A verificação ocorre na inicialização, ao restaurar a aba e nos limites de data. Nenhuma recompensa depende dessa data.
+- O navegador convertia quantidade vazia em zero e podia montar um código de depósito. Agora o resgate parcial exige inteiro no intervalo exibido. Só a ação de guardar envia zero. A alteração do campo invalida o código anterior. O bot continua confirmando as transações.
+
 # V4.5.1 · Jazz Night
 
 - Base local V4.5.0. O patch modifica index.html, game.js, README.md, TESTES.md e AUDITORIA.md e adiciona jazz.css. Nenhuma faixa ou imagem externa foi adicionada. O palco usa SVG, CSS e os arquivos originais do jogo.
