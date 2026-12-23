@@ -343,6 +343,10 @@ const medalArt={
  ten:['#8cceff','M11 40A8 8 0 0 1 10 24Q11 13 22 15Q26 3 36 7Q43 10 40 22Q50 34 37 40Z','M16 30L25 21L34 30M25 22V36'],
  fifteen:['#ffd16b','M4 13L15 21L24 5L33 21L44 13L39 39H9Z','M10 33H38M24 19L28 24L24 29L20 24Z'],
  twenty:['#ff8ca4','M12 4L24 17L36 4H44L33 22A14 14 0 1 1 15 22L4 4Z','M16 21Q24 15 32 21M24 24L26 28L31 29L27 32L28 37L24 34L20 37L21 32L17 29L22 28Z'],
+ thirty:['#ffd883',
+  'M10 5H38V9H45Q45 24 33 26Q30 30 26 30V35L34 38V43H14V38L22 35V30Q18 30 15 26Q3 24 3 9H10Z '+
+  'M8 13Q9 19 13 20L11 13Z M40 13H37L35 20Q39 19 40 13Z',
+  'M24 10Q25 16 31 17Q25 18 24 24Q23 18 17 17Q23 16 24 10ZM15 38H33'],
  star:['#ffec78',paths4[6]],
  star8:['#95edff','M17 11Q19 25 31 28Q19 30 17 44Q14 30 3 28Q14 25 17 11ZM33 3Q35 12 43 14Q35 16 33 25Q31 16 24 14Q31 12 33 3ZM38 30L43 36L38 42L33 36Z'],
  star30:['#bfabff','M4 12L11 5L18 12L12 20ZM26 32L34 23L43 32L34 41ZM4 36L9 30L14 36L9 42ZM31 11L37 4L44 11L37 18Z M10 16L13 16L11 32L8 32ZM15 11H35V14H15ZM13 34L29 31V34L13 37ZM36 14H39L37 28H34Z'],
@@ -381,15 +385,19 @@ const medalArt={
  solo:['#cebeff','M4 10H44V38H4Z','M14 11V37M24 11V37M34 11V37M12 11V24H16V11M32 11V24H36V11'],
  master:['#ffd079','M24 2L30 9L40 8L39 18L46 24L39 30L40 40L30 39L24 46L18 39L8 40L9 30L2 24L9 18L8 8L18 9Z','M12 19L19 23L24 15L29 23L36 19L33 31H15Z']
 };
-function achievementIcon(a){
- if(a.icon==='🏆')return uiIcon('🏆');
+function achievementIcon(a,inline=false){
  const art=medalArt[a.id];
  if(!art||typeof Path2D==='undefined')return document.createTextNode(a.icon||'✦');
  const [color,shape,detail]=art;
  const c=document.createElement('canvas');
  c.width=c.height=96;
- c.style.width=c.style.height='34px';
- c.style.display='block';
+ if(inline){
+  c.className='oa-ui-icon';
+  c.style.aspectRatio='1';
+ }else{
+  c.style.width=c.style.height='34px';
+  c.style.display='block';
+ }
  c.setAttribute('aria-hidden','true');
  const ctx=c.getContext('2d'),outline=new Path2D(shape);
  ctx.scale(2,2);
@@ -783,11 +791,16 @@ document.addEventListener('fullscreenchange',()=>{
  $('oa-full').setAttribute('aria-label',document.fullscreenElement?'Sair da tela cheia':'Tela cheia');
  if(status==='playing'||status==='recovering')pause();
 });
-const uiIcons={'🥚':['egg','Ovinhos'],'🏆':['trophy','Conquista'],'🪦':['gravestone','']};
+const uiIcons={'🥚':['egg','Ovinhos'],'🪦':['gravestone','']};
 function uiIcon(symbol){const [name,alt]=uiIcons[symbol],im=document.createElement('img');im.src='assets/icons/'+name+'.webp';im.className='oa-ui-icon oa-icon-'+name;im.alt=alt;im.draggable=false;return im;}
 function iconText(node,value){
  if(!/[🥚🏆🪦]/u.test(value)){node.textContent=value;return node;}
- node.textContent='';for(const part of value.split(/(🥚|🏆|🪦)/u)){if(!part)continue;node.append(own(uiIcons,part)?uiIcon(part):el4('span',part));}
+ node.textContent='';
+ for(const part of value.split(/(🥚|🏆|🪦)/u)){
+  if(!part)continue;
+  if(part==='🏆')node.append(achievementIcon({id:'thirty',icon:part},true));
+  else node.append(own(uiIcons,part)?uiIcon(part):el4('span',part));
+ }
  return node;
 }
 function notify(t){iconText($('oa-toast'),t);$('oa-toast').classList.add('show');toastUntil=performance.now()+2700;}
