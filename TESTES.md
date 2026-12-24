@@ -1,3 +1,20 @@
+# V4.7.2 · Controles de voo
+
+Testes locais sobre a V4.7.1 em Chromium sem GPU, com mouse, teclado e toque emulado. O navegador rodou no ambiente de testes. As barras do navegador foram simuladas reduzindo a área útil. O teste não mede FPS nem latência em celulares físicos.
+
+- Computador em 1366 × 768. Foram 47 verificações, incluindo clique, arrasto, soltura fora do cenário, setas e teclas simultâneas, pausa durante o clique, recuperação, configurações, tela cheia e as cinco etapas do tutorial.
+- Celular. 112 verificações de toques e interface, com Clássico, Turbo, quatro poderes, cancelamento de gestos, direção, Voar e recuperação. Mais 32 verificações com um dedo segurando a direção enquanto o outro acessa pausa, configurações, tutorial ou retomada.
+- Layout. Foram 31 dimensões em três estados, totalizando 93 casos. O botão Voar ficou visível e os botões medidos ficaram dentro da tela e com centro acessível. A rotação e a tela cheia também foram verificadas em cinco tamanhos.
+- Simulação em Node com o motor do jogo, DOM simulado e eventos de ponteiro e teclado. Houve 72 voos de 32 portais cada, iniciados nos 12 mapas de Clássico, Turbo e Treino. Em cada par foram usados a mesma semente, comandos equivalentes de mouse com Espaço e de arrasto com Voar, e a mesma sequência de pausas. Os 36 pares terminaram com pontuação, estrelas, vidas, altura e posição lateral iguais. Total de 2.304 portais, 384 pausas e dez recuperações. O tempo foi acelerado.
+- Regressão. 28 grupos em Node e 12 do Cofre em Python. Os 74 exemplos de voo deram resultados iguais em JS e Python. O teste de clique na recuperação agora verifica que o botão do mouse precisa ser solto antes da batida de asa.
+
+### Como conferir no seu aparelho
+
+1. Arraste no cenário, volte ao ponto de partida e solte. O bicho deve se mover para os lados sem subir. Um clique curto deve fazê-lo subir.
+2. Segure D e a seta direita. Solte apenas D. O bicho deve continuar indo para a direita.
+3. No celular, segure uma seta e toque em Voar, em Pausa e em Continuar. Solte a seta e confirme que a direção parou.
+4. Teste em pé e deitado, com e sem o direcional. Confira se o resumo permite rolar as metas e se os botões de nova partida e menu continuam acessíveis.
+
 # V4.7.0 · Plantão no Ninho
 
 A base foi a V4.6.1. Testes locais em Chromium sem GPU, com teclado, mouse e toque emulado. Não houve publicação nem teste em aparelho físico.

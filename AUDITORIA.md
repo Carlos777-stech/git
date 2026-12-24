@@ -1,3 +1,11 @@
+# V4.7.2 · Controles de voo
+
+- O mouse disparava o voo ao pressionar e depois o mesmo gesto iniciava o arrasto. O cenário agora distingue clique e arrasto até a soltura. A margem é de 5 pixels CSS com mouse e 9 com toque. O clique deve durar menos de 450 ms e o toque curto menos de 300 ms. O botão Voar por toque continua imediato.
+- Cada seta usa a identidade do dedo ou a tecla física. A direção só é liberada quando o último comando correspondente termina. O arrasto só assume o controle após movimento horizontal e usa a projeção do personagem. O limite de velocidade lateral permanece o mesmo.
+- Pausa, impactos, troca de partida e cancelamento invalidam gestos pendentes. Um toque secundário aciona os controles mesmo quando o navegador omite o clique sintético. A perda de foco e a rotação em dispositivos de toque interrompem a partida.
+- O espaço para os controles passou a acompanhar a área útil. Telas pequenas têm cartões compactos e detalhes roláveis no resumo. O ícone de tela cheia usa um desenho vetorial para evitar o quadrado de caractere ausente.
+- O patch contém apenas HTML, JavaScript, CSS e documentação. Mantém os arquivos de mídia, as chaves de progresso, a economia e o formato dos replays do Cofre.
+
 # V4.7.0 · Plantão no Ninho
 
 - A base é a V4.6.1, incluindo a arte de troféu desse patch. Os assets novos são locais. A imagem da Galinha Batman e os clipes vieram do material enviado. A nova skin usa um recorte do cão com a banana completada. O boné foi redesenhado em SVG sobre o mascote.

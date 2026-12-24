@@ -889,6 +889,11 @@ function beep(freq,d=.09,type='sine',gain=.07){
   });
  }catch{}
 }
+function updateFullscreenLabel(){
+ const button=$('oa-full');
+ button.title=(document.fullscreenElement?'Sair da tela cheia':'Tela cheia')+' ('+keyLabel(settings.keys.full)+')';
+ button.setAttribute('aria-label',button.title);
+}
 async function fullscreen(){
  if(status==='playing'||status==='recovering')pause();
  try{
@@ -897,10 +902,12 @@ async function fullscreen(){
   else throw Error();
  }catch{notify('Tela cheia indisponível. Tente F11.')}
 }
-$('oa-full').addEventListener('click',fullscreen);
+actionButton('oa-full',fullscreen);
 document.addEventListener('fullscreenchange',()=>{
- $('oa-full').textContent=document.fullscreenElement?'↙':'⛶';
- $('oa-full').setAttribute('aria-label',document.fullscreenElement?'Sair da tela cheia':'Tela cheia');
+ $('oa-full-icon').setAttribute('d',document.fullscreenElement?
+  'M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3':
+  'M9 3H3V9M15 3H21V9M21 15V21H15M9 21H3V15');
+ updateFullscreenLabel();
  if(status==='playing'||status==='recovering')pause();
 });
 const uiIcons={'🥚':['egg','Ovinhos'],'🪦':['gravestone','']};
@@ -1142,7 +1149,7 @@ function renderTrailShop(){
  function activatePower(key){const p=own(powers,key)?powers[key]:null;if(!p||status!=='playing'||!ranked()||!canWrite()||activePower||powerCooldown>0||profile.inventory[key]<=0||$('oa-settings').open)return false;profile.inventory[key]--;profile.powersUsed++;runAssisted=true;activePower={key,remaining:p.duration,broken:0,dash:0};if(key==='rage'){ensureGates(5);const next=gates.filter(g=>!g.passed&&!g.broken).slice(0,5);activePower.dash=Math.max(modes[runMode].speed,(next[4].z+next[4].thick+.8)/2.78);}
  beep(890,.17,'triangle');const saved=checkAchievements();updatePowerUI();return saved;}
  function updatePowerUI(){for(const [k,p] of Object.entries(powers)){const b=$('oa-use-'+k);const text=p.icon+' '+p.name+' · '+profile.inventory[k]+' ['+(settings.keys[k]==='Space'?'␣':keyLabel(settings.keys[k]))+']';if(b.textContent!==text)b.textContent=text;const disabled=status!=='playing'||!ranked()||!!activePower||powerCooldown>0||profile.inventory[k]<1;if(b.disabled!==disabled)b.disabled=disabled;}const label=$('oa-power-status');label.hidden=!activePower&&powerCooldown<=0;if(!activePower&&powerCooldown>0){const text='Recarga · '+powerCooldown.toFixed(1)+'s';if(label.textContent!==text)label.textContent=text;}if(activePower){const text=powers[activePower.key].icon+' '+powers[activePower.key].name+' · '+Math.max(0,activePower.remaining).toFixed(1)+'s'+(activePower.key==='rage'?' · '+activePower.broken+'/5':'');if(label.textContent!==text)label.textContent=text;}}
- for(const k of Object.keys(powers))$('oa-use-'+k).addEventListener('click',()=>activatePower(k));
+ for(const k of Object.keys(powers))actionButton('oa-use-'+k,()=>activatePower(k));
 $('oa-random-map').addEventListener('click',()=>{if(!canWrite())return;profile.map=-1;save();renderMaps();if(status==='menu'){curMap=Math.floor(Math.random()*maps.length);preview();refreshMeta()}else notify('O mapa inicial será aleatório.');});
 function setScreen(next){
  if(next!=='menu'){resetLogo();closeNight();endConcert();$('oa-jazz-status').textContent=''}
@@ -1191,9 +1198,15 @@ function resolvedQuality(){if(settings.quality!=='auto')return settings.quality;
  const cores=typeof navigator!=='undefined'?(navigator.hardwareConcurrency||8):8;
  return cores<=4||small?'low':'medium';
 }
+const devicePortrait=matchMedia('(orientation: portrait)');
+let lastPortrait=devicePortrait.matches;
 window.addEventListener('resize',()=>{
+ const rotated=lastPortrait!==devicePortrait.matches;
+ lastPortrait=devicePortrait.matches;
  const portrait=matchMedia('(max-width: 560px) and (orientation: portrait)').matches;
- if(W!==(portrait?720:960)||quality!==resolvedQuality()){clearFlightInput();applyQuality()}
+ const framing=W!==(portrait?720:960);
+ if((framing||rotated&&matchMedia('(any-pointer: coarse)').matches)&&(status==='playing'||status==='recovering'))pause();
+ if(framing||quality!==resolvedQuality()){clearFlightInput();applyQuality();if(root.dataset.screen==='game')render()}
 });
 function applyQuality(){
  quality=resolvedQuality();
@@ -1238,7 +1251,7 @@ function applySettings(){
 
  $('oa-tracking').checked=settings.tracking;
  $('oa-animation').value=String(settings.animation);$('oa-resolution').value=settings.resolution;$('oa-custom-width').value=settings.customWidth;$('oa-custom-row').hidden=settings.resolution!=='custom';$('oa-window').value=settings.windowWidth;$('oa-fps-limit').value=settings.fpsLimit;$('oa-show-fps').checked=settings.showFPS;$('oa-wasd').checked=settings.wasd;$('oa-touch-pad').checked=settings.touchPad;$('oa-show-hitbox').checked=settings.showHitbox;
- $('oa-pad').hidden=!settings.touchPad;$('oa-fps').hidden=!settings.showFPS;root.style.setProperty('--window-width',settings.windowWidth==='auto'?'1100px':settings.windowWidth+'px');root.dataset.animation=String(settings.animation);if(!settings.wasd)heldKeys.clear();
+ $('oa-pad').hidden=!settings.touchPad;$('oa-fps').hidden=!settings.showFPS;root.style.setProperty('--window-width',settings.windowWidth==='auto'?'1100px':settings.windowWidth+'px');root.dataset.animation=String(settings.animation);if(!settings.wasd)clearDirections();
  root.dataset.motion=settings.tracking&&settings.animation>0?'on':'off';
  if(!settings.tracking||!settings.animation)resetMascot();
  applyQuality();
@@ -1254,9 +1267,9 @@ function openSettings(){
 }
 function closeSettings(){if($('oa-settings').open)$('oa-settings').close();}
 $('oa-menu-settings').addEventListener('click',openSettings);
-$('oa-game-settings').addEventListener('click',openSettings);
-$('oa-settings-close').addEventListener('click',closeSettings);
-$('oa-settings-done').addEventListener('click',closeSettings);
+actionButton('oa-game-settings',openSettings);
+actionButton('oa-settings-close',closeSettings);
+actionButton('oa-settings-done',closeSettings);
 $('oa-settings-defaults').addEventListener('click',()=>{endConcert(false,false);settings={...settingsDefaults,tutorialDone:settings.tutorialDone};applySettings();if(root.dataset.screen==='collection')renderTrailShop();});
 $('oa-difficulty').addEventListener('change',e=>{settings.difficulty=e.target.value;applySettings()});
 $('oa-quality').addEventListener('change',e=>{settings.quality=e.target.value;applySettings()});
@@ -1284,7 +1297,7 @@ for(const [id,key] of [['oa-lights','lights'],['oa-ambient','ambient'],['oa-tran
  $(id).addEventListener('change',e=>{settings[key]=e.target.checked;applySettings();if(key==='sound'&&settings.sound)beep(550,.12,'triangle')});
 }
 $('oa-volume').addEventListener('input',e=>{settings.volume=Number(e.target.value);$('oa-volume-label').textContent=settings.volume+'%';saveSettings()});
-$('oa-sound').addEventListener('click',()=>{settings.sound=!settings.sound;applySettings();if(sound)beep(550,.12,'triangle')});
+actionButton('oa-sound',()=>{settings.sound=!settings.sound;applySettings();if(sound)beep(550,.12,'triangle')});
 for(const [id,key] of [['oa-resolution','resolution'],['oa-window','windowWidth'],['oa-fps-limit','fpsLimit'],['oa-animation','animation']])$(id).addEventListener('change',e=>{settings[key]=key==='animation'?Number(e.target.value):e.target.value;applySettings()});
  $('oa-custom-width').addEventListener('change',e=>{settings.customWidth=Math.max(480,Math.min(1920,Math.round((Number(e.target.value)||960)/16)*16));applySettings()});
  let drag=null,mascotHover=false,mascotX=0,mascotY=0,dizzyUntil=0,patUntil=0,mascotSleeping=false,mascotReactionUntil=0;
@@ -1318,7 +1331,7 @@ for(const [id,key] of [['oa-resolution','resolution'],['oa-window','windowWidth'
  profile=freshProfile();revision=0;lastPayload=null;saveBlocked=false;resetAllowed=false;saveNotice='';
  if(save()){showSaveNotice();home();}
  });
- window.addEventListener?.('blur',()=>{endDrag();heldKeys.clear();mascotHover=false;});
+ window.addEventListener?.('blur',()=>{endDrag();clearDirections();mascotHover=false;});
 function trackMascot(e){
  if(nightMode||concert||drag||mascotSleeping||!settings.animation||!settings.tracking||root.dataset.screen!=='menu'||e.pointerType==='touch'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
  const r=$('oa-main-menu').getBoundingClientRect(),x=clamp((e.clientX-r.left-r.width/2)/(r.width/2),-1,1),yy=clamp((e.clientY-r.top-r.height/2)/(r.height/2),-1,1);
@@ -1330,7 +1343,7 @@ $('oa-menu-play').addEventListener('click',()=>{playClick();$('oa-menu-play').bl
 $('oa-menu-collection').addEventListener('click',()=>{status='menu';setScreen('collection');selectTab('skins');refreshMeta();});
  $('oa-menu-shop').addEventListener('click',()=>{status='menu';setScreen('collection');selectTab('shop');refreshMeta();});
 $('oa-collection-play').addEventListener('click',()=>{playClick();$('oa-collection-play').blur();});
-$('oa-back').addEventListener('click',()=>{if(status==='playing'||status==='recovering')pause();home()});
+actionButton('oa-back',()=>{if(status==='playing'||status==='recovering')pause();home()});
 function showOverlay(title,sub,cta,home=false){$('oa-vault-review').hidden=true;iconText($('oa-title'),title==='Eita, caiu!'?'🪦 '+title:title);iconText($('oa-subtitle'),sub);$('oa-play').textContent=cta;$('oa-home').hidden=!home;$('oa-skip-tut').hidden=!offerOpen;$('oa-summary').hidden=true;$('oa-pause').disabled=status==='over';$('oa-overlay').hidden=false;updateAvatar();}
 function visit(m){if(!visitedInRun.has(m)){visitedInRun.add(m);if(ranked()){if(!profile.visited.includes(m))profile.visited.push(m);checkAchievements()}else refreshHud()}}
 // Desafio do Nosso Ninho. Simulação inteira a 20 Hz, repetida pelo bot.
@@ -1484,7 +1497,7 @@ function vaultStep(){
  }
  if(delta===4){g.passed=true;score++;refreshHud();beep(780,.09);
   if(score===6){
-   status='over';heldKeys.clear();updatePowerUI();
+   status='over';clearDirections();updatePowerUI();
    if(vaultRunEggs){vaultProof=replay;vaultEarned=vaultRunEggs;$('oa-vault-code').value='';$('oa-vault-copy').disabled=true;$('oa-vault-message').textContent='Gere um novo código para validar este voo.';renderVault();showOverlay('Cofre coletado!',vaultEarned+' 🥚 aguardando validação. Abra o cofre para gerar seu código.','↻ Voltar ao menu',true);$('oa-vault-review').hidden=false;paid4=true}
    else showOverlay('Voo do cofre','Nenhum baú coletado. Tente novamente!','↻ Repetir',true);
   }
@@ -1522,7 +1535,7 @@ function missionStep(){
  if(delta===0&&Math.abs(py-cy)<=785&&Math.abs(px-Math.round(g.sx*1000))<=745){g.got=true;runStars++;beep(1120,.14);refreshHud()}
  if(delta===4){g.passed=true;score++;refreshHud();beep(780,.09);
   if(score===6){
-   status='over';heldKeys.clear();updatePowerUI();
+   status='over';clearDirections();updatePowerUI();
    showOverlay('Voo do Ninho',runStars?runStars+' ★ · Cole o código em /ovo orbital no Discord.':'Tente de novo e colete estrelas nas laterais.','↻ Repetir',true);
    $('oa-claim').hidden=!runStars;$('oa-code').value=ticket+'.'+replay;$('oa-copy').textContent='Copiar código';if(account&&runStars){$('oa-subtitle').textContent='Validando o voo…';claim4($('oa-code').value)}
   }
@@ -1540,21 +1553,52 @@ function lifeBar(){
  if(label.getAttribute('aria-label')!==aria)label.setAttribute('aria-label',aria);
 }
 // Casual only: the Ninho integer replay follows its original independent rules.
-function clearFlightInput(){heldKeys.clear();dragX=null;sideV=0;queued=down=false;}
-const touchPressState=new WeakMap();
-function flightClick(id,action){
+// A key, an arrow and several fingers can all hold the same direction.
+const directions=new Map();
+function holdDirection(source,key){directions.set(source,key);heldKeys.add(key)}
+function releaseDirection(source){
+ const key=directions.get(source);if(!key)return;
+ directions.delete(source);
+ for(const other of directions.values())if(other===key)return;
+ heldKeys.delete(key);
+}
+function clearDirections(){directions.clear();heldKeys.clear()}
+function clearFlightInput(){clearDirections();dragX=null;sideV=0;queued=down=false;flightEpoch++}
+let flightEpoch=0;
+
+// Touch flight buttons act on press. Other buttons wait for a valid release,
+// including on browsers that omit click when a second finger is down.
+function actionButton(id,action,instant=false){
  const button=$(id);
+ let press=null,touch=false;
  button.addEventListener('pointerdown',e=>{
-   if(e.pointerType==='touch'&&(status==='playing'||status==='recovering')){
-    e.preventDefault();touchPressState.set(button,'handled');action();
-   }else touchPressState.set(button,status);
+  if(e.button!==0||button.disabled)return;
+  touch=e.pointerType==='touch';
+  press={id:e.pointerId,x:e.clientX,y:e.clientY,epoch:flightEpoch,state:status};
+  if(!touch)return;
+  if(instant){e.preventDefault();press=null;action();return}
+  button.setPointerCapture?.(e.pointerId);
+ });
+ function cancel(e){if(press?.id===e.pointerId)press=null}
+ button.addEventListener('pointercancel',cancel);
+ button.addEventListener('lostpointercapture',cancel);
+ button.addEventListener('pointermove',e=>{
+  if(touch&&press?.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>15)press=null;
+ });
+ button.addEventListener('pointerup',e=>{
+  if(!touch||press?.id!==e.pointerId)return;
+  const p=press;press=null;
+  if(button.disabled||p.epoch!==flightEpoch||p.state!==status)return;
+  const r=button.getBoundingClientRect();
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)action();
  });
  button.addEventListener('click',e=>{
-  const began=touchPressState.get(button);touchPressState.delete(button);
-  if(e.detail>0&&(began==='handled'||began!==status))return;
-  if(status!=='playing'&&status!=='recovering')return;
-  action();
+  if(e.detail>0&&(touch||!press||press.epoch!==flightEpoch||press.state!==status))return;
+  press=null;action();
  });
+}
+function flightClick(id,action){
+ actionButton(id,()=>{if(status==='playing'||status==='recovering')action()},true);
 }
 function recoveryUI(){
  const card=$('oa-recovery');
@@ -1644,31 +1688,26 @@ function gate(z,idx){
  bx:idx%4===1?(idx===1?0:idx%8===1?-.45:.45):(idx%2?1.35:-1.35),used:false,got:false,center:base,width:8.3};
 }
 function preview(){gates=[];mapStart=curMap;gates.push(gate(16,0),gate(30,1),gate(44,2));y=3.42;v=0;road=0;}
-function start(){if(paid4){home();return}if($('oa-settings').open)return;lineCount=slips=sectorStars=runEggs=0;runTokens4=profile.tokens;clearRecovery();clearFlightInput();if(!saveBlocked)canWrite();{const tut=tutorialQueued&&!mission;tutorial=tut?{step:0,n:0}:null;}runMode=mission||saveBlocked||writerPending||tutorial?'practice':settings.difficulty;$('oa-claim').hidden=true;lives=3;grace=bonus=0;slipLeft=slipDirection=0;dragX=null;setScreen('game');accumulator=0;last=mission?0:performance.now();mapFlash=0;previousMap=null;score=0;runStars=0;activePower=null;powerCooldown=0;runAssisted=false;heldKeys.clear();playerX=sideV=0;resetFrameMeter();idSeq=0;time=0;road=0;y=3.45;v=3.65;parts=[];bank=0;lastFlap=mission?0:-1;visitedInRun=new Set();mapStart=profile.map<0?Math.floor(Math.random()*maps.length):profile.map;curMap=mapStart;gates=[];const lead=mission||runMode==='practice'?0:3.5;for(let i=0;i<5;i++)gates.push(gate(13+lead+i*modes[runMode].spacing,idSeq++));if(vaultMode)vaultStart();else if(mission)missionStart();status='playing';bestAtStart=profile.best;assistedAtStart=profile.assistedBest;offerOpen=false;soundtrack();$('oa-overlay').hidden=true;$('oa-pause').disabled=false;$('oa-pause').textContent='Ⅱ Pausa';$('oa-pause').setAttribute('aria-label','Pausar jogo');if(tutorial)tutorialShow();else $('oa-coach').hidden=true;refreshMeta();render();beep(630,.12,'triangle')}
+function start(){if(paid4){home();return}if($('oa-settings').open)return;lineCount=slips=sectorStars=runEggs=0;runTokens4=profile.tokens;clearRecovery();clearFlightInput();if(!saveBlocked)canWrite();{const tut=tutorialQueued&&!mission;tutorial=tut?{step:0,n:0}:null;}runMode=mission||saveBlocked||writerPending||tutorial?'practice':settings.difficulty;$('oa-claim').hidden=true;lives=3;grace=bonus=0;slipLeft=slipDirection=0;dragX=null;setScreen('game');accumulator=0;last=mission?0:performance.now();mapFlash=0;previousMap=null;score=0;runStars=0;activePower=null;powerCooldown=0;runAssisted=false;clearDirections();playerX=sideV=0;resetFrameMeter();idSeq=0;time=0;road=0;y=3.45;v=3.65;parts=[];bank=0;lastFlap=mission?0:-1;visitedInRun=new Set();mapStart=profile.map<0?Math.floor(Math.random()*maps.length):profile.map;curMap=mapStart;gates=[];const lead=mission||runMode==='practice'?0:3.5;for(let i=0;i<5;i++)gates.push(gate(13+lead+i*modes[runMode].spacing,idSeq++));if(vaultMode)vaultStart();else if(mission)missionStart();status='playing';bestAtStart=profile.best;assistedAtStart=profile.assistedBest;offerOpen=false;soundtrack();$('oa-overlay').hidden=true;$('oa-pause').disabled=false;$('oa-pause').textContent='Pausa';$('oa-pause').setAttribute('aria-label','Pausar jogo');if(tutorial)tutorialShow();else $('oa-coach').hidden=true;refreshMeta();render();beep(630,.12,'triangle')}
 function pause(){
  if(status==='playing'||status==='recovering'){
   status='paused';resetFrameMeter();clearFlightInput();recoveryUI();updatePowerUI();$('oa-power-status').hidden=!activePower&&powerCooldown<=0;accumulator=0;
-  $('oa-coach').hidden=true;showOverlay('Pausa','Seu voo está esperando.','▶ CONTINUAR',true);$('oa-pause').textContent='▶ Voltar';$('oa-pause').setAttribute('aria-label','Continuar jogo');
+  $('oa-coach').hidden=true;showOverlay('Pausa','Seu voo está esperando.','▶ CONTINUAR',true);$('oa-pause').textContent='Voltar';$('oa-pause').setAttribute('aria-label','Continuar jogo');
  }else if(status==='paused'){
   if(saveBlocked&&runMode!=='practice'){home();return;}
-  status=recoveryLeft>0?'recovering':'playing';updatePowerUI();$('oa-overlay').hidden=true;$('oa-pause').textContent='Ⅱ Pausa';$('oa-pause').setAttribute('aria-label','Pausar jogo');
+  status=recoveryLeft>0?'recovering':'playing';updatePowerUI();$('oa-overlay').hidden=true;$('oa-pause').textContent='Pausa';$('oa-pause').setAttribute('aria-label','Pausar jogo');
   last=performance.now();accumulator=0;resetFrameMeter();recoveryUI();if(tutorial)tutorialShow();render();
  }
 }
-function home(){clearRecovery();clearFlightInput();slipLeft=slipDirection=0;paid4=false;vaultMode=false;mission=false;tutorial=null;offerOpen=false;$('oa-coach').hidden=true;$('oa-claim').hidden=true;bonus=grace=0;activePower=null;powerCooldown=0;runAssisted=false;heldKeys.clear();playerX=sideV=0;status='menu';setScreen('menu');soundtrack();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});runMode=saveBlocked?'practice':settings.difficulty;score=0;runStars=0;curMap=profile.map<0?curMap:profile.map;preview();showOverlay('Voe sem cair!','Atravesse os portais, colete estrelas e descubra novos mundos.','▶ JOGAR');$('oa-pause').textContent='Ⅱ Pausa';refreshMeta()}
-function die(reason){if(status!=='playing')return;clearRecovery();clearFlightInput();status='over';slipLeft=slipDirection=0;tutorial=null;$('oa-coach').hidden=true;bonus=grace=0;lifeBar();activePower=null;powerCooldown=0;heldKeys.clear();if(ranked()){profile.runs++;if(runAssisted)profile.assistedBest=Math.max(profile.assistedBest,score);else profile.best=Math.max(profile.best,score);checkAchievements()}else refreshHud();updatePowerUI();beep(155,.28,'sawtooth',.06);if(settings.particles&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ $('oa-stage').classList.remove('oa-flash');void $('oa-stage').offsetWidth;$('oa-stage').classList.add('oa-flash');}showOverlay('Eita, caiu!',reason+' · '+score+' ponto'+(score===1?'':'s')+' · '+runStars+' estrela'+(runStars===1?'':'s')+(ranked()?' · +'+(profile.tokens-runTokens4)+' ✦':''),'↻ TENTAR DE NOVO',true);if(!mission)fillSummary();}
+function home(){clearRecovery();clearFlightInput();slipLeft=slipDirection=0;paid4=false;vaultMode=false;mission=false;tutorial=null;offerOpen=false;$('oa-coach').hidden=true;$('oa-claim').hidden=true;bonus=grace=0;activePower=null;powerCooldown=0;runAssisted=false;clearDirections();playerX=sideV=0;status='menu';setScreen('menu');soundtrack();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});runMode=saveBlocked?'practice':settings.difficulty;score=0;runStars=0;curMap=profile.map<0?curMap:profile.map;preview();showOverlay('Voe sem cair!','Atravesse os portais, colete estrelas e descubra novos mundos.','▶ JOGAR');$('oa-pause').textContent='Pausa';refreshMeta()}
+function die(reason){if(status!=='playing')return;clearRecovery();clearFlightInput();status='over';slipLeft=slipDirection=0;tutorial=null;$('oa-coach').hidden=true;bonus=grace=0;lifeBar();activePower=null;powerCooldown=0;clearDirections();if(ranked()){profile.runs++;if(runAssisted)profile.assistedBest=Math.max(profile.assistedBest,score);else profile.best=Math.max(profile.best,score);checkAchievements()}else refreshHud();updatePowerUI();beep(155,.28,'sawtooth',.06);if(settings.particles&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ $('oa-stage').classList.remove('oa-flash');void $('oa-stage').offsetWidth;$('oa-stage').classList.add('oa-flash');}showOverlay('Eita, caiu!',reason+' · '+score+' ponto'+(score===1?'':'s')+' · '+runStars+' estrela'+(runStars===1?'':'s')+(ranked()?' · +'+(profile.tokens-runTokens4)+' ✦':''),'↻ TENTAR DE NOVO',true);if(!mission)fillSummary();}
 function flap(){if($('oa-settings').open||root.dataset.screen==='collection')return;if(offerOpen){startTutorial();return}if(status==='menu'||status==='over'){start();return}if(status==='paused'){pause();return}if(status==='recovering'&&!resumeRecovery())return;if(status!=='playing')return;if(mission){queued=true;beep(425,.06,'triangle',.035);return}if(time-lastFlap<.11)return;lastFlap=time;v=modes[runMode].flap;beep(425,.065,'triangle',.035);if(tutorial)tutorialEvent('flap');if(fx.particles&&settings.animation)for(let i=0;i<Math.ceil(fx.trail*settings.animation/2);i++)parts.push({x:playerX+rand(-.25,.25),y:y+rand(-.15,.15),z:rand(-.1,.5),vx:rand(-.5,.5),vy:rand(-1.4,.2),vz:rand(1.3,3),life:rand(.25,.55),max:.55,stamp:own(trailCatalog,settings.trail)?settings.trail:null,tint:i,color:settings.trail==='gold'?'#ffdb70':settings.trail==='aurora'?(i%2?'#7cffe8':'#e2a2ff'):maps[curMap].glow});}
-$('oa-play').addEventListener('click',()=>{if(status==='paused')pause();else if(offerOpen)startTutorial();else start();$('oa-play').blur();});$('oa-home').addEventListener('click',home);$('oa-pause').addEventListener('click',pause);flightClick('oa-flap',flap);$('oa-recovery-resume').addEventListener('click',()=>{flap();$('oa-recovery-resume').blur()});
-canvas.addEventListener('pointerdown',e=>{
- if(e.isPrimary===false||e.button>0||!['playing','recovering'].includes(status))return;
- e.preventDefault();if(e.pointerType!=='touch')flap();
-});
-
+actionButton('oa-play',()=>{if(status==='paused')pause();else if(offerOpen)startTutorial();else start();$('oa-play').blur();});actionButton('oa-home',home);actionButton('oa-pause',pause);flightClick('oa-flap',flap);actionButton('oa-recovery-resume',()=>{flap();$('oa-recovery-resume').blur()});
 // ===== V4.1 · tutorial interativo (usa o modo Treino: sem progresso, sem consumir poderes, sem perder vidas) =====
 const tutSteps=[
- {t:'1/5 · Voar',m:'Use ↑ Voar, clique com o mouse ou aperte Espaço para subir. Solte e o bicho cai. Dê 3 batidas de asa.',goal:'flap',n:3},
+ {t:'1/5 · Voar',m:'Dê 3 batidas de asa. Use ↑ Voar, um clique curto ou a tecla de voo.',goal:'flap',n:3},
  {t:'2/5 · Altura',m:'Passe pelo vão do portal. A barra ALTURA, à direita, mostra onde fica a abertura segura.',goal:'gate',n:1},
- {t:'3/5 · Estrelas',m:'Pegue uma estrela ★ ao lado do portal (aparece a cada 2 portais): use ← → ou A/D, ou arraste no celular.',goal:'star',n:1},
+ {t:'3/5 · Estrelas',m:'Pegue uma estrela ★ a cada 2 portais. Use ← → ou arraste para os lados. Para subir enquanto arrasta, use ↑ Voar ou a tecla de voo.',goal:'star',n:1},
  {t:'4/5 · Portais e itens',m:'Passe mais 2 portais. Baús ajudam. No Clássico e Turbo, cascas de banana causam uma leve escorregada lateral. São 3 vidas, com recuperação de até 2 s e escudo curto após cada batida no voo normal.',goal:'gate',n:2},
  {t:'5/5 · Poderes',m:'Compre poderes na Lojinha ✦ e use na partida pelos botões ou teclas: 🔥 Rage [1] atravessa portais · ⚡ Velocidade [2] · ◉ Hitbox [3] encolhe · ⏱ Lento [4] desacelera.',goal:'ack',n:1}
 ];
@@ -1676,10 +1715,10 @@ function startTutorial(){tutorialQueued=true;offerOpen=false;start();tutorialQue
 function tutorialShow(){const c=$('oa-coach');if(!tutorial){c.hidden=true;return}const s=tutSteps[tutorial.step];$('oa-coach-title').textContent=s.t;$('oa-coach-text').textContent=s.m;$('oa-coach-count').textContent=s.goal==='ack'?'':tutorial.n+'/'+s.n;$('oa-coach-ack').hidden=s.goal!=='ack';c.hidden=false}
 function tutorialEvent(kind){if(!tutorial)return;const s=tutSteps[tutorial.step];if(!s||s.goal!==kind)return;tutorial.n++;if(tutorial.n>=s.n)tutorialNext();else tutorialShow()}
 function tutorialNext(){tutorial.step++;tutorial.n=0;beep(1120,.12,'triangle');if(tutorial.step>=tutSteps.length)tutorialFinish();else tutorialShow()}
-function tutorialFinish(){tutorial=null;$('oa-coach').hidden=true;settings.tutorialDone=true;saveSettings();status='over';heldKeys.clear();activePower=null;updatePowerUI();render();showOverlay('Tutorial concluído!','Você já sabe o essencial. Agora vale recorde, estrelas e tokens!','▶ JOGAR',true)}
-$('oa-coach-ack').addEventListener('click',()=>tutorialEvent('ack'));
-$('oa-coach-skip').addEventListener('click',()=>{settings.tutorialDone=true;saveSettings();home()});
-$('oa-skip-tut').addEventListener('click',()=>{settings.tutorialDone=true;saveSettings();offerOpen=false;start()});
+function tutorialFinish(){clearFlightInput();tutorial=null;$('oa-coach').hidden=true;settings.tutorialDone=true;saveSettings();status='over';activePower=null;updatePowerUI();render();showOverlay('Tutorial concluído!','Você já sabe o essencial. Agora vale recorde, estrelas e tokens!','▶ JOGAR',true)}
+actionButton('oa-coach-ack',()=>tutorialEvent('ack'));
+actionButton('oa-coach-skip',()=>{settings.tutorialDone=true;saveSettings();home()});
+actionButton('oa-skip-tut',()=>{settings.tutorialDone=true;saveSettings();offerOpen=false;start()});
 $('oa-tutorial-btn').addEventListener('click',()=>{closeSettings();startTutorial()});
 function offerTutorial(){if($('oa-settings').open)return;offerOpen=true;status='menu';runMode=settings.difficulty;setScreen('game');preview();showOverlay('Primeira vez por aqui?','Um tutorial rápido (~30 s) mostra como voar, passar portais, pegar estrelas e usar poderes. Dá para pular agora e rever depois em Configurações.','▶ TUTORIAL',true);refreshMeta();render()}
 function playClick(){if(!settings.tutorialDone&&profile.runs===0&&!saveBlocked&&!writerPending){offerTutorial();return}start()}
@@ -1713,7 +1752,7 @@ function showKeys(){
  for(const k of Object.keys(defaults))$('bind-'+k).textContent=listening===k?'…':keyLabel(settings.keys[k]);
  $('oa-kfly').textContent=keyLabel(settings.keys.flap);
  $('oa-kpause').textContent=keyLabel(settings.keys.pause);
- $('oa-full').title='Tela cheia ('+keyLabel(settings.keys.full)+')';$('oa-full').setAttribute('aria-label',(document.fullscreenElement?'Sair da tela cheia':'Tela cheia')+' ('+keyLabel(settings.keys.full)+')');
+ updateFullscreenLabel();
  for(const [k,id,arrow] of [['left','a','←'],['right','d','→'],['up','w','↑'],['down','s','↓']])$('oa-pad-'+id).textContent=keyLabel(settings.keys[k])+' '+arrow;
 }
 for(const k of Object.keys(defaults))$('bind-'+k).addEventListener('click',()=>{listening=k;showKeys();$('key-msg').textContent=actions[k]+' · pressione uma letra, número ou espaço. Esc cancela.'});
@@ -1757,13 +1796,13 @@ document.addEventListener('keydown',e=>{
   if(fly||left||right||descend){
    e.preventDefault();
    if(fly)flap();
-   else if(resumeRecovery()&&(left||right))heldKeys.add(left?'KeyA':'KeyD');
+   else if(resumeRecovery()&&(left||right))holdDirection(code,left?'KeyA':'KeyD');
   }
   return;
  }
  if(status==='playing'){
   for(const id of Object.keys(powers))if(code===k[id]){e.preventDefault();activatePower(id);return}
-  if(code==='ArrowLeft'||code==='ArrowRight'||(settings.wasd&&[k.left,k.right].includes(code))){e.preventDefault();heldKeys.add(code===k.left||code==='ArrowLeft'?'KeyA':'KeyD');return}
+  if(code==='ArrowLeft'||code==='ArrowRight'||(settings.wasd&&[k.left,k.right].includes(code))){e.preventDefault();holdDirection(code,code===k.left||code==='ArrowLeft'?'KeyA':'KeyD');return}
   if(code==='ArrowDown'||(settings.wasd&&code===k.down)){e.preventDefault();mission?down=true:v=Math.min(v,-3.1);return}
  }
  if(code===k.flap||code==='ArrowUp'||(settings.wasd&&code===k.up)){
@@ -1771,23 +1810,57 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();flap();
  }else if(code===k.retry&&status==='over'){e.preventDefault();start()}
 });
-document.addEventListener('keyup',e=>{
- if(e.code===settings.keys.left||e.code==='ArrowLeft')heldKeys.delete('KeyA');
- if(e.code===settings.keys.right||e.code==='ArrowRight')heldKeys.delete('KeyD');
-});
-canvas.addEventListener('pointerdown',e=>{if(e.isPrimary!==false&&e.button===0&&status==='playing'&&!dragX){dragX={id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch',when:performance.now(),moved:false,origin:playerX,target:playerX};canvas.setPointerCapture?.(e.pointerId)}});
-canvas.addEventListener('pointermove',e=>{
- if(!dragX||dragX.id!==e.pointerId||status!=='playing')return;
- if(Math.hypot(e.clientX-dragX.x,e.clientY-dragX.y)>9)dragX.moved=true;
- if(mission||dragX.touch&&!dragX.moved)return;
- dragX.target=clamp(dragX.origin+(e.clientX-dragX.x)*5.3/Math.max(1,canvas.getBoundingClientRect().width),-2.65,2.65);
-});
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(dragX&&dragX.id===e.pointerId){
- const d=dragX;dragX=null;if(!mission)sideV=0;
- if(ev==='pointerup'&&status==='playing'&&settings.tapFly&&d.touch&&!d.moved&&performance.now()-d.when<300&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<=9)flap();
-}});
+document.addEventListener('keyup',e=>releaseDirection(e.code));
+// One gesture owns the flight area. A finger on a button can be the primary touch.
+// Commit a flap only after release, when we know this was not a drag.
+function flightPointerStart(e){
+ if(dragX||e.button!==0||!['playing','recovering'].includes(status))return;
+ const touch=e.pointerType==='touch';
+ if(!touch&&e.isPrimary===false)return;
+ e.preventDefault();
+ const rect=canvas.getBoundingClientRect();
+ // Invert the projection at the player's depth. Measure once, not per move.
+ const scale=Math.min(rect.width/W,rect.height/H);
+ dragX={id:e.pointerId,x:e.clientX,y:e.clientY,touch,when:performance.now(),
+  moved:false,steer:false,slop:touch?9:5,target:playerX,origin:playerX,
+  units:-cam.z/(cam.f*Math.max(.01,scale))};
+ canvas.setPointerCapture?.(e.pointerId);
+}
+function flightPointerMove(e){
+ const d=dragX;
+ if(!d||d.id!==e.pointerId)return;
+ const dx=e.clientX-d.x;
+ if(Math.hypot(dx,e.clientY-d.y)>d.slop)d.moved=true;
+ if(mission||(!d.steer&&Math.abs(dx)<=d.slop))return;
+ if(status==='recovering'){
+  if(!resumeRecovery())return;
+  dragX=d;
+ }
+ if(status!=='playing')return;
+ if(!d.steer){d.steer=true;d.origin=playerX}
+ d.target=clamp(d.origin+dx*d.units,-2.65,2.65);
+}
+function flightPointerEnd(e){
+ const d=dragX;
+ if(!d||d.id!==e.pointerId)return;
+ dragX=null;
+ if(d.steer)sideV=0;
+ if(e.type!=='pointerup'||e.button!==0||d.moved||d.touch&&!settings.tapFly)return;
+ if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>d.slop||performance.now()-d.when>=(d.touch?300:450))return;
+ if(status==='playing'||status==='recovering')flap();
+}
+canvas.addEventListener('pointerdown',flightPointerStart);
+canvas.addEventListener('pointermove',flightPointerMove);
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,flightPointerEnd);
 window.addEventListener('blur',()=>{clearFlightInput();if(status==='playing'||status==='recovering')pause()});
- for(const [key,id] of [['KeyA','oa-pad-a'],['KeyD','oa-pad-d'],['KeyA','left44'],['KeyD','right44']]){const b=$(id);b.addEventListener('pointerdown',e=>{if(status==='recovering'&&!resumeRecovery())return;if(status!=='playing')return;e.preventDefault();heldKeys.add(key);b.setPointerCapture?.(e.pointerId);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>heldKeys.delete(key));}
+for(const [key,id] of [['KeyA','oa-pad-a'],['KeyD','oa-pad-d'],['KeyA','left44'],['KeyD','right44']]){
+ const b=$(id);
+ b.addEventListener('pointerdown',e=>{
+  if(e.button!==0||status==='recovering'&&!resumeRecovery()||status!=='playing')return;
+  e.preventDefault();holdDirection(e.pointerId,key);b.setPointerCapture?.(e.pointerId);
+ });
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>releaseDirection(e.pointerId));
+}
  flightClick('oa-pad-w',flap);flightClick('oa-pad-s',()=>{if(status==='recovering'){resumeRecovery();return}if(status==='playing')mission?down=true:v=Math.min(v,-3.1)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(status==='playing'||status==='recovering'))pause()});
 function progressSpeed(mode,points,seconds=time){
@@ -1806,11 +1879,12 @@ function step(dt){
  const speed=rage?Math.max(normalSpeed,activePower.dash):normalSpeed*(activePower?.key==='speed'?1.35:activePower?.key==='slow'||bonus>0?.68:1);
  slipLeft=Math.max(0,slipLeft-dt);
  const slide=slipDirection*.9*(slipLeft/.7);
- const lateral=dragX?clamp((dragX.target-playerX)*9,-3.6,3.6):(Number(heldKeys.has('KeyD'))-Number(heldKeys.has('KeyA')))*3.6;
+ const steering=dragX?.steer;
+ const lateral=steering?clamp((dragX.target-playerX)*9,-3.6,3.6):(Number(heldKeys.has('KeyD'))-Number(heldKeys.has('KeyA')))*3.6;
  sideV+=(lateral-sideV)*Math.min(1,dt*12);
- const dx=dragX?clamp(sideV*dt,Math.min(0,dragX.target-playerX),Math.max(0,dragX.target-playerX)):sideV*dt;
+ const dx=steering?clamp(sideV*dt,Math.min(0,dragX.target-playerX),Math.max(0,dragX.target-playerX)):sideV*dt;
  playerX=clamp(playerX+dx+slide*dt,-2.65,2.65);
- if(playerX<=-2.65||playerX>=2.65||dragX&&Math.abs(dragX.target-playerX)<.005)sideV=0;
+ if(playerX<=-2.65||playerX>=2.65||steering&&Math.abs(dragX.target-playerX)<.005)sideV=0;
  v-=mode.gravity*(runMode==='practice'?1:Math.min(1,.45+time*.55))*dt;y+=v*dt;road+=speed*dt;
  mapFlash=Math.max(0,mapFlash-dt);
  bank+=(clamp(-v*.075,-.38,.38)-bank)*Math.min(1,dt*10);

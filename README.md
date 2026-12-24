@@ -1,5 +1,12 @@
-# Orbital · Animals — V4.7.1
+# Orbital · Animals — V4.7.2
 Jogo arcade de voo em perspectiva 3D, com animais de memes, 31 skins, 12 mapas, 44 conquistas e loja de poderes e rastros. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## V4.7.2 · Controles de voo
+
+- **No computador**, dê um clique curto no cenário para subir. A batida de asa acontece ao soltar. Arraste para os lados para mover o bicho sem fazê-lo pular. Para subir durante o arrasto, use Espaço ou sua tecla de voo.
+- **No celular**, toque em ↑ Voar e use outro dedo para arrastar para os lados. A ordem dos dedos é livre. Para subir também com um toque curto no cenário, ative Configurações → Controles → Toque no cenário para voar. Essa opção continua desligada por padrão.
+- **Direcional na tela** fica em Configurações → Controles → Botões de direção na tela. No Voo do Cofre e no Desafio do Ninho, use as setas para o movimento lateral. O arrasto lateral pertence às partidas comuns.
+- Girar o celular pausa a partida. Use Continuar quando estiver pronto. Em telas curtas, deslize os detalhes do resumo para ver todas as metas.
 
 ## V4.7.1 · Plantão no Ninho
 
@@ -149,20 +156,20 @@ Abra http://127.0.0.1:8000. Se a porta estiver em uso, use 8001 (e abra http://1
 
 ## Atualizar o GitHub Pages
 1. Faça uma cópia de segurança da pasta atual.
-2. Extraia o patch V4.7.1 sobre a pasta do repositório V4.6.1 ou V4.7.0. Mescle a pasta assets e preserve o restante do projeto, incluindo .git e os arquivos do bot. Confira alterações locais antes de substituir arquivos.
-3. Teste localmente. Confira a lista antes de fazer o commit.
+2. Extraia o patch V4.7.2 sobre a pasta da V4.7.1. Ele também serve para a V4.7.0, pois já inclui a correção do sorriso. Preserve os demais arquivos do projeto. Quem usa uma versão mais antiga deve usar o pacote completo.
+3. Teste localmente e confira os arquivos antes de fazer o commit.
 ```bash
 git status
-git add -- index.html game.js carinho.css noite.css assets/galinha-batman.webp assets/personagens-10.webp assets/music/vigia.mp3 assets/cinema/gato.mp4 assets/cinema/treino.mp4 assets/cinema/banho.mp4 README.md TESTES.md AUDITORIA.md MUSIC_LICENSES.md
+git add -- index.html game.js style.css README.md TESTES.md AUDITORIA.md
 git --no-pager diff --cached --stat
-git commit -m "Orbital Animals V4.7.1 - Plantão no Ninho"
+git commit -m "Orbital Animals V4.7.2 - Ajustes de mouse e controles no celular"
 git push
 ```
 O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache, Ctrl+F5. Antes de reverter, leia a seção de compatibilidade do progresso e preserve os backups. A V4.4.4 mantém o envelope, mas introduz o checkpoint economyStars; leia a compatibilidade antes de qualquer downgrade. Ao voltar para uma versão antiga, uma skin adicionada na V4.3 pode deixar de estar selecionada e os níveis voltam à escala antiga.
 
 ## Música local e tela cheia
 - Clique em Ativar música. Em Configurações → Áudio, selecione uma playlist, uma faixa fixa ou desativada; use Próxima faixa para avançar. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
-- F ou ⛶ abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário usa 4:3 em celular estreito na vertical e 16:9 nas demais telas, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
+- F ou o botão de tela cheia abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário usa 4:3 em celular estreito na vertical e 16:9 nas demais telas, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
 - As dez músicas já vêm prontas em assets/music/oa0.mp3 a oa9.mp3. Não há dependência de streaming externo. O pacote total de áudio ocupa cerca de 21,7 MB, mas só a faixa escolhida é solicitada. Os arquivos opcionais antigos não são utilizados.
 - A política CSP continua permitindo somente mídia da própria origem. Links de créditos externos abrem por escolha do jogador.
 
