@@ -25,13 +25,13 @@
   <meta name="twitter:description" content="Jogo arcade de voo com mapas, skins e conquistas.">
   <meta name="twitter:image" content="https://carlos777-stech.github.io/git/assets/og-image.jpg">
   <link rel="icon" href="assets/mascote.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=4.7.2">
+  <link rel="stylesheet" href="style.css?v=4.8.0">
   <link rel="stylesheet" href="segredos.css?v=4.6.0">
   <link rel="stylesheet" href="jazz.css?v=4.6.0">
   <link rel="stylesheet" href="carinho.css?v=4.7.0">
   <link rel="stylesheet" href="cofre.css?v=4.6.0">
   <link rel="stylesheet" href="noite.css?v=4.7.0">
-  <script src="game.js?v=4.7.2" defer></script>
+  <script src="game.js?v=4.8.0" defer></script>
   <script src="settings-tabs.js?v=4.6.0" defer></script>
   <script src="segredos.js?v=4.6.0" defer></script>
 </head>
@@ -48,10 +48,30 @@
           <p class="oa-tagline">A gravidade é coisa séria. Os bichos, nem tanto.</p>
         </div>
         <nav class="oa-main-actions" aria-label="Ações principais">
-          <button hidden id="oa-ninho" class="oa-main-button"><span><img src="assets/icons/egg.webp" class="oa-ui-icon oa-icon-egg" alt="" draggable="false"></span><b>Desafio do Ninho</b><span>→</span></button><button class="oa-main-button oa-main-play" id="oa-menu-play"><span aria-hidden="true"><svg class="oa-menu-glyph" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4a1 1 0 0 1 1.5-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6 20Z"/></svg></span><b>Jogar</b><span class="oa-action-arrow" aria-hidden="true">→</span></button>
-          <button class="oa-main-button" id="oa-menu-collection"><span aria-hidden="true">★</span><b>Coleção e pets</b><span class="oa-action-arrow" aria-hidden="true">→</span></button>
-          <button class="oa-main-button oa-main-shop" id="oa-menu-shop"><span aria-hidden="true">✦</span><b>Lojinha</b><span class="oa-action-arrow" aria-hidden="true">→</span></button><button class="oa-main-button" id="oa-menu-settings"><span aria-hidden="true">⚙</span><b>Configurações</b><span class="oa-action-arrow" aria-hidden="true">→</span></button>
-          <a class="oa-main-button oa-discord" href="https://discord.gg/S2VKP5bbKk" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img class="oa-discord-icon" src="assets/discord.webp" alt=""><b>Discord</b><span class="oa-action-arrow" aria-hidden="true"><svg class="oa-menu-glyph" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a>
+          <button hidden id="oa-ninho" class="oa-main-button">
+            <span class="oa-action-icon" aria-hidden="true"><img src="assets/icons/egg.webp" class="oa-ui-icon oa-icon-egg" alt="" draggable="false"></span>
+            <b>Desafio do Ninho</b><span class="oa-action-arrow" aria-hidden="true">→</span>
+          </button>
+          <button id="oa-menu-play" class="oa-main-button oa-main-play">
+            <span class="oa-action-icon" aria-hidden="true"><svg class="oa-menu-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4.8a1 1 0 0 1 1.5-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2A1 1 0 0 1 7 19.2Z"/></svg></span>
+            <b>Jogar</b><span class="oa-action-arrow" aria-hidden="true">→</span>
+          </button>
+          <button id="oa-menu-collection" class="oa-main-button">
+            <span class="oa-action-icon" aria-hidden="true"><svg class="oa-menu-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></span>
+            <b>Coleção e pets</b><span class="oa-action-arrow" aria-hidden="true">→</span>
+          </button>
+          <button id="oa-menu-shop" class="oa-main-button oa-main-shop">
+            <span class="oa-action-icon" aria-hidden="true"><svg class="oa-menu-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3c1.1 5.2 2.6 6.7 8 8-5.4 1.3-6.9 2.8-8 8-1.2-5.2-2.7-6.7-8-8 5.3-1.3 6.8-2.8 8-8Z"/><path d="M19 2v4m-2-2h4"/></svg></span>
+            <b>Lojinha</b><span class="oa-action-arrow" aria-hidden="true">→</span>
+          </button>
+          <button id="oa-menu-settings" class="oa-main-button">
+            <span class="oa-action-icon" aria-hidden="true"><svg class="oa-menu-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg></span>
+            <b>Configurações</b><span class="oa-action-arrow" aria-hidden="true">→</span>
+          </button>
+          <a class="oa-main-button oa-discord" href="https://discord.gg/S2VKP5bbKk" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+            <span class="oa-action-icon" aria-hidden="true"><img class="oa-discord-icon" src="assets/discord.webp" alt=""></span>
+            <b>Discord</b><span class="oa-action-arrow" aria-hidden="true"><svg class="oa-menu-glyph" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span>
+          </a>
         </nav>
       </div>
       <div class="oa-mascot-area" id="oa-mascot-area">
@@ -430,7 +450,7 @@
       </div>
     </section>
     <section role="tabpanel" id="prefs-about" aria-labelledby="prefs-tab-about" hidden>
-      <div class="prefs-about"><img src="assets/mascote.webp" alt="" width="84" height="84"><div><h3>Orbital <span>· Animals</span></h3><p>V4.7.2 · Carlos777-stech</p></div></div>
+      <div class="prefs-about"><img src="assets/mascote.webp" alt="" width="84" height="84"><div><h3>Orbital <span>· Animals</span></h3><p>V4.8.0 · Carlos777-stech</p></div></div>
       <p class="oa-privacy-note">O progresso fica neste navegador. O GitHub Pages registra o endereço IP por segurança. Os links do Discord abrem um serviço externo.</p>
       <details class="oa-mixer"><summary>Créditos e licenças</summary><p>Os efeitos do jogo são sintetizados. As músicas são de artistas independentes, obtidas no Free Music Archive.</p><p>Faixas dedicadas ao domínio público em <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>. Conversão para MP3 compacto, nivelamento de volume, fades no player e reprodução contínua. Sem endosso dos artistas.</p><ul class="oa-music-credits"><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/single/nouvelle-vague/">nouvelle vague.</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/quiet-music/esperanza-linda-aflicao/">(esperanza) linda aflição.</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/sax-and-piano-free-track/">Sax and Piano (free track)</a> — Maarten Schellekens</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/2-jazz/">2 (jazz)</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/art-flower/all-that-jazz/art-flower-find-yours-dreams/">Art Flower - Find Yours Dreams</a> — Art Flower</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/oji/nightowl/in-the-morning/">in the morning</a> — oji</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/rock-montage/classic/">Classic</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/night-driving/">Night Driving</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/dream-pop/">Dream Pop</a> — HoliznaCC0</li><li><a target="_blank" rel="noopener noreferrer" href="https://freemusicarchive.org/music/holiznacc0/bassic/make-funk/">Make Funk</a> — HoliznaCC0</li></ul>Fontes Nunito e Caveat · SIL OFL. Licenças na pasta assets/fonts.</details>
     </section>

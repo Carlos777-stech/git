@@ -1,3 +1,19 @@
+# V4.8.0 · Além da Órbita — revisão de integração
+
+- Integração do glow up do Codex (arquivos do ZIP comparativo, base bb7e81d) com dez conquistas comuns novas para visitantes. A edição conectada mantém o catálogo anterior.
+- Verificações executadas nesta revisão: hash dos quatro arquivos de origem, aplicação do patch integrado sem conflitos, sintaxe de game.js (Node.js), teste isolado do catálogo real (54 públicas, 41 privadas, 12 secretas públicas), IDs únicos, limite de 64 IDs, desbloqueio abaixo/no/acima do requisito, separação de recordes assistidos e seleção da próxima meta.
+- Reproduzir: `node --check game.js` e `node tests/achievements.cjs`.
+- Limitações: o executável do Chromium neste ambiente não está instalado por completo; não foi possível iniciar o navegador. Os recursos visuais e scripts auxiliares foram recuperados e conferidos, mas a reprodução de áudio/vídeo, testes completos de save, controles, FPS real, celular físico e integração privada não foram executados. Os testes abaixo da revisão visual são os relatados pelo Codex, não repetidos nesta revisão.
+- Não publicar antes de testar esses pontos. Sem alteração de preços, física ou formato do save nesta integração.
+
+# Revisão visual sobre a V4.7.2
+
+No Chromium, o menu inicial solicitou os mesmos 26 caminhos de recursos da base `bb7e81d`. Em 390 × 844, o botão Jogar passou de 453 para 395 px a partir do topo.
+
+- Com mouse e teclado em 1366 × 768 e toque emulado em 390 × 844, foram verificados o tutorial, o voo, a pausa, a retomada, as seis abas da coleção e as configurações. A skin e o tema escolhidos continuaram selecionados após recarregar.
+- O menu, a coleção, a loja e a pausa também foram verificados em larguras de 320 a 1440 px, incluindo 844 × 390 em paisagem. A seta do menu respeitou a preferência de movimento reduzido, e as marcas circulares ficaram ocultas no perfil Batata e no Jazz Night.
+- Para repetir o teste de retorno por toque, inicie um voo em 390 × 844, pause e toque em Menu no cartão de pausa. Levante o dedo. O menu principal deve continuar aberto até o próximo toque.
+
 # V4.7.2 · Controles de voo
 
 Testes locais sobre a V4.7.1 em Chromium sem GPU, com mouse, teclado e toque emulado. O navegador rodou no ambiente de testes. As barras do navegador foram simuladas reduzindo a área útil. O teste não mede FPS nem latência em celulares físicos.

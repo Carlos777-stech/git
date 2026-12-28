@@ -390,8 +390,9 @@ const medalArt={
  solo:['#cebeff','M4 10H44V38H4Z','M14 11V37M24 11V37M34 11V37M12 11V24H16V11M32 11V24H36V11'],
  master:['#ffd079','M24 2L30 9L40 8L39 18L46 24L39 30L40 40L30 39L24 46L18 39L8 40L9 30L2 24L9 18L8 8L18 9Z','M12 19L19 23L24 15L29 23L36 19L33 31H15Z']
 };
+const milestoneArt={oa40:"total100",oa60:"galaxy",oa150:"master",classic75:"century",turbo35:"turbo10",turbo60:"jet4",total1000:"sky4",total5000:"thirty",stars500:"star30",stars1500:"nova4"};
 function achievementIcon(a,inline=false){
- const art=medalArt[a.id];
+ const art=medalArt[a.id]||medalArt[milestoneArt[a.id]];
  if(!art||typeof Path2D==='undefined')return document.createTextNode(a.icon||'✦');
  const [color,shape,detail]=art;
  const c=document.createElement('canvas');
@@ -420,6 +421,10 @@ for(const [id,n,label,key,goal] of [['skinbanana','Primeira bicada · Galinha Ba
  ['skincavalo','Galope nas nuvens · Cavalelha','mapas visitados','visited',5],
  ['jet4','Sem freio','portais no recorde Turbo','turboBest',18],['bank4','Tesouro da Lua','tokens acumulados','tokensEarned',500],['rage4','Desmonta-tudo','portais quebrados','broken',20],['sky4','Entrega expressa','portais atravessados','total',250],['nova4','Supernova','estrelas coletadas','stars',200]]){
  achievements.push({id,n,desc:goal+' '+label,key,goal,ok:p=>progress4(p,key)>=goal})
+}
+// Novos marcos: usam estatísticas existentes, sem recompensas ou mudanças de save.
+if(!account)for(const [id,n,label,key,goal,icon] of [["oa40","Além da órbita","portais no recorde sem assistência","best",40,"🪐"],["oa60","Horizonte distante","portais no recorde sem assistência","best",60,"🌠"],["oa150","Lenda do universo","portais no recorde sem assistência","best",150,"👑"],["classic75","Piloto de elite","portais no recorde Clássico","classicBest",75,"🪽"],["turbo35","Velocidade orbital","portais no recorde Turbo","turboBest",35,"⚡"],["turbo60","Além da luz","portais no recorde Turbo","turboBest",60,"🚀"],["total1000","Mil órbitas","portais atravessados","total",1000,"🌌"],["total5000","Uma vida nas estrelas","portais atravessados","total",5000,"🏆"],["stars500","Cartógrafo estelar","estrelas coletadas","stars",500,"✨"],["stars1500","Céu particular","estrelas coletadas","stars",1500,"💫"]]) {
+ achievements.push({id,n,desc:goal+" "+label,key,goal,icon,ok:p=>progress4(p,key)>=goal});
 }
 for(const [id,n,desc,icon] of secretList)achievements.push({id,n,desc,icon,secret:true,ok:p=>p.secrets.includes(id)});
 let lineCount=0,slips=0,sectorStars=0,runEggs=0,combo='',napTime=0;
@@ -1158,6 +1163,10 @@ function setScreen(next){
  $('oa-game-view').hidden=next==='menu';
  if(next==='menu')resetMascot();else{combo='';endDrag();mascotHover=false;clearMascotReaction();wakeMascot();setMascotHelp(false);}
 }
+// A release that closed this view must not click the menu now under the finger.
+$('oa-game-view').addEventListener('touchend',e=>{
+ if(e.currentTarget.hidden&&e.cancelable)e.preventDefault();
+},{passive:false});
 // Visual preferences never select the simulation rate, gate layout or collision radius.
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const profiles={
@@ -1728,7 +1737,7 @@ const statVal=k=>k==='secretCount'?profile.secrets.length:k==='xp'?profile.total
 function nextGoals(){
  let ns=null,na=null;
  for(const s of skins){if(s.req(profile))continue;const g=skinGoals[s.i];if(!g)continue;const val=statVal(g[0]),f=Math.min(1,val/g[1]);if(!ns||f>ns.f)ns={s,val,goal:g[1],f}}
- for(const a of achievements){if(profile.ach.includes(a.id)||a.id==='collection')continue;const g=goals4[a.id];if(!g)continue;const val=g[0]==='level'?level():g[0]==='skins'?skins.filter(u=>u.req(profile)).length:progress4(profile,g[0]),f=Math.min(1,val/g[1]);if(!na||f>na.f)na={a,val,goal:g[1],f}}
+ for(const a of achievements){if(profile.ach.includes(a.id)||a.id==='collection')continue;const g=goals4[a.id]||(a.key&&a.goal?[a.key,a.goal]:null);if(!g)continue;const val=g[0]==='level'?level():g[0]==='skins'?skins.filter(u=>u.req(profile)).length:progress4(profile,g[0]),f=Math.min(1,val/g[1]);if(!na||f>na.f)na={a,val,goal:g[1],f}}
  return {ns,na};
 }
 function fillSummary(){

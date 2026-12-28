@@ -30,7 +30,7 @@ O toque curto no cenário para voar é opcional no celular. Personalize os contr
 
 ## Próxima atualização — Além da Órbita
 
-A V4.8.0 está em desenvolvimento: refinamento visual, expansão das conquistas e revisão de jogabilidade. As mudanças ainda precisam de integração e testes antes da publicação.
+A V4.8.0 está em revisão nesta branch: menu e coleção refinados, dez novas conquistas para visitantes (54 no total) e correção de toque ao voltar da pausa. A versão publicada continua V4.7.2 até a aprovação dos testes. A edição autenticada mantém o catálogo anterior.
 
 ## Executar localmente
 
