@@ -968,7 +968,7 @@ function tickAwards(dt){
  const old=profile.lastRewardLevel,checkpoint=getLevel(profile),count=levelInfo((checkpoint-1)*15).level-levelInfo((old-1)*15).level;
  profile.lastRewardLevel=checkpoint;profile.rewardDebt+=(checkpoint-old-count)*5;
  if(count){earn(count*5);notify('⬆ Nível '+level()+'! +'+(count*5)+' tokens');}
- }for(const a of achievements)if(a.ok(profile)&&!profile.ach.includes(a.id)){profile.ach.push(a.id);newOne.push(a)}let n=skins.filter(s=>s.req(profile)).length;if(n>recentSkinCount){recentSkinCount=n;notify('🔓 Skin desbloqueada!');beep(1050,.18,'triangle')}
+ }for(const a of achievements)if(!profile.ach.includes(a.id)&&a.ok(profile)){profile.ach.push(a.id);newOne.push(a)}let n=skins.filter(s=>s.req(profile)).length;if(n>recentSkinCount){recentSkinCount=n;notify('🔓 Skin desbloqueada!');beep(1050,.18,'triangle')}
  const saved=save();
  if(saved&&newOne.length)awardQueue.push(...newOne);
  refreshMeta();return saved;
@@ -1890,7 +1890,7 @@ function step(dt){
  if(status!=='playing')return;
  if(mission){missionStep();return}
  grace=Math.max(0,grace-dt);if(bonus>0){bonus=Math.max(0,bonus-dt);lifeBar()}
- time+=dt;if(!tutorial&&Math.floor(time*4)!==Math.floor((time-dt)*4))$('oa-pace').textContent='⚡ '+progressSpeed(runMode,score).toFixed(1)+' u/s';const mode=modes[runMode],normalSpeed=runMode==='practice'&&tutorial?progressSpeed(runMode,score)*.85:progressSpeed(runMode,score);
+ time+=dt;if(!tutorial&&Math.floor(time*4)!==Math.floor((time-dt)*4))hudText('oa-pace','⚡ '+progressSpeed(runMode,score).toFixed(1)+' u/s');const mode=modes[runMode],normalSpeed=runMode==='practice'&&tutorial?progressSpeed(runMode,score)*.85:progressSpeed(runMode,score);
  const rage=activePower?.key==='rage',mini=activePower?.key==='mini';
  const speed=rage?Math.max(normalSpeed,activePower.dash):normalSpeed*(activePower?.key==='speed'?1.35:activePower?.key==='slow'||bonus>0?.68:1);
  slipLeft=Math.max(0,slipLeft-dt);
