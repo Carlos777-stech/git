@@ -513,7 +513,13 @@ function canWrite(){
  catch(e){blockSave('Não foi possível acessar o save. Recarregue a página para tentar novamente.');}
  return false;
 }
+const perfProbe=new URLSearchParams(location.search).get('oaPerf')==='1'?{rows:[],cursor:0,saveMs:0,saves:0}:null;
+if(perfProbe)window.oaPerfReport=()=>{const n=perfProbe.rows.length,start=Math.max(0,perfProbe.cursor-n);return Array.from({length:n},(_,i)=>({...perfProbe.rows[(start+i)%600]}));};
 function save(){
+ if(!perfProbe)return saveCore();
+ const start=performance.now();try{return saveCore()}finally{perfProbe.saveMs+=performance.now()-start;perfProbe.saves++;}
+}
+function saveCore(){
  if(!canWrite())return false;
  if(!cleanProfile(profile)){blockSave('Progresso inconsistente. O último save válido foi preservado; recarregue a página.');return false;}
  const data=JSON.stringify(profile);
@@ -981,34 +987,35 @@ function getSpriteBounds(s,im){
 }
 function drawSkin(c,s,x,y,w,h){const im=atlasImages[s.atlas];if(im&&im.complete&&im.naturalWidth){const [sx,sy,sw,sh]=getSpriteBounds(s,im),scale=Math.min(w/sw,h/sh);c.drawImage(im,sx,sy,sw,sh,x+(w-sw*scale)/2,y+(h-sh*scale)/2,sw*scale,sh*scale);return}c.save();c.font=Math.floor(Math.min(w,h)*.63)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(s.emoji,x+w/2,y+h/2);c.restore();}
 function updateAvatar(){let c=$('oa-avatar').getContext('2d');c.clearRect(0,0,144,144);drawSkin(c,skinNow(),0,0,144,144);}
+function hudText(id,value){const node=$(id),text=String(value);if(node.textContent!==text)node.textContent=text;}
 function refreshHud(){
  $('oa-pad').hidden=!mission&&!settings.touchPad;root.dataset.mission=mission?'yes':'no';
  lifeBar();
- $('oa-score').textContent=score;
- $('oa-record-label').textContent=runAssisted?'Com poderes':'Recorde';$('oa-hud-tokens').textContent=profile.tokens;
- $('oa-record').textContent=runMode==='practice'?'—':runAssisted?profile.assistedBest:runMode==='turbo'?profile.turboBest:profile.classicBest;
- $('oa-stars-label').textContent=runMode==='practice'?'Estrelas (treino)':'Estrelas';
- $('oa-stars').textContent=runMode==='practice'?runStars:profile.stars;
- $('oa-biome').textContent=maps[curMap].n;
+ hudText('oa-score',score);
+ hudText('oa-record-label',runAssisted?'Com poderes':'Recorde');hudText('oa-hud-tokens',profile.tokens);
+ hudText('oa-record',runMode==='practice'?'—':runAssisted?profile.assistedBest:runMode==='turbo'?profile.turboBest:profile.classicBest);
+ hudText('oa-stars-label',runMode==='practice'?'Estrelas (treino)':'Estrelas');
+ hudText('oa-stars',runMode==='practice'?runStars:profile.stars);
+ hudText('oa-biome',maps[curMap].n);
  $('oa-progress').value=score%6;
- $('oa-zone-value').textContent=' PORTAL '+(score%6+1)+' / 6';
- $('oa-mode-label').textContent=status==='menu'?modes[saveBlocked?'practice':settings.difficulty].name:modes[runMode].name+(runMode==='practice'?' · SEM PROGRESSO':runAssisted?' · COM PODERES':'');
- if(mission){$('oa-mode-label').textContent='NINHO';$('oa-zone-value').textContent='PORTAL '+Math.min(6,score+1)+' / 6';$('oa-progress').value=score;$('oa-stars-label').textContent='Estrelas';}
+ hudText('oa-zone-value',' PORTAL '+(score%6+1)+' / 6');
+ hudText('oa-mode-label',status==='menu'?modes[saveBlocked?'practice':settings.difficulty].name:modes[runMode].name+(runMode==='practice'?' · SEM PROGRESSO':runAssisted?' · COM PODERES':''));
+ if(mission){hudText('oa-mode-label','NINHO');hudText('oa-zone-value','PORTAL '+Math.min(6,score+1)+' / 6');$('oa-progress').value=score;hudText('oa-stars-label','Estrelas');}
  const count=skins.filter(s=>s.req(profile)).length;
  const baseSpeed=progressSpeed(runMode,score);
  $('oa-pace').hidden=mission||status==='menu'||root.dataset.screen!=='game';
- $('oa-pace').textContent='⚡ '+baseSpeed.toFixed(1)+' u/s';
- if(vaultMode){$('oa-mode-label').textContent='COFRE · VOO VALIDÁVEL';$('oa-stars-label').textContent='Ovinhos da rodada';$('oa-stars').textContent=vaultRunEggs;}
- $('oa-menu-best').textContent=profile.best;
- $('oa-menu-stars').textContent=profile.stars;
- $('oa-menu-tokens').textContent=profile.tokens;$('oa-shop-tokens').textContent='✦ '+profile.tokens;$('oa-assisted-best').textContent=profile.assistedBest;updatePowerUI();
- $('oa-menu-skins').textContent=count+'/'+skins.length;
- $('oa-level-label').textContent='Nível '+level();
+ hudText('oa-pace','⚡ '+baseSpeed.toFixed(1)+' u/s');
+ if(vaultMode){hudText('oa-mode-label','COFRE · VOO VALIDÁVEL');hudText('oa-stars-label','Ovinhos da rodada');hudText('oa-stars',vaultRunEggs);}
+ hudText('oa-menu-best',profile.best);
+ hudText('oa-menu-stars',profile.stars);
+ hudText('oa-menu-tokens',profile.tokens);hudText('oa-shop-tokens','✦ '+profile.tokens);hudText('oa-assisted-best',profile.assistedBest);updatePowerUI();
+ hudText('oa-menu-skins',count+'/'+skins.length);
+ hudText('oa-level-label','Nível '+level());
  const lv=levelInfo(xp());$('oa-level-fill').style.width=(lv.current/lv.need*100)+'%';
- $('oa-level-detail').textContent=lv.current+'/'+lv.need+' XP';
- $('oa-skin-count').textContent=count+'/'+skins.length;
- $('oa-ach-count').textContent=profile.ach.length+'/'+achievements.length;
- $('oa-ach-detail').textContent=profile.ach.length+' de '+achievements.length+' desbloqueados';
+ hudText('oa-level-detail',lv.current+'/'+lv.need+' XP');
+ hudText('oa-skin-count',count+'/'+skins.length);
+ hudText('oa-ach-count',profile.ach.length+'/'+achievements.length);
+ hudText('oa-ach-detail',profile.ach.length+' de '+achievements.length+' desbloqueados');
 }
 function refreshMeta(){refreshHud();if(root.dataset.screen!=='collection')return;renderSkins();renderAchievements();renderMaps();renderShop();renderPets();}
 function renderSkins(){const holder=$('oa-skins');holder.replaceChildren();skins.forEach(s=>{const i=s.i;let b=document.createElement('button');let unlocked=s.req(profile);b.className='oa-skin'+(i===profile.skin?' current':'')+(!unlocked?' locked':'');b.type='button';b.setAttribute('aria-label',s.n+' — '+(unlocked?'disponível':s.desc));b.setAttribute('aria-pressed',String(i===profile.skin));const c=document.createElement('canvas');c.width=110;c.height=100;let title=document.createElement('strong');title.textContent=s.n;let sm=document.createElement('small');sm.textContent=i===profile.skin?'EM USO':unlocked?'EQUIPAR':'🔒 '+s.desc;b.append(c,title,sm);holder.append(b);drawSkin(c.getContext('2d'),s,0,0,110,100);b.addEventListener('click',()=>{voice(i);if(status==='playing'||status==='recovering')pause();if(!unlocked){$('oa-skin-detail').textContent=s.n+' · desbloqueie: '+s.desc;return}if(!canWrite())return;profile.skin=i;save();$('oa-skin-detail').textContent=s.n+(sound&&settings.volume?' · selecionado':' · ative FX para ouvir');renderSkins();renderTrailShop();updateAvatar();holder.children[skins.findIndex(item=>item.i===i)]?.focus?.();});});}
@@ -2323,7 +2330,13 @@ function render(){ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);let m
  let i=gates.length-1;
  for(;i>=0&&gates[i].z>=0;i--)frameGate(gates[i]);
  drawPlayer();if(settings.showHitbox&&(status==='playing'||status==='recovering'||status==='over'))hitboxOverlay();for(;i>=0;i--)frameGate(gates[i]);if(status==='playing'||status==='recovering'){let target=gates.find(g=>!g.passed&&!g.broken);if(target){if(settings.guide)altitude(target);const p=proj(0,target.center,target.z);if(p){ctx.save();ctx.globalAlpha=.72;ctx.strokeStyle='#fff';ctx.lineWidth=1.3;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(p[0]-12,p[1]);ctx.lineTo(p[0]-4,p[1]);ctx.moveTo(p[0]+4,p[1]);ctx.lineTo(p[0]+12,p[1]);ctx.stroke();ctx.restore();}}}}
+// Opt-in local diagnostics: ?oaPerf=1. No network or storage writes.
 function tick(now){
+ const probe=perfProbe&&status==='playing'?perfProbe:null;
+ const started=probe?performance.now():0;
+ const before=probe?[score,curMap,profile.stars,profile.ach.length]:null;
+ if(probe){probe.saveMs=0;probe.saves=0;}
+
  if(!last)last=now;
  const elapsed=Math.max(0,now-last),dt=Math.min(.12,elapsed/1000);last=now;fade(dt);
  tickAwards(dt);
@@ -2347,6 +2360,12 @@ function tick(now){
  if(mascotSleeping&&!nightMode&&!document.hidden&&root.dataset.screen==='menu'&&!$('oa-settings').open&&napTime<300){napTime+=dt;if(napTime>=300)reveal('dream')}
  if((dizzyUntil&&now>=dizzyUntil)||(patUntil&&now>=patUntil)||(mascotReactionUntil&&now>=mascotReactionUntil))clearMascotReaction();
  if(toastUntil&&now>toastUntil){$('oa-toast').classList.remove('show');toastUntil=0;}
+ if(probe){
+  const ms=performance.now()-started;
+  if(elapsed>25||ms>16.7||probe.saves||before[0]!==score||before[1]!==curMap||before[2]!==profile.stars||before[3]!==profile.ach.length){
+   probe.rows[probe.cursor++%600]={frameMs:Math.round(elapsed*100)/100,workMs:Math.round(ms*100)/100,saveMs:Math.round(probe.saveMs*100)/100,saves:probe.saves,portal:before[0]!==score,map:before[1]!==curMap,star:before[2]!==profile.stars,achievement:before[3]!==profile.ach.length};
+  }
+ }
  requestAnimationFrame(tick);
 }
 setup4();
