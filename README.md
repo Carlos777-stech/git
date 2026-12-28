@@ -1,5 +1,21 @@
-# Orbital · Animals — V4.7.2
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 31 skins, 12 mapas, 44 conquistas e loja de poderes e rastros. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+# Orbital · Animals — V4.9.0
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 31 skins, 12 mapas, conquistas e loja de poderes, rastros e cursores. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## V4.9.0 · Transparency Update
+
+- Seis páginas estáticas: [Sobre](info/sobre.html), [Privacidade](info/privacidade.html), [Termos de uso](info/termos.html), [FAQ](info/faq.html), [Suporte](info/suporte.html) e [Atualizações](info/atualizacoes.html).
+- Acesso pelo menu principal e por Configurações → Sobre, em nova aba para preservar a sessão do jogo.
+- O aviso é específico da edição pública (GitHub Pages). Sem tráfego adicional de analytics, sem serviço de login novo, sem mudança na CSP do jogo.
+- Nenhuma alteração em game.js, assets, preços, física ou estrutura do save. Créditos e avisos de licença preservados.
+
+## V4.8.2 · Tela cheia adaptativa
+
+- Enquadramento proporcional à área de jogo em tela horizontal, ajustes de resolução automática e observação de mudanças nas dimensões do palco.
+
+## V4.8.1 · Cursores personalizados
+
+- 13 temas, incluindo recompensas secretas, loja, coleção, configurações e conquistas relacionadas.
+- Backup local anterior à primeira compra de cursor. Versões antigas podem recusar o save após uma compra — não reinicie por esse motivo; retorne à versão atual.
 
 ## V4.7.2 · Controles de voo
 
@@ -207,4 +223,4 @@ As imagens novas foram recriadas a partir das referências enviadas, recortadas 
 Use um navegador moderno. Comece com Baixo ou Batata em computadores mais antigos. A simulação usa passo de física fixo, independente do FPS. Nenhum download externo é necessário.
 
 ## Antes de publicar
-Revise AUDITORIA.md. O GitHub Pages gratuito usa repositório público; isso torna o código e os arquivos acessíveis. Confira também arquivos e histórico do seu repositório (não foram enviados para esta revisão), o e-mail de commit e a licença das imagens de memes. Ative HTTPS no GitHub Pages. O jogo não coleta dados pessoais nem faz chamadas de API; o próprio GitHub Pages registra IP por segurança. O botão Discord é um link externo deliberado.
+Revise AUDITORIA.md. O GitHub Pages gratuito usa repositório público; isso torna o código e os arquivos acessíveis. Confira também arquivos e histórico do seu repositório (não foram enviados para esta revisão), o e-mail de commit e a licença das imagens de memes. Ative HTTPS no GitHub Pages. Na edição pública, o jogo salva o progresso no navegador e não usa a API de conta. O GitHub Pages registra IP para segurança. O Discord é externo; o Cofre usa códigos que o jogador pode enviar ao bot. Confira [Privacidade](info/privacidade.html).
