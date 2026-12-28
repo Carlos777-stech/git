@@ -1257,15 +1257,21 @@ window.addEventListener('resize',()=>{
  const rotated=lastPortrait!==devicePortrait.matches;
  lastPortrait=devicePortrait.matches;
  const portrait=matchMedia('(max-width: 560px) and (orientation: portrait)').matches;
- const framing=W!==(portrait?720:960);
+ const framing=W!==stageWorldWidth();
  if((framing||rotated&&matchMedia('(any-pointer: coarse)').matches)&&(status==='playing'||status==='recovering'))pause();
  if(framing||quality!==resolvedQuality()){clearFlightInput();applyQuality();if(root.dataset.screen==='game')render()}
 });
+function stageWorldWidth(){
+ const portrait=matchMedia('(max-width: 560px) and (orientation: portrait)').matches;
+ if(!matchMedia('(orientation: landscape)').matches)return portrait?720:960;
+ const stage=$('oa-stage');
+ return root.dataset.screen==='game'&&stage.clientWidth>0&&stage.clientHeight>0?Math.max(1,Math.round(H*stage.clientWidth/stage.clientHeight)):960;
+}
 function applyQuality(){
  quality=resolvedQuality();
- W=matchMedia('(max-width: 560px) and (orientation: portrait)').matches?720:960;
+ W=stageWorldWidth();
  // Auto follows the viewport, never the preset. Manual widths always take precedence.
- const width=settings.resolution==='auto'?(W===720?960:1280):settings.resolution==='custom'?settings.customWidth:Number(settings.resolution);
+ const width=settings.resolution==='auto'?Math.min(1280,Math.max(1,Math.round(W*4/3))):settings.resolution==='custom'?settings.customWidth:Number(settings.resolution);
  const height=Math.round(width*H/W);
  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
  const limit=settings.fpsLimit==='auto'?60:Number(settings.fpsLimit);
@@ -1280,6 +1286,14 @@ function applyQuality(){
   'Mais luz, detalhes distantes e reflexos ajustáveis em Efeitos.'
  ][fx.rank];
  if(root.dataset.screen==='game')render();
+}
+// Observe the actual stage, including fullscreen and HUD layout changes.
+if(typeof ResizeObserver==='function'){
+ const stageObserver=new ResizeObserver(()=>{
+  if(root.dataset.screen!=='game'||W===stageWorldWidth())return;
+  clearFlightInput();applyQuality();
+ });
+ stageObserver.observe($('oa-stage'));
 }
 function applySettings(){
  normalizeSettings();showKeys();sound=settings.sound;
@@ -1304,7 +1318,7 @@ function applySettings(){
 
  $('oa-tracking').checked=settings.tracking;
  $('oa-animation').value=String(settings.animation);$('oa-resolution').value=settings.resolution;$('oa-custom-width').value=settings.customWidth;$('oa-custom-row').hidden=settings.resolution!=='custom';$('oa-window').value=settings.windowWidth;$('oa-fps-limit').value=settings.fpsLimit;$('oa-show-fps').checked=settings.showFPS;$('oa-wasd').checked=settings.wasd;$('oa-touch-pad').checked=settings.touchPad;$('oa-show-hitbox').checked=settings.showHitbox;
- $('oa-pad').hidden=!settings.touchPad;$('oa-fps').hidden=!settings.showFPS;root.style.setProperty('--window-width',settings.windowWidth==='auto'?'1100px':settings.windowWidth+'px');root.dataset.animation=String(settings.animation);if(!settings.wasd)clearDirections();
+ $('oa-pad').hidden=!settings.touchPad;$('oa-fps').hidden=!settings.showFPS;root.style.setProperty('--window-width',settings.windowWidth==='auto'?'1100px':settings.windowWidth+'px');root.dataset.windowAuto=String(settings.windowWidth==='auto');root.dataset.animation=String(settings.animation);if(!settings.wasd)clearDirections();
  root.dataset.motion=settings.tracking&&settings.animation>0?'on':'off';
  if(!settings.tracking||!settings.animation)resetMascot();
  applyQuality();

@@ -889,3 +889,9 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
  #oa-cursors-panel.anim .oa-shop-card[data-cursor="banana"]:is(:hover,:focus-within)>img{animation:cur-bounce .8s ease-in-out infinite}
  #oa-cursors-panel.anim .oa-shop-card[data-cursor="orbital"]:is(:hover,:focus-within)>img{animation:cur-orbit 1s ease-in-out infinite}
 }
+
+/* V4.8.2 — adaptive landscape viewport; preserve portrait controls. */
+#orbital-aviary[data-screen=game][data-window-auto=true]{max-width:none}
+@media (orientation:landscape){
+ #orbital-aviary[data-screen=game] #oa-canvas{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:fill;box-shadow:none;min-width:0;min-height:0}
+}
