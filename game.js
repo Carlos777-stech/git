@@ -1675,6 +1675,8 @@ const eggArt444=new Image();eggArt444.src='assets/icons/egg.webp';
 function drawItem(g){
  const p=proj(g.vaultChest?g.sx:g.bx,g.center,g.z-(g.vaultChest?0:4));if(!p)return;
  const size=clamp(cam.f/p[2]*.52,6,44);
+ // Includes the vault egg, outlines and banana tips.
+ if(p[0]+size*2<0||p[0]-size*2>W||p[1]+size*2<0||p[1]-size*2>H)return;
  ctx.save();ctx.translate(p[0],p[1]);ctx.scale(size,size);ctx.lineWidth=.09;ctx.lineJoin='round';ctx.strokeStyle='#372141';
  if(g.chest||g.vaultChest){
   let lid=ctx.createLinearGradient(0,-.74,0,.6);['#ffe19c','#d87636','#833747','#512044'].forEach((c,i)=>lid.addColorStop(i/3,c));
@@ -2309,7 +2311,10 @@ cuboid(x0,x1,low-.095,low,z-.055,z+thick+.05,edge,m.light,m.dark);cuboid(x0,x1,h
 if(g.type==='split'){for(let side of [-1,1]){let x=side*2.8;cuboid(x-.45,x+.45,low-.28,low-.08,z-.12,z+.07,m.dark,m.light,m.dark);cuboid(x-.45,x+.45,high+.08,high+.28,z-.12,z+.07,m.dark,m.light,m.dark)}}
 if((g.type==='moving'||g.type==='pulse'||g.type==='double')&&z>-.5){let p=proj(0,high+.27,z-.12);if(p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){let size=clamp(14*8/p[2],9,22);ctx.font='bold '+size+'px system-ui';ctx.fillStyle='#fff';ctx.strokeStyle='#172238';ctx.lineWidth=2.5;ctx.textAlign='center';let label=g.type==='pulse'?'◇ PULSO':g.type==='double'?'▰ DUPLO':'↕ MÓVEL';ctx.strokeText(label,p[0],p[1]);ctx.fillText(label,p[0],p[1])}}
 if((g.chest||g.banana)&&!g.used&&z>3.3||g.vaultChest&&!g.used&&!g.passed&&z>-.25)drawItem(g);
-if(g.star&&!g.got){let p=proj(g.sx,g.center+g.sy,z);if(p){let s=cam.f/p[2]*.37;let rot=fx.motion?.72+Math.abs(Math.sin(clock*2.5+g.idx))*.28:1;if(fx.lights){let gr=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],s*2.4);gr.addColorStop(0,'#ffed8380');gr.addColorStop(1,'#ffed8300');ellipse(p[0],p[1],s*2.4,s*2.4,gr);}ctx.save();ctx.translate(p[0],p[1]);ctx.scale(rot,1);ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?s*.43:s;let x=Math.cos(a)*r,yy=Math.sin(a)*r;i?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.closePath();let gold=ctx.createLinearGradient(0,-s,0,s);gold.addColorStop(0,'#fffde1');gold.addColorStop(.46,'#ffef60');gold.addColorStop(1,'#ff8627');ctx.fillStyle=gold;ctx.strokeStyle='#863d31';ctx.lineWidth=Math.max(1,s*.08);ctx.fill();ctx.stroke();ctx.scale(.73,.73);ctx.strokeStyle='#fff6be';ctx.stroke();for(const a of [-1,1])ellipse(a*s*.19,0,s*.064,s*.13,'#672746');let j=s*(.8+(fx.motion?.15*Math.sin(clock*6):0));ctx.fillStyle='#fff';ctx.fillRect(j,-j,s*.06,s*.36);ctx.fillRect(j-s*.15,-j+s*.15,s*.36,s*.06);ctx.restore()}}
+if(g.star&&!g.got){let p=proj(g.sx,g.center+g.sy,z);if(p){let s=cam.f/p[2]*.37;
+ // The glow is the largest part of the star; skip only wholly invisible stars.
+ const margin=s*2.4+2;if(p[0]+margin<0||p[0]-margin>W||p[1]+margin<0||p[1]-margin>H)return;
+ let rot=fx.motion?.72+Math.abs(Math.sin(clock*2.5+g.idx))*.28:1;if(fx.lights){let gr=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],s*2.4);gr.addColorStop(0,'#ffed8380');gr.addColorStop(1,'#ffed8300');ellipse(p[0],p[1],s*2.4,s*2.4,gr);}ctx.save();ctx.translate(p[0],p[1]);ctx.scale(rot,1);ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?s*.43:s;let x=Math.cos(a)*r,yy=Math.sin(a)*r;i?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.closePath();let gold=ctx.createLinearGradient(0,-s,0,s);gold.addColorStop(0,'#fffde1');gold.addColorStop(.46,'#ffef60');gold.addColorStop(1,'#ff8627');ctx.fillStyle=gold;ctx.strokeStyle='#863d31';ctx.lineWidth=Math.max(1,s*.08);ctx.fill();ctx.stroke();ctx.scale(.73,.73);ctx.strokeStyle='#fff6be';ctx.stroke();for(const a of [-1,1])ellipse(a*s*.19,0,s*.064,s*.13,'#672746');let j=s*(.8+(fx.motion?.15*Math.sin(clock*6):0));ctx.fillStyle='#fff';ctx.fillRect(j,-j,s*.06,s*.36);ctx.fillRect(j-s*.15,-j+s*.15,s*.36,s*.06);ctx.restore()}}
 }
 // The two lightest profiles reuse one small texture at or above projected size.
 // Keep the original bounding box even for portraits and custom widths.
