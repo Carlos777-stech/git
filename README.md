@@ -1,5 +1,5 @@
 # Orbital · Animals — V4.9.0
-Jogo arcade de voo em perspectiva 3D, com animais de memes, 31 skins, 12 mapas, conquistas e loja de poderes, rastros e cursores. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+Jogo arcade de voo em perspectiva 3D, com animais de memes, 31 skins, 12 mapas, conquistas e loja de poderes, rastros e cursores. O projeto é voltado ao entretenimento da comunidade Nosso Ninho, sem intenção de obter lucro com o site ou o bot Galopeirando. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
 
 ## V4.9.0 · Transparency Update
 
