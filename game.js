@@ -1974,10 +1974,20 @@ function poly(points,color,stroke){
  for(const p of points){if(!p)return;left=left&&p[0]<-2;right=right&&p[0]>W+2;above=above&&p[1]<-2;below=below&&p[1]>H+2;}
  if(left||right||above||below)return;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
 function face(points,color,stroke){poly(points.map(p=>proj(...p)),color,stroke)}
-function cuboid(x0,x1,y0,y1,z0,z1,col,top,dark,edge){if(z1<cam.z+.35)return;z0=Math.max(cam.z+.35,z0);if(y1<=y0)return;let A=[x0,y0,z0],B=[x1,y0,z0],C=[x1,y1,z0],D=[x0,y1,z0],E=[x0,y0,z1],F=[x1,y0,z1],G=[x1,y1,z1],J=[x0,y1,z1];// Convex cuboid: the rear face never faces this forward-looking camera.
-if(cam.x<x0)face([A,E,J,D],dark);else if(cam.x>x1)face([B,F,G,C],shade(col,.73));
-if(cam.y>y1)face([D,C,G,J],top);else if(cam.y<y0)face([A,B,F,E],shade(col,.6));
-face([A,B,C,D],col,edge);}
+// Project each cuboid corner once, without temporary vertex arrays.
+function quad(x0,y0,x1,y1,x2,y2,x3,y3,color,stroke){
+ if(Math.max(x0,x1,x2,x3)<-2||Math.min(x0,x1,x2,x3)>W+2||Math.max(y0,y1,y2,y3)<-2||Math.min(y0,y1,y2,y3)>H+2)return;
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
+}
+function cuboid(x0,x1,y0,y1,z0,z1,col,top,dark,edge){
+ if(z1<cam.z+.35||y1<=y0)return;z0=Math.max(cam.z+.35,z0);
+ const d0=z0-cam.z,d1=z1-cam.z;
+ const a=W/2+(x0-cam.x)*cam.f/d0,b=W/2+(x1-cam.x)*cam.f/d0,e=W/2+(x0-cam.x)*cam.f/d1,f=W/2+(x1-cam.x)*cam.f/d1;
+ const c=H*.53-(y0-cam.y)*cam.f/d0,d=H*.53-(y1-cam.y)*cam.f/d0,g=H*.53-(y0-cam.y)*cam.f/d1,h=H*.53-(y1-cam.y)*cam.f/d1;
+ if(cam.x<x0)quad(a,c,e,g,e,h,a,d,dark);else if(cam.x>x1)quad(b,c,f,g,f,h,b,d,shade(col,.73));
+ if(cam.y>y1)quad(a,d,b,d,f,h,e,h,top);else if(cam.y<y0)quad(a,c,b,c,f,g,e,g,shade(col,.6));
+ quad(a,c,b,c,b,d,a,d,col,edge);
+}
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,Math.PI*2);ctx.fill()}
 const cloudEllipses=[[0,0,43,8],[-13,-5,19,10],[14,-4,19,7]];
 function backdrop(m,t){
