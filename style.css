@@ -869,3 +869,23 @@ body:has(#orbital-aviary[data-screen=game]) .game-shell{max-width:none}
   #orbital-aviary #oa-coach .oa-coach-actions {grid-row:1 / 3;grid-column:2;align-items:center;flex-direction:column;justify-content:center;gap:4px}
   #orbital-aviary #oa-coach button {width:100%;font-size:11px;padding:4px 6px;min-height:34px}
 }
+
+/* Cursor shop: static layout remains effective without constructed stylesheets. */
+#oa-cursors-panel .oa-shop-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}
+#oa-cursors-panel .oa-shop-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;padding:10px}
+#oa-cursors-panel .cur-balance{font-weight:700;padding:10px 0}
+#oa-cursors-panel .cur-recovery{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+#oa-cursors-panel .oa-shop-card.on{outline:2px solid #b8f36b}
+#oa-cursors-panel details{width:100%;overflow-wrap:anywhere}
+@keyframes cur-sway{50%{transform:translateY(-4px) rotate(5deg)}}
+@keyframes cur-hover{25%{transform:translate(-3px,-4px) rotate(-4deg)}75%{transform:translate(3px,-4px) rotate(4deg)}}
+@keyframes cur-bounce{50%{transform:translateY(-6px) scale(.96,1.04)}}
+@keyframes cur-orbit{50%{transform:rotate(14deg) scale(1.07)}}
+@media (prefers-reduced-motion:no-preference){
+ #oa-cursors-panel.anim .oa-shop-card:is(:hover,:focus-within)>img{animation:cur-sway .9s ease-in-out infinite}
+ #oa-cursors-panel.anim .oa-shop-card[data-cursor="abelha"]:is(:hover,:focus-within)>img{animation:cur-hover .42s ease-in-out infinite}
+ #oa-cursors-panel.anim .oa-shop-card[data-cursor="gerbil"]:is(:hover,:focus-within)>img,
+ #oa-cursors-panel.anim .oa-shop-card[data-cursor="banana"]:is(:hover,:focus-within)>img{animation:cur-bounce .8s ease-in-out infinite}
+ #oa-cursors-panel.anim .oa-shop-card[data-cursor="orbital"]:is(:hover,:focus-within)>img{animation:cur-orbit 1s ease-in-out infinite}
+}
