@@ -515,6 +515,12 @@ function canWrite(){
 }
 const perfProbe=new URLSearchParams(location.search).get('oaPerf')==='1'?{rows:[],cursor:0,saveMs:0,saves:0}:null;
 if(perfProbe)window.oaPerfReport=()=>{const n=perfProbe.rows.length,start=Math.max(0,perfProbe.cursor-n);return Array.from({length:n},(_,i)=>({...perfProbe.rows[(start+i)%600]}));};
+if(perfProbe){
+ const exportButton=document.createElement('button');exportButton.type='button';exportButton.textContent='Exportar diagnóstico';
+ exportButton.style.cssText='position:fixed;bottom:8px;right:8px;z-index:99999;padding:8px;font:12px system-ui;';
+ exportButton.addEventListener('click',()=>{const blob=new Blob([JSON.stringify(window.oaPerfReport(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='orbital-perf.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ document.body.append(exportButton);
+}
 function save(){
  if(!perfProbe)return saveCore();
  const start=performance.now();try{return saveCore()}finally{perfProbe.saveMs+=performance.now()-start;perfProbe.saves++;}
@@ -2334,6 +2340,8 @@ function render(){ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);let m
 function tick(now){
  const probe=perfProbe&&status==='playing'?perfProbe:null;
  const started=probe?performance.now():0;
+ let physicsMs=0,renderMs=0,steps=0;
+ const previousWork=probe?probe.previousWork||0:0;
  const before=probe?[score,curMap,profile.stars,profile.ach.length]:null;
  if(probe){probe.saveMs=0;probe.saves=0;}
 
@@ -2344,14 +2352,17 @@ function tick(now){
  if(status==='playing'){
   accumulator+=dt;
   const fixed=1/120;
-  while(accumulator>=fixed&&status==='playing'){step(fixed);accumulator-=fixed;}
+  const physicsStart=probe?performance.now():0;
+  while(accumulator>=fixed&&status==='playing'){step(fixed);accumulator-=fixed;if(probe)steps++;}
+  if(probe)physicsMs=performance.now()-physicsStart;
   if(status!=='playing'){accumulator=0;render();}
   else {
    clock+=dt;drawBudget+=Math.min(elapsed,renderInterval*4);
    // Carry the fractional interval instead of rounding to whole display frames.
    // Never render twice after a long stall.
    if(drawBudget+0.25>=renderInterval){
-    drawBudget=Math.max(0,drawBudget-renderInterval)%renderInterval;render();
+    drawBudget=Math.max(0,drawBudget-renderInterval)%renderInterval;
+    const renderStart=probe?performance.now():0;render();if(probe)renderMs=performance.now()-renderStart;
     if(!fpsStart){fpsStart=now;fpsFrames=0;}else fpsFrames++;
     if(now-fpsStart>=600){$('oa-fps').textContent=Math.round(fpsFrames*1000/(now-fpsStart))+' FPS';fpsFrames=0;fpsStart=now;}
    }
@@ -2361,9 +2372,9 @@ function tick(now){
  if((dizzyUntil&&now>=dizzyUntil)||(patUntil&&now>=patUntil)||(mascotReactionUntil&&now>=mascotReactionUntil))clearMascotReaction();
  if(toastUntil&&now>toastUntil){$('oa-toast').classList.remove('show');toastUntil=0;}
  if(probe){
-  const ms=performance.now()-started;
+  const ms=performance.now()-started;probe.previousWork=ms;
   if(elapsed>25||ms>16.7||probe.saves||before[0]!==score||before[1]!==curMap||before[2]!==profile.stars||before[3]!==profile.ach.length){
-   probe.rows[probe.cursor++%600]={frameMs:Math.round(elapsed*100)/100,workMs:Math.round(ms*100)/100,saveMs:Math.round(probe.saveMs*100)/100,saves:probe.saves,portal:before[0]!==score,map:before[1]!==curMap,star:before[2]!==profile.stars,achievement:before[3]!==profile.ach.length};
+   probe.rows[probe.cursor++%600]={frameMs:Math.round(elapsed*100)/100,workMs:Math.round(ms*100)/100,previousWorkMs:Math.round(previousWork*100)/100,physicsMs:Math.round(physicsMs*100)/100,renderMs:Math.round(renderMs*100)/100,steps,hidden:document.hidden,focused:document.hasFocus(),saveMs:Math.round(probe.saveMs*100)/100,saves:probe.saves,portal:before[0]!==score,map:before[1]!==curMap,star:before[2]!==profile.stars,achievement:before[3]!==profile.ach.length};
   }
  }
  requestAnimationFrame(tick);
