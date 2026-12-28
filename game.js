@@ -1979,16 +1979,18 @@ if(cam.x<x0)face([A,E,J,D],dark);else if(cam.x>x1)face([B,F,G,C],shade(col,.73))
 if(cam.y>y1)face([D,C,G,J],top);else if(cam.y<y0)face([A,B,F,E],shade(col,.6));
 face([A,B,C,D],col,edge);}
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,Math.PI*2);ctx.fill()}
+const cloudEllipses=[[0,0,43,8],[-13,-5,19,10],[14,-4,19,7]];
 function backdrop(m,t){
  // One opaque layer at the selected display resolution, shared by all 12 worlds.
  // While palettes blend, draw directly to avoid allocating a new canvas per frame.
- const r=fx.rank,night=['space','neon','ship'].includes(m.kind);
+ const r=fx.rank,night=m.kind==='space'||m.kind==='neon'||m.kind==='ship';
  if(mapFlash>0)paintLandscape(ctx,m,r,night);
  else{
   const tag=[m.kind,W,canvas.width,canvas.height,r,fx.lights,fx.reflections].join('/');
   if(backdrop.tag!==tag){
    const layer=backdrop.layer||(backdrop.layer=document.createElement('canvas'));
-   layer.width=canvas.width;layer.height=canvas.height;
+   if(layer.width!==canvas.width)layer.width=canvas.width;
+   if(layer.height!==canvas.height)layer.height=canvas.height;
    const c=layer.getContext('2d',{alpha:false});
    c.setTransform(layer.width/W,0,0,layer.height/H,0,0);
    paintLandscape(c,m,r,night);backdrop.tag=tag;
@@ -2009,7 +2011,7 @@ function backdrop(m,t){
    if(m.kind==='blocks'){ctx.fillRect(x-42,y,90,9);ctx.fillRect(x-22,y-9,34,9);}
    else{
     ctx.beginPath();
-    for(const [dx,dy,w,h] of [[0,0,43,8],[-13,-5,19,10],[14,-4,19,7]]){
+    for(const [dx,dy,w,h] of cloudEllipses){
      ctx.moveTo(x+dx+w,y+dy);ctx.ellipse(x+dx,y+dy,w,h,0,0,Math.PI*2);
     }
     ctx.fill();
@@ -2326,16 +2328,19 @@ function scenePalette(m){
  const t=1-mapFlash/.75,e=t*t*(3-2*t),mix=(a,b)=>{a=parseInt(a.slice(1),16);b=parseInt(b.slice(1),16);return '#'+[16,8,0].map(n=>Math.round(((a>>n)&255)*(1-e)+((b>>n)&255)*e).toString(16).padStart(2,'0')).join('')};
  return {...m,sky:m.sky.map((c,i)=>mix(previousMap.sky[i],c)),fog:mix(previousMap.fog,m.fog),ground:mix(previousMap.ground,m.ground),light:mix(previousMap.light,m.light),glow:mix(previousMap.glow,m.glow)};
 }
-function render(){ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);let m=scenePalette(maps[curMap]);backdrop(m,clock);
+function render(){const trace=perfProbe&&status==='playing'?perfProbe:null;let mark=trace?performance.now():0;ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);let m=scenePalette(maps[curMap]);backdrop(m,clock);
+ if(trace){trace.backdropMs=performance.now()-mark;mark=performance.now();}
  if(!mission&&fx.rank>=2&&(curMap===3||curMap===4)&&score%6>=3){
   const drift=settings.animation&&fx.motion?Math.sin(clock*1.8)*8:0;
   ctx.save();ctx.globalAlpha=.85;drawSkin(ctx,skinAt(curMap===3?29:27),W*.12,70+drift,49,49);ctx.restore();
  }
  world(m);
+ if(trace){trace.worldMs=performance.now()-mark;mark=performance.now();}
  // All game modes append gates in ascending depth, advancing them together.
  let i=gates.length-1;
  for(;i>=0&&gates[i].z>=0;i--)frameGate(gates[i]);
- drawPlayer();if(settings.showHitbox&&(status==='playing'||status==='recovering'||status==='over'))hitboxOverlay();for(;i>=0;i--)frameGate(gates[i]);if(status==='playing'||status==='recovering'){let target=gates.find(g=>!g.passed&&!g.broken);if(target){if(settings.guide)altitude(target);const p=proj(0,target.center,target.z);if(p){ctx.save();ctx.globalAlpha=.72;ctx.strokeStyle='#fff';ctx.lineWidth=1.3;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(p[0]-12,p[1]);ctx.lineTo(p[0]-4,p[1]);ctx.moveTo(p[0]+4,p[1]);ctx.lineTo(p[0]+12,p[1]);ctx.stroke();ctx.restore();}}}}
+ if(trace){trace.gatesMs=performance.now()-mark;mark=performance.now();}
+ drawPlayer();if(trace){trace.playerMs=performance.now()-mark;mark=performance.now();}if(settings.showHitbox&&(status==='playing'||status==='recovering'||status==='over'))hitboxOverlay();for(;i>=0;i--)frameGate(gates[i]);if(status==='playing'||status==='recovering'){let target=gates.find(g=>!g.passed&&!g.broken);if(target){if(settings.guide)altitude(target);const p=proj(0,target.center,target.z);if(p){ctx.save();ctx.globalAlpha=.72;ctx.strokeStyle='#fff';ctx.lineWidth=1.3;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(p[0]-12,p[1]);ctx.lineTo(p[0]-4,p[1]);ctx.moveTo(p[0]+4,p[1]);ctx.lineTo(p[0]+12,p[1]);ctx.stroke();ctx.restore();}}}}
 // Opt-in local diagnostics: ?oaPerf=1. No network or storage writes.
 function tick(now){
  const probe=perfProbe&&status==='playing'?perfProbe:null;
@@ -2343,7 +2348,7 @@ function tick(now){
  let physicsMs=0,renderMs=0,steps=0;
  const previousWork=probe?probe.previousWork||0:0;
  const before=probe?[score,curMap,profile.stars,profile.ach.length]:null;
- if(probe){probe.saveMs=0;probe.saves=0;}
+ if(probe){probe.saveMs=0;probe.saves=0;probe.backdropMs=probe.worldMs=probe.gatesMs=probe.playerMs=0;}
 
  if(!last)last=now;
  const elapsed=Math.max(0,now-last),dt=Math.min(.12,elapsed/1000);last=now;fade(dt);
@@ -2374,7 +2379,7 @@ function tick(now){
  if(probe){
   const ms=performance.now()-started;probe.previousWork=ms;
   if(elapsed>25||ms>16.7||probe.saves||before[0]!==score||before[1]!==curMap||before[2]!==profile.stars||before[3]!==profile.ach.length){
-   probe.rows[probe.cursor++%600]={frameMs:Math.round(elapsed*100)/100,workMs:Math.round(ms*100)/100,previousWorkMs:Math.round(previousWork*100)/100,physicsMs:Math.round(physicsMs*100)/100,renderMs:Math.round(renderMs*100)/100,steps,hidden:document.hidden,focused:document.hasFocus(),saveMs:Math.round(probe.saveMs*100)/100,saves:probe.saves,portal:before[0]!==score,map:before[1]!==curMap,star:before[2]!==profile.stars,achievement:before[3]!==profile.ach.length};
+   probe.rows[probe.cursor++%600]={frameMs:Math.round(elapsed*100)/100,workMs:Math.round(ms*100)/100,previousWorkMs:Math.round(previousWork*100)/100,physicsMs:Math.round(physicsMs*100)/100,renderMs:Math.round(renderMs*100)/100,steps,backdropMs:Math.round(probe.backdropMs*100)/100,worldMs:Math.round(probe.worldMs*100)/100,gatesMs:Math.round(probe.gatesMs*100)/100,playerMs:Math.round(probe.playerMs*100)/100,hidden:document.hidden,focused:document.hasFocus(),saveMs:Math.round(probe.saveMs*100)/100,saves:probe.saves,portal:before[0]!==score,map:before[1]!==curMap,star:before[2]!==profile.stars,achievement:before[3]!==profile.ach.length};
   }
  }
  requestAnimationFrame(tick);
