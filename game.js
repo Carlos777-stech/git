@@ -138,6 +138,8 @@ const allowed=k=>typeof k==='string'&&/^(Key[A-Z]|Digit[0-9]|Space)$/.test(k);
 const validKeys=obj=>obj&&typeof obj==='object'&&Object.keys(obj).length===Object.keys(defaults).length&&Object.keys(defaults).every(k=>allowed(obj[k]))&&new Set(Object.values(obj)).size===Object.keys(defaults).length;
 const keyLabel=k=>k==='Space'?'Espaço':k.replace(/^(Key|Digit)/,'');
 
+// IDs persistidos: mantenha a ordem das faixas publicadas; acrescente novas no final.
+const musicTracks=[["nouvelle vague.","oji"],["(esperanza) linda aflição.","oji"],["Sax and Piano","Maarten Schellekens"],["2 (jazz)","HoliznaCC0"],["Find Yours Dreams","Art Flower"],["in the morning","oji"],["Classic","HoliznaCC0"],["Night Driving","HoliznaCC0"],["Dream Pop","HoliznaCC0"],["Make Funk","HoliznaCC0"],["Senhor Cachecol's Café","Orbital Animals"],["Bolotinha in Space","Orbital Animals"],["Midnight at the Ninho","Orbital Animals"],["Cosmic Feathers","Orbital Animals"],["Galinha Groove","Orbital Animals"],["Beyond the Orbit","Orbital Animals"]];
 const settingsDefaults={keys:{...defaults},difficulty:'classic',quality:'auto',awardSound:true,lights:true,ambient:true,transition:true,reflectionHigh:35,reflectionPlus:65,sound:true,volume:60,musicVolume:35,track:"auto",musicEdition:0,musicResume:"auto",particles:true,guide:true,tracking:true,animation:2,resolution:'auto',customWidth:960,windowWidth:'auto',fpsLimit:'auto',showFPS:false,wasd:true,touchPad:false,showHitbox:false,tutorialDone:false,theme:'orbital',previousTheme:'orbital',tapFly:false,trail:'map'};
 const secretList=[
  ['encore','Só mais uma!','Faça o Senhor Cachecol dançar, girar e agradecer.','🎩'],
@@ -299,7 +301,7 @@ function normalizeSettings(){
  settings.animation=[0,1,2,3].includes(settings.animation)?settings.animation:2;
  settings.customWidth=Number.isFinite(settings.customWidth)?Math.max(480,Math.min(1920,Math.round(settings.customWidth/16)*16)):960;
  if(!trailAllowed(settings.trail))settings.trail='map';
- const musicModes=[...(localFiles.length?['local']:[]),'auto','random','calm','jazz','indie','instrumental','vocal',...Array.from({length:10},(_,i)=>String(i))];
+ const musicModes=[...(localFiles.length?['local']:[]),'auto','random','calm','jazz','indie','instrumental','vocal','originals',...musicTracks.map((_,i)=>String(i))];
  // Fixed tracks from the old synthesized edition no longer have equivalents.
  if(settings.musicEdition!==1){if(/^\d+$/.test(settings.track))settings.track='auto';settings.musicEdition=1;}
  if(!['off',...musicModes].includes(settings.track))settings.track='auto';
@@ -577,16 +579,16 @@ let status='menu',score=0,runStars=0,curMap=profile.map<0?0:profile.map,mapStart
 let idSeq=0,visitedInRun=new Set();const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const shadeCache=new Map();
 function shade(hex,f){const key=hex+'|'+f;const hit=shadeCache.get(key);if(hit)return hit;let v=parseInt(hex.slice(1),16),col='#'+[16,8,0].map(k=>clamp(Math.round(((v>>k)&255)*f),0,255).toString(16).padStart(2,'0')).join('');if(shadeCache.size>=512)shadeCache.clear();shadeCache.set(key,col);return col;}
-// Cozy Radio: original recordings under CC0, one local audio element.
+// Rádio Orbital: gravações independentes CC0 e faixas originais; um elemento de áudio.
 // A map change affects only the next choice, not the currently playing song.
-const musicTracks=[["nouvelle vague.","oji"],["(esperanza) linda aflição.","oji"],["Sax and Piano","Maarten Schellekens"],["2 (jazz)","HoliznaCC0"],["Find Yours Dreams","Art Flower"],["in the morning","oji"],["Classic","HoliznaCC0"],["Night Driving","HoliznaCC0"],["Dream Pop","HoliznaCC0"],["Make Funk","HoliznaCC0"]];
 const musicGroups={
- random:[0,1,2,3,4,5,6,7,8,9],
- calm:[0,1,2,3,7,8],
- jazz:[0,1,2,3,4,9],
- indie:[4,5,6,7,8],
- instrumental:[2,3,4,6,7,8,9],
- vocal:[0,1,5]
+ random:musicTracks.map((_,i)=>i),
+ calm:[0,1,2,3,7,8,10,11,12,13],
+ jazz:[0,1,2,3,4,9,10,12,14],
+ indie:[4,5,6,7,8,11],
+ instrumental:[2,3,4,6,7,8,9,10,11,12,13,14,15],
+ vocal:[0,1,5],
+ originals:[10,11,12,13,14,15]
 };
 const music=typeof window.Audio==='function'?new window.Audio():null;
 let unlocked=false,selected=-1,musicMode='',mix=0,failed=false,loadTimer=0,pendingSrc='',musicSerial=0,playPending=false;
@@ -792,7 +794,7 @@ if(music){
   if(!concert&&!music.loop&&settings.track!=='off'&&settings.musicVolume>0&&!failed&&!pendingSrc)advanceMusic();
  });
 }
-function fixedTrack(t){return /^(?:[0-9])$/.test(t)}
+function fixedTrack(t){return typeof t==='string'&&/^(?:0|[1-9]\d*)$/.test(t)&&Number(t)<musicTracks.length}
 function localTitle(){return localFiles[localIndex]?.name.replace(/\.[^.]+$/,'')||'Minha playlist'}
 function trackLabel(n){if(n===-2)return localTitle();return musicTracks[n]?musicTracks[n][0]+' · '+musicTracks[n][1]:'Selecione uma trilha'}
 function musicLabel(){
@@ -832,7 +834,7 @@ function setMusic(n){
   window.clearTimeout(loadTimer);loadTimer=0;music.pause();music.volume=0;music.removeAttribute('src');music.load();
   if(localURL){URL.revokeObjectURL(localURL);localURL=''}
   if(n===-2){localURL=URL.createObjectURL(localFiles[localIndex]);pendingSrc=localURL}
-  else pendingSrc='assets/music/oa'+n+'.mp3?v=4.4.1';
+  else pendingSrc='assets/music/oa'+n+'.mp3?v='+(n>=10?'4.9.1':'4.4.1');
  }
 }
 function chooseMusic(t){
@@ -843,7 +845,7 @@ function chooseMusic(t){
  if(!choices.length){playedMusic.clear();choices=group.filter(i=>i!==selected);}
  if(!choices.length)choices=group;
  if(t==='auto'){
-  const favorites=status==='menu'?[0,1,2,3,5,7,8]:runMode==='turbo'?[4,6,9,7]:[[0,1,3],[4,5,6],[7,8,9],[2,3,8],[7,8,0],[1,3,9],[4,6,9],[0,1,5],[6,9,4],[2,3,0],[5,6,9],[7,8,2]][curMap]||[0,1,2,3];
+  const favorites=status==='menu'?[0,1,2,3,5,7,8,10,12]:runMode==='turbo'?[4,6,9,7,14,15]:[[0,1,3,10,12],[4,5,6,14],[7,8,9,11,15],[2,3,8,12,13],[7,8,0,11,13,15],[1,3,9,10,14],[4,6,9,14,15],[0,1,5,10,12],[6,9,4,11,14],[2,3,0,10,12],[5,6,9,11,14],[7,8,2,13,15]][curMap]||[0,1,2,3,10,12];
   const preferred=choices.filter(i=>favorites.includes(i));
   if(preferred.length)choices=preferred;
   // Stable, melodic entrance on first launch; subsequent choices shuffled.

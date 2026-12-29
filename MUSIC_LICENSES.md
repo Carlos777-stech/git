@@ -1,6 +1,6 @@
-# Orbital · Animals — música e efeitos (V4.7.0)
+# Orbital · Animals — música e efeitos (V4.9.1)
 
-A Rádio Orbital usa dez gravações independentes obtidas nas páginas individuais do Free Music Archive em 19/12/2026. Todas as páginas consultadas identificavam a gravação como **CC0 1.0 Universal (dedicação ao domínio público)**. Consulte a [licença CC0](https://creativecommons.org/publicdomain/zero/1.0/). Créditos são mantidos voluntariamente no jogo, neste arquivo e nos metadados dos MP3. Não há endosso dos artistas. A indicação de CC0 não assegura que direitos de terceiros inexistam nem garante ausência de reivindicações automáticas.
+A Rádio Orbital preserva dez gravações independentes obtidas nas páginas individuais do Free Music Archive em 19/12/2026. Todas as páginas consultadas identificavam a gravação como **CC0 1.0 Universal (dedicação ao domínio público)**. Consulte a [licença CC0](https://creativecommons.org/publicdomain/zero/1.0/). Créditos são mantidos voluntariamente no jogo, neste arquivo e nos metadados dos MP3. Não há endosso dos artistas. A indicação de CC0 não assegura que direitos de terceiros inexistam nem garante ausência de reivindicações automáticas.
 
 | Arquivo | Faixa | Artista | Estilo (curadoria) | Fonte |
 |---|---|---|---|---|
@@ -14,6 +14,21 @@ A Rádio Orbital usa dez gravações independentes obtidas nas páginas individu
 | oa7.mp3 | Night Driving | HoliznaCC0 | Lo-fi | [Página da gravação](https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/night-driving/) |
 | oa8.mp3 | Dream Pop | HoliznaCC0 | Lo-fi | [Página da gravação](https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/dream-pop/) |
 | oa9.mp3 | Make Funk | HoliznaCC0 | Jazz funk | [Página da gravação](https://freemusicarchive.org/music/holiznacc0/bassic/make-funk/) |
+
+## Orbital Originals · V4.9.1
+
+Seis faixas instrumentais originais geradas com OpenAI Sound para o jogo, sem referência a gravações ou melodias de terceiros. Não são gravações obtidas do Free Music Archive; a indicação CC0 da tabela anterior não se aplica a elas. O crédito descreve a origem gerada por IA, sem alegar exclusividade ou garantia de direitos.
+
+| Arquivo | Faixa | Estilo |
+|---|---|---|
+| oa10.mp3 | Senhor Cachecol's Café | Jazz acústico swing |
+| oa11.mp3 | Bolotinha in Space | Electro downtempo |
+| oa12.mp3 | Midnight at the Ninho | Piano solo em 3/4 |
+| oa13.mp3 | Cosmic Feathers | Ambient sem bateria |
+| oa14.mp3 | Galinha Groove | Funk instrumental |
+| oa15.mp3 | Beyond the Orbit | Eletrônica melódica |
+
+Exportação das seis faixas: MP3 estéreo 44,1 kHz a 112 kb/s (aprox. 5,01 MB no total), com alvo de normalização de −19 LUFS e −1,5 dBTP. Apenas o arquivo da faixa escolhida é carregado durante a reprodução.
 
 ## Plantão no Ninho · V4.7.0
 

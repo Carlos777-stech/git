@@ -1,5 +1,12 @@
 # V4.7.2 · Controles de voo
 
+## V4.9.1 · Orbital Originals
+
+- `node --check game.js` e `node tests/radio.cjs`: 109 verificações automatizadas aprovadas, com simulação de DOM/Audio. Catálogo, valores antigos e novos, migração legada, modo desativado, seleção fixa, playlists, embaralhamento sem repetição imediata, carregamento sob demanda, avanço e pausa em aba oculta.
+- Seis MP3 decodificados integralmente por FFmpeg; duração de 54,5 a 63,0 s, estéreo 44,1 kHz, 112 kb/s. Loudness integrado medido entre −19,61 e −19,44 LUFS; pico verdadeiro máximo −1,74 dBTP. Total: 5.011.419 bytes. Na faixa de piano há cerca de 2,4 s de cauda silenciosa. As faixas não puderam ser ouvidas neste ambiente; avaliação musical subjetiva e teste de áudio em navegador/dispositivo físico permanecem pendentes.
+- Sem alterações de física, renderização, controles, cenas secretas, economia ou formato de save. O executável Chromium local estava indisponível; nenhuma medição nova de FPS foi realizada.
+
+
 Testes locais sobre a V4.7.1 em Chromium sem GPU, com mouse, teclado e toque emulado. O navegador rodou no ambiente de testes. As barras do navegador foram simuladas reduzindo a área útil. O teste não mede FPS nem latência em celulares físicos.
 
 - Computador em 1366 × 768. Foram 47 verificações, incluindo clique, arrasto, soltura fora do cenário, setas e teclas simultâneas, pausa durante o clique, recuperação, configurações, tela cheia e as cinco etapas do tutorial.

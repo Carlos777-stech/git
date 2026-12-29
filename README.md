@@ -1,5 +1,12 @@
-# Orbital · Animals — V4.9.0
+# Orbital · Animals — V4.9.1
 Jogo arcade de voo em perspectiva 3D, com animais de memes, 31 skins, 12 mapas, conquistas e loja de poderes, rastros e cursores. O projeto é voltado ao entretenimento da comunidade Nosso Ninho, sem intenção de obter lucro com o site ou o bot Galopeirando. A edição pública funciona como visitante. A edição conectada depende da instalação privada do Galopeirando em outra origem HTTPS.
+
+## V4.9.1 · Orbital Originals
+
+- Seis novas trilhas instrumentais originais, com sonoridades distintas: jazz acústico, electro downtempo, piano solo, ambient, funk instrumental e eletrônica melódica.
+- As dez anteriores continuam disponíveis com os mesmos IDs. Nova playlist **Originais Orbital**, faixas avulsas e integração às rádios por estilo e mapa.
+- MP3 local carregado sob demanda (cerca de 5 MB adicionais no repositório); preferências de música, save, controles, cursores e física preservados. Créditos em [MUSIC_LICENSES.md](MUSIC_LICENSES.md).
+- Teste isolado da rádio: `node tests/radio.cjs` (109 verificações).
 
 ## V4.9.0 · Transparency Update
 
@@ -186,7 +193,7 @@ O GitHub Pages deve atualizar no mesmo endereço após o deploy. Se houver cache
 ## Música local e tela cheia
 - Clique em Ativar música. Em Configurações → Áudio, selecione uma playlist, uma faixa fixa ou desativada; use Próxima faixa para avançar. Volume da música independente de FX. Quem já desligou FX pode reativar em Configurações. O áudio da música fica mais baixo durante pausas e para na aba oculta.
 - F ou o botão de tela cheia abre/fecha tela cheia durante o voo. A troca pausa a partida. Use Continuar. Em navegadores sem suporte, experimente F11. O cenário usa 4:3 em celular estreito na vertical e 16:9 nas demais telas, então pode haver margens. A largura configurada vale fora do fullscreen nativo.
-- As dez músicas já vêm prontas em assets/music/oa0.mp3 a oa9.mp3. Não há dependência de streaming externo. O pacote total de áudio ocupa cerca de 21,7 MB, mas só a faixa escolhida é solicitada. Os arquivos opcionais antigos não são utilizados.
+- As 16 músicas vêm prontas em `assets/music/oa0.mp3` a `oa15.mp3`. Não há dependência de streaming externo; somente a faixa escolhida é solicitada. Os arquivos opcionais antigos não são utilizados.
 - A política CSP continua permitindo somente mídia da própria origem. Links de créditos externos abrem por escolha do jogador.
 
 ## Voo do Ninho
